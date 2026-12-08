@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food delivery customer journey · talabat-style wireframes</title>
+<style>
+:root{
+  --o:#FF5A00; --o2:#FFF1E8; --o3:#FFD9C2;
+  --ink:#1d1d1f; --ink2:#3a3a3f; --mut:#7a7a80;
+  --g0:#fafafa; --g1:#f3f3f5; --g2:#e6e6ea; --g3:#cfcfd5;
+  --bg:#f7f4f0; --card:#fff; --red:#e5372b; --green:#14a05a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ---------- page chrome ---------- */
+.top{padding:36px 40px 18px;max-width:1500px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--o);font-weight:700}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;font-weight:800}
+.lede{color:var(--ink2);max-width:760px;font-size:15px;line-height:1.5}
+.how{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--ink2)}
+.how span{display:inline-flex;align-items:center;gap:7px}
+.adot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,244,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e9e3dc;padding:10px 40px}
+.navrow{display:flex;align-items:center;gap:14px;max-width:1500px}
+.chev{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.chev::-webkit-scrollbar{display:none}
+.chev a{flex:1;min-width:120px;position:relative;text-decoration:none;color:var(--ink2);background:#fff;padding:9px 10px 9px 22px;font-size:12px;font-weight:600;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);margin-right:-6px;transition:background .15s,color .15s}
+.chev a:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:14px;border-radius:8px 0 0 8px}
+.chev a b{color:var(--o);margin-right:5px}
+.chev a:hover{background:var(--o2)}
+.chev a.on{background:var(--o);color:#fff}
+.chev a.on b{color:#fff}
+.chev a.exc b{color:var(--red)}
+.chev a.exc.on{background:var(--red)}
+.tg{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--ink2)}
+.sw{width:34px;height:20px;border-radius:20px;background:var(--g3);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tg.on .sw{background:var(--o)}
+.tg.on .sw::after{left:16px}
+
+/* ---------- stages ---------- */
+.stage{padding:34px 0 10px}
+.shead{display:flex;align-items:flex-end;gap:16px;padding:0 40px 14px;max-width:1500px}
+.snum{font-size:44px;font-weight:800;color:var(--o);line-height:.85;letter-spacing:-.03em}
+.stage.exc .snum{color:var(--red)}
+.stitle{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.sgoal{font-size:13px;color:var(--mut);margin-top:3px}
+.scount{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
+.track{display:flex;align-items:flex-start;overflow-x:auto;padding:8px 40px 26px;scroll-snap-type:x proximity}
+.track::-webkit-scrollbar{height:8px}
+.track::-webkit-scrollbar-thumb{background:#ddd5cc;border-radius:8px}
+.arr{flex:0 0 46px;align-self:stretch;display:flex;align-items:flex-start;padding-top:250px;justify-content:center}
+.arr.t{padding-top:160px}
+.arr svg{width:38px;height:14px}
+.next{flex:0 0 auto;align-self:center;margin-left:10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:600;text-align:center;width:110px}
+.next i{width:44px;height:44px;border-radius:50%;border:2px dashed var(--g3);display:grid;place-items:center;font-style:normal;font-size:18px;color:var(--o)}
+.next:hover i{border-color:var(--o)}
+
+.step{flex:0 0 auto;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;gap:10px;border-radius:22px;padding:10px;transition:background .15s, transform .15s}
+.step:hover{background:rgba(255,90,0,.06)}
+.step:hover .dev{transform:translateY(-3px);box-shadow:0 18px 30px -14px rgba(60,30,0,.35)}
+.slab{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--mut)}
+.sid{background:var(--ink);color:#fff;border-radius:6px;padding:2px 6px;font-size:11px;letter-spacing:.02em}
+.stage.exc .sid{background:var(--red)}
+.cap{width:100%;max-width:236px}
+.step.wide .cap{max-width:400px}
+.cap h3{font-size:13.5px;font-weight:700;line-height:1.3}
+.cap p{font-size:12px;color:var(--mut);line-height:1.4;margin-top:3px}
+.chips{display:none;flex-wrap:wrap;gap:4px;margin-top:7px}
+body.showsys .chips{display:flex}
+.sc{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 85%,#000);border:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.sc.x{background:#fff;border-style:dashed;color:var(--mut);border-color:var(--g3)}
+.exl{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:11px;font-weight:700;color:var(--red);background:#fdecea;border-radius:6px;padding:3px 7px;text-decoration:none}
+.from{font-size:11px;font-weight:700;color:var(--red)}
+
+/* ---------- devices ---------- */
+.dev{position:relative;transition:transform .15s, box-shadow .15s;box-shadow:0 10px 24px -14px rgba(60,30,0,.3)}
+.phone{width:236px;height:480px;border-radius:32px;background:#1d1d1f;padding:7px}
+.phone::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:62px;height:17px;border-radius:12px;background:#1d1d1f;z-index:6}
+.tablet{width:400px;height:300px;border-radius:20px;background:#2b2b2e;padding:9px}
+.desk{width:400px;height:300px;border-radius:10px;background:#fff;border:1px solid var(--g2);overflow:hidden}
+.scr{position:relative;width:100%;height:100%;background:#fff;border-radius:25px;overflow:hidden;display:flex;flex-direction:column;font-size:11px}
+.tablet .scr{border-radius:12px}
+.desk .scr{border-radius:0}
+.sb{height:30px;flex:0 0 30px;display:flex;justify-content:space-between;align-items:center;padding:0 18px 0 20px;font-size:10px;font-weight:700}
+.sbi{display:flex;gap:3px;align-items:center}
+.sbi i{display:block;width:3px;background:currentColor;border-radius:1px}
+.sbi b{display:block;width:16px;height:8px;border:1.3px solid currentColor;border-radius:2px;margin-left:3px;position:relative}
+.sbi b::after{content:"";position:absolute;inset:1px 4px 1px 1px;background:currentColor;border-radius:1px}
+.tablet .sb{height:20px;flex-basis:20px;font-size:9px}
+.body{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:9px;padding:4px 12px 10px}
+.body.np{padding:0;gap:0}
+.ft{padding:8px 12px 14px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--g1)}
+.ft:empty{display:none}
+.wbar{height:26px;flex:0 0 26px;background:var(--g1);display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid var(--g2)}
+.wbar i{width:8px;height:8px;border-radius:50%;background:var(--g3)}
+.wbar span{margin-left:8px;font-size:10px;font-weight:700;color:var(--ink2)}
+
+/* ---------- UI primitives ---------- */
+.ph{background:var(--g2);border-radius:8px;position:relative;overflow:hidden}
+.ph.img::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 47%,rgba(0,0,0,.05) 48%,rgba(0,0,0,.05) 52%,transparent 53%),linear-gradient(45deg,transparent 47%,rgba(0,0,0,.05) 48%,rgba(0,0,0,.05) 52%,transparent 53%)}
+.ab{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:2px 0}
+.ab svg{width:16px;height:16px;flex:0 0 16px}
+.home{display:flex;align-items:center;justify-content:space-between}
+.loc small{display:block;font-size:9px;color:var(--mut)}
+.loc b{font-size:12px;display:flex;align-items:center;gap:3px}
+.loc b svg{width:11px;height:11px;color:var(--o)}
+.wm{font-weight:800;font-size:16px;color:var(--o);letter-spacing:-.04em}
+.av{width:26px;height:26px;border-radius:50%;background:var(--g2)}
+.srch{display:flex;align-items:center;gap:7px;background:var(--g1);border-radius:10px;padding:8px 10px;color:var(--mut)}
+.srch svg{width:13px;height:13px}
+.srch.on{background:#fff;border:1.5px solid var(--o);color:var(--ink)}
+.srch .cur{width:1px;height:12px;background:var(--o);margin-left:-5px}
+.srch .x{margin-left:auto;color:var(--mut);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{background:var(--g1);border-radius:10px;padding:7px 7px 6px;font-weight:700;font-size:10.5px;display:flex;flex-direction:column;gap:5px}
+.tile .ph{height:28px;border-radius:6px}
+.tile.big{grid-row:span 2;background:var(--o2)}
+.tile.big .ph{height:68px;background:var(--o3)}
+.ban{background:var(--o);color:#fff;border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:10px}
+.ban b{font-size:13px;display:block;line-height:1.2}
+.ban small{font-size:10px;opacity:.9}
+.ban .ph{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.25);flex:0 0 48px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:12.5px;margin-top:2px}
+.sec small{font-weight:600;font-size:10px;color:var(--o)}
+.hs{display:flex;gap:8px}
+.hs div{flex:0 0 92px}
+.hs .ph{height:58px}
+.hs b{display:block;font-size:10.5px;margin-top:4px}
+.hs small{font-size:9px;color:var(--mut)}
+.chipr{display:flex;gap:5px;overflow:hidden}
+.chip{white-space:nowrap;border:1px solid var(--g2);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:600;color:var(--ink2)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vc{border-radius:12px;overflow:hidden;border:1px solid var(--g1)}
+.vc .ph{height:64px;border-radius:0}
+.vc .in{padding:7px 9px 8px;position:relative}
+.vc .lg{position:absolute;top:-16px;right:9px;width:30px;height:30px;border-radius:8px;background:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.vc b{font-size:12px;display:block}
+.vc small{font-size:10px;color:var(--mut)}
+.tag{position:absolute;top:7px;left:7px;font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;background:#fff;z-index:2}
+.tag.o{background:var(--o);color:#fff}
+.tag.k{background:var(--ink);color:#fff}
+.vc.off{opacity:.45}
+.pro{color:var(--o);font-weight:700}
+.vr{display:flex;gap:9px;align-items:center}
+.vr .ph{width:38px;height:38px;flex:0 0 38px}
+.vr b{font-size:11.5px;display:block}
+.vr small{font-size:10px;color:var(--mut)}
+.hero{margin:0 -12px}
+.hero .ph{height:96px;border-radius:0}
+.hero .in{padding:0 12px;position:relative}
+.hero .lg{width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15);margin-top:-22px;position:relative}
+.hero b{display:block;font-size:15px;margin-top:5px}
+.hero small{font-size:10px;color:var(--mut)}
+.it{display:flex;gap:9px;align-items:center;padding:6px 0;border-bottom:1px solid var(--g1)}
+.it .t{flex:1;min-width:0}
+.it b{font-size:11.5px;display:block}
+.it small{font-size:9.5px;color:var(--mut);display:block;margin:2px 0}
+.it .pr{font-size:11px;font-weight:700}
+.it .ph{width:50px;height:50px;flex:0 0 50px}
+.plus{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center;color:var(--o);font-weight:800;font-size:13px}
+.rw{display:flex;flex-direction:column;border:1px solid var(--g1);border-radius:10px;overflow:hidden}
+.ro{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--g1);font-size:11px}
+.ro:last-child{border-bottom:0}
+.ro .r{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--g3);flex:0 0 14px}
+.ro.on .r{border:4.5px solid var(--o)}
+.ro .c{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--g3);flex:0 0 14px;display:grid;place-items:center;font-size:9px;color:#fff}
+.ro.on .c{background:var(--o);border-color:var(--o)}
+.ro.on{font-weight:700}
+.ro .rt{margin-left:auto;color:var(--mut);font-size:10px;font-weight:600}
+.ro .ar{margin-left:auto;color:var(--g3);font-weight:800}
+.fld{border:1px solid var(--g2);border-radius:10px;padding:6px 10px}
+.fld small{display:block;font-size:9px;color:var(--mut)}
+.fld b{font-size:11.5px;font-weight:600}
+.btn{background:var(--o);color:#fff;font-weight:800;text-align:center;border-radius:12px;padding:10px;font-size:12px}
+.btn.ghost{background:#fff;border:1.5px solid var(--g2);color:var(--ink)}
+.btn.dark{background:var(--ink)}
+.btn.red{background:var(--red)}
+.btn.grn{background:var(--green)}
+.cbar{background:var(--o);color:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:12px}
+.cbar i{font-style:normal;background:rgba(255,255,255,.25);border-radius:6px;padding:1px 6px;font-size:11px}
+.cbar span{margin-left:auto}
+.sum{display:flex;flex-direction:column;gap:5px;background:var(--g0);border-radius:10px;padding:9px 10px}
+.sum div{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink2)}
+.sum div.g{color:var(--green);font-weight:700}
+.sum div.tot{border-top:1px dashed var(--g3);padding-top:6px;font-size:12px;font-weight:800;color:var(--ink)}
+.seg{display:flex;background:var(--g1);border-radius:10px;padding:3px}
+.seg span{flex:1;text-align:center;padding:6px;border-radius:8px;font-weight:700;font-size:10.5px;color:var(--mut)}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tips span{border:1.5px solid var(--g2);border-radius:10px;text-align:center;padding:8px 2px;font-weight:700;font-size:10.5px}
+.tips span.on{border-color:var(--o);background:var(--o2);color:var(--o)}
+.map{position:relative;background:#eaeee7;border-radius:12px;overflow:hidden;flex:0 0 auto}
+.map.full{margin:0 -12px;border-radius:0}
+.map .rd{position:absolute;background:#fff}
+.map .wt{position:absolute;background:#d7e4ec}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);background:var(--o);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.pin::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.pin.k{background:var(--ink)}
+.rider{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--ink);border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.3);display:grid;place-items:center}
+.rider::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--o)}
+.mpill{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;background:#fff;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.15);white-space:nowrap;color:var(--green)}
+.tl{display:flex;gap:4px}
+.tl div{flex:1}
+.tl i{display:block;height:4px;border-radius:4px;background:var(--g2)}
+.tl .d i{background:var(--o)}
+.tl .c i{background:linear-gradient(90deg,var(--o) 50%,var(--g2) 50%)}
+.tl small{display:block;font-size:8.5px;color:var(--mut);margin-top:4px;font-weight:600}
+.tl .d small,.tl .c small{color:var(--ink)}
+.otp{display:flex;gap:8px;justify-content:center;margin:4px 0}
+.otp span{width:38px;height:44px;border:1.5px solid var(--g2);border-radius:10px;display:grid;place-items:center;font-size:18px;font-weight:800}
+.otp span.on{border-color:var(--o)}
+.tgl{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--g1);font-size:11px;font-weight:600}
+.tgl small{display:block;font-weight:400;color:var(--mut);font-size:9.5px}
+.mini{width:28px;height:16px;border-radius:10px;background:var(--g3);position:relative;flex:0 0 28px}
+.mini::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.mini.on{background:var(--o)}
+.mini.on::after{left:14px}
+.notif{position:absolute;top:32px;left:8px;right:8px;z-index:5;background:rgba(250,250,250,.97);border-radius:14px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;gap:8px;align-items:flex-start}
+.notif .ic{width:22px;height:22px;border-radius:6px;background:var(--o);flex:0 0 22px;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.notif b{font-size:10.5px;display:block}
+.notif small{font-size:9.5px;color:var(--ink2);line-height:1.3;display:block}
+.notif em{font-style:normal;font-size:8.5px;color:var(--mut);margin-left:auto}
+.big{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 4px 4px}
+.big .bi{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;background:var(--o2);color:var(--o)}
+.big.ok .bi{background:#e5f6ed;color:var(--green)}
+.big.bad .bi{background:#fdecea;color:var(--red)}
+.big.warn .bi{background:#fff5d6;color:#b7791f}
+.big b{font-size:15px;line-height:1.2}
+.big small{font-size:10.5px;color:var(--mut);line-height:1.4}
+.txt{font-size:10.5px;color:var(--ink2);line-height:1.45}
+.mut{font-size:10px;color:var(--mut);text-align:center}
+.lnk{font-size:11px;color:var(--o);font-weight:700}
+.div{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:10px}
+.div::before,.div::after{content:"";flex:1;height:1px;background:var(--g2)}
+.chat{display:flex;flex-direction:column;gap:6px;flex:1}
+.msg{max-width:82%;padding:7px 9px;border-radius:12px;font-size:10.5px;line-height:1.35}
+.msg.me{align-self:flex-end;background:var(--o);color:#fff;border-bottom-right-radius:4px}
+.msg.th{align-self:flex-start;background:var(--g1);border-bottom-left-radius:4px}
+.msg.sys{align-self:center;background:none;color:var(--mut);font-size:9.5px;padding:2px}
+.msg em{display:block;font-style:normal;font-size:8.5px;font-weight:700;opacity:.7;margin-bottom:2px}
+.inp{display:flex;align-items:center;gap:6px}
+.inp span{flex:1;background:var(--g1);border-radius:20px;padding:8px 11px;color:var(--mut);font-size:10.5px}
+.inp i{width:30px;height:30px;border-radius:50%;background:var(--o);flex:0 0 30px}
+.st{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700}
+.st span{color:#f5a623;letter-spacing:2px;font-size:15px}
+.st span em{color:var(--g3);font-style:normal}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.38);z-index:4;display:flex;flex-direction:column;justify-content:flex-end}
+.sh{background:#fff;border-radius:18px 18px 0 0;padding:8px 12px 14px;display:flex;flex-direction:column;gap:8px}
+.sh::before{content:"";width:34px;height:4px;border-radius:4px;background:var(--g3);align-self:center;margin-bottom:2px}
+.sh h4{font-size:14px;font-weight:800}
+.nav5{display:flex;justify-content:space-around;padding:4px 0 0}
+.nav5 span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8.5px;font-weight:600;color:var(--mut)}
+.nav5 span i{width:16px;height:16px;border-radius:5px;background:var(--g2)}
+.nav5 span.on{color:var(--o)}
+.nav5 span.on i{background:var(--o)}
+.splash{flex:1;background:var(--o);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:-30px 0 0}
+.splash b{font-size:30px;font-weight:800;letter-spacing:-.05em}
+.splash small{font-size:11px;opacity:.9}
+.splash .dl{background:rgba(255,255,255,.2);border-radius:20px;padding:5px 11px;font-size:10px;font-weight:700}
+.feed{display:flex;flex-direction:column;gap:7px}
+.post{border:1px solid var(--g1);border-radius:12px;overflow:hidden}
+.post .hd{display:flex;align-items:center;gap:7px;padding:7px 9px;font-size:10.5px}
+.post .hd i{width:22px;height:22px;border-radius:50%;background:var(--o)}
+.post .hd small{display:block;font-size:9px;color:var(--mut)}
+.post .ph{height:120px;border-radius:0;background:var(--o3);display:grid;place-items:center;text-align:center;color:var(--o);font-weight:800;font-size:15px;padding:10px;line-height:1.15}
+.post .ph::after{display:none}
+.post .ct{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;font-size:10.5px;font-weight:700;background:var(--g0)}
+.post .ct span{background:var(--o);color:#fff;padding:4px 9px;border-radius:6px;font-size:10px}
+.ash{display:flex;gap:10px;align-items:center}
+.ash .ic{width:60px;height:60px;border-radius:14px;background:var(--o);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;letter-spacing:-.04em;flex:0 0 60px}
+.ash b{font-size:13px;display:block}
+.ash small{font-size:10px;color:var(--mut)}
+.ash .get{background:#0a84ff;color:#fff;border-radius:20px;padding:4px 14px;font-weight:800;font-size:11px;display:inline-block;margin-top:5px}
+.ast{display:flex;justify-content:space-between;text-align:center;border-top:1px solid var(--g1);border-bottom:1px solid var(--g1);padding:7px 0}
+.ast div{flex:1;font-size:12px;font-weight:800}
+.ast small{display:block;font-size:8.5px;color:var(--mut);font-weight:600}
+.shots{display:flex;gap:6px}
+.shots .ph{flex:1;height:150px;border-radius:10px;background:var(--o2)}
+.bank{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:4;display:grid;place-items:center;padding:14px}
+.bank .bx{background:#fff;border-radius:12px;padding:12px;width:100%;display:flex;flex-direction:column;gap:8px}
+.bank .bh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11px;border-bottom:1px solid var(--g1);padding-bottom:7px}
+.bank .bh i{width:40px;height:14px;background:var(--g2);border-radius:3px}
+.loadr{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.loadr div{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600}
+.loadr i{width:18px;height:18px;border-radius:50%;flex:0 0 18px;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff;background:var(--green)}
+.loadr .p i{background:#fff;border:2px solid var(--o);border-right-color:transparent}
+.loadr .w{color:var(--mut)}
+.loadr .w i{background:var(--g2)}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--o2);border-top-color:var(--o);margin:4px auto}
+.rbar{margin:-30px -12px 0;padding:34px 12px 10px;background:#22252b;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.rbar b{font-size:12.5px}
+.rbar span{font-size:9.5px;font-weight:700;background:var(--green);padding:3px 8px;border-radius:20px}
+.rbar span.o{background:var(--o)}
+.offer{border:2px solid var(--o);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.offer .h{display:flex;justify-content:space-between;font-weight:800;font-size:12px}
+.offer .h em{font-style:normal;color:var(--green)}
+.leg{display:flex;gap:8px;align-items:flex-start;font-size:10.5px}
+.leg i{width:10px;height:10px;border-radius:50%;background:var(--o);margin-top:2px;flex:0 0 10px}
+.leg i.k{background:var(--ink)}
+.leg small{display:block;color:var(--mut);font-size:9.5px}
+.badge{align-self:flex-start;font-size:9.5px;font-weight:700;background:var(--o2);color:var(--o);padding:3px 8px;border-radius:6px}
+.badge.g{background:#e5f6ed;color:var(--green)}
+.badge.r{background:#fdecea;color:var(--red)}
+.photo{height:120px;border-radius:12px;background:var(--g2);position:relative;display:grid;place-items:center}
+.photo::before{content:"";width:60px;height:46px;border-radius:6px;background:#c7a57f}
+.photo span{position:absolute;bottom:7px;right:7px;background:var(--green);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px}
+.ci{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--g1)}
+.ci .t{flex:1}
+.ci b{font-size:11.5px;display:block}
+.ci small{font-size:9.5px;color:var(--mut)}
+.ci .pr{font-weight:700;font-size:11px}
+.qty{display:flex;align-items:center;gap:7px;border:1px solid var(--g2);border-radius:20px;padding:2px 8px;font-weight:800;font-size:11px;margin-top:4px;width:max-content}
+.qty em{font-style:normal;color:var(--o)}
+.promo{border:1.5px dashed var(--o);background:var(--o2);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center}
+.promo b{font-size:12px;letter-spacing:.05em}
+.promo small{display:block;font-size:9.5px;color:var(--ink2)}
+.promo span{font-size:10px;font-weight:800;color:var(--green)}
+.procard{background:var(--ink);color:#fff;border-radius:10px;padding:8px 10px;font-size:10.5px;display:flex;gap:8px;align-items:center}
+.procard b{color:var(--o)}
+.ups{display:flex;gap:6px}
+.ups div{flex:1;border:1px solid var(--g1);border-radius:10px;padding:5px;position:relative}
+.ups .ph{height:42px}
+.ups b{display:block;font-size:9.5px;margin-top:4px}
+.ups small{font-size:9px;color:var(--mut)}
+.toast{background:var(--ink);color:#fff;border-radius:10px;padding:8px 10px;font-size:10.5px;font-weight:700;display:flex;justify-content:space-between}
+.toast span{color:var(--o)}
+.eta{display:flex;justify-content:space-between;align-items:center}
+.eta b{font-size:16px;font-weight:800;display:block}
+.eta small{font-size:10px;color:var(--mut)}
+.rr{display:flex;align-items:center;gap:8px;border:1px solid var(--g1);border-radius:12px;padding:7px 9px}
+.rr .av{width:30px;height:30px}
+.rr .t{flex:1}
+.rr b{font-size:11px;display:block}
+.rr small{font-size:9.5px;color:var(--mut)}
+.rr i{width:26px;height:26px;border-radius:50%;background:var(--o2);display:grid;place-items:center;font-style:normal;color:var(--o);font-size:11px;font-weight:800}
+.lock{margin:-30px -12px -10px;flex:1;background:linear-gradient(160deg,#3a3f4b,#1c1e24);color:#fff;padding:44px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.lock .clk{text-align:center;font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.lock .dt{text-align:center;font-size:11px;opacity:.8;margin-bottom:14px}
+.lock .notif{position:static;background:rgba(255,255,255,.88);color:var(--ink)}
+.orow{display:flex;gap:9px;align-items:center;border:1px solid var(--g1);border-radius:12px;padding:8px}
+.orow .ph{width:40px;height:40px;flex:0 0 40px}
+.orow .t{flex:1}
+.orow b{font-size:11.5px;display:block}
+.orow small{font-size:9.5px;color:var(--mut)}
+.orow span{background:var(--o2);color:var(--o);font-weight:800;font-size:10px;padding:5px 9px;border-radius:8px}
+.prohero{margin:-4px -12px 0;background:var(--ink);color:#fff;padding:16px 14px;display:flex;flex-direction:column;gap:4px}
+.prohero b{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.prohero b em{font-style:normal;color:var(--o)}
+.prohero small{font-size:10.5px;opacity:.8}
+.ben{display:flex;flex-direction:column;gap:5px}
+.ben div{font-size:10.5px;display:flex;gap:6px;align-items:center}
+.ben div::before{content:"\2713";color:var(--green);font-weight:800}
+.code{border:1.5px dashed var(--g3);border-radius:10px;text-align:center;padding:9px;font-weight:800;letter-spacing:.15em;font-size:14px}
+
+/* tablet vendor app */
+.vapp{flex:1;display:flex;min-height:0;font-size:10px}
+.vside{width:118px;background:#22252b;color:#fff;padding:8px;display:flex;flex-direction:column;gap:6px}
+.vside .vb{font-weight:800;font-size:11px;margin-bottom:3px}
+.vside div.o{background:rgba(255,255,255,.08);border-radius:7px;padding:6px;font-size:9.5px}
+.vside div.o.on{background:var(--o)}
+.vside div.o small{display:block;opacity:.75;font-size:8.5px}
+.vmain{flex:1;padding:9px 11px;display:flex;flex-direction:column;gap:6px}
+.vmain .vh{display:flex;justify-content:space-between;align-items:center}
+.vmain .vh b{font-size:13px}
+.vmain .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--g1);padding:4px 0}
+.prep{display:flex;gap:5px}
+.prep span{flex:1;border:1.5px solid var(--g2);border-radius:8px;text-align:center;padding:5px;font-weight:700}
+.prep span.on{border-color:var(--o);background:var(--o2);color:var(--o)}
+.vbtns{display:flex;gap:6px;margin-top:auto}
+.vbtns div{flex:1}
+
+/* desktop back office */
+.dsk{flex:1;display:flex;min-height:0}
+.dnav{width:86px;background:var(--g0);border-right:1px solid var(--g1);padding:8px 6px;display:flex;flex-direction:column;gap:4px}
+.dnav i{display:block;height:8px;border-radius:3px;background:var(--g2)}
+.dnav i.on{background:var(--o)}
+.dmain{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dmain h5{font-size:12.5px;font-weight:800}
+.kpis{display:flex;gap:6px}
+.kpis div{flex:1;border:1px solid var(--g1);border-radius:8px;padding:6px 7px}
+.kpis small{display:block;font-size:8.5px;color:var(--mut)}
+.kpis b{font-size:12.5px}
+.tbl{width:100%;border-collapse:collapse;font-size:9.5px}
+.tbl th{text-align:left;font-weight:700;color:var(--mut);font-size:8.5px;text-transform:uppercase;letter-spacing:.04em;padding:4px 4px;border-bottom:1px solid var(--g2)}
+.tbl td{padding:5px 4px;border-bottom:1px solid var(--g1)}
+.tbl td.n,.tbl th.n{text-align:right}
+.ok{color:var(--green);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:5px;height:70px;padding-top:4px;border-bottom:1px solid var(--g2)}
+.bars i{flex:1;background:var(--o3);border-radius:3px 3px 0 0}
+.bars i.f{background:repeating-linear-gradient(45deg,var(--o3),var(--o3) 3px,#fff 3px,#fff 6px);border:1px dashed var(--o)}
+.flow{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:700}
+.flow span{background:var(--g1);border-radius:6px;padding:4px 6px}
+.flow span.o{background:var(--o2);color:var(--o)}
+.flow em{font-style:normal;color:var(--g3)}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(29,29,31,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.12)}
+.drawer.on{transform:none}
+.dtop{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--g1)}
+.dtop .sid{font-size:12px}
+.dtop .stn{font-size:12px;color:var(--mut);font-weight:600}
+.dtop .sp{flex:1}
+.dtop button{width:32px;height:32px;border-radius:8px;background:var(--g1);font-weight:800;font-size:14px}
+.dtop button:hover{background:var(--o2);color:var(--o)}
+.dtop button:disabled{opacity:.35;cursor:default}
+.dbody{flex:1;overflow-y:auto;padding:20px 24px 30px;display:flex;flex-direction:column;gap:18px}
+.dprev{display:flex;justify-content:center;background:var(--bg);border-radius:18px;padding:22px 10px}
+.dprev .dz{zoom:1.18}
+.dprev .dz.w{zoom:1.12}
+.dbody h2{font-size:21px;letter-spacing:-.01em;line-height:1.25}
+.dbody .desc{font-size:14px;color:var(--ink2);line-height:1.55;margin-top:6px}
+.actor{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink2)}
+.dsys h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.dgrp{margin-bottom:12px}
+.dgrp .gl{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;margin-bottom:6px}
+.dgrp .gl i{width:10px;height:10px;border-radius:3px}
+.dgrp ul{list-style:none;display:flex;flex-direction:column;gap:4px;padding-left:17px}
+.dgrp li{font-size:13px;color:var(--ink2);display:flex;gap:8px}
+.dgrp li code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:var(--mut);min-width:36px}
+.dex{background:#fdecea;border-radius:12px;padding:12px 14px;font-size:13px;color:#8a1f17;line-height:1.45}
+.dex a{color:var(--red);font-weight:700}
+.hint{font-size:11px;color:var(--mut);text-align:center}
+
+.foot{padding:30px 40px 60px;color:var(--mut);font-size:12px;max-width:1100px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+.legend i{width:10px;height:10px;border-radius:3px}
+
+/* ---------- mode switch ---------- */
+.mode{display:flex;background:#fff;border-radius:10px;padding:3px;gap:2px;flex:0 0 auto;box-shadow:inset 0 0 0 1px #ece5dd}
+.mode button{padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.mode button.on{background:var(--ink);color:#fff}
+body.costmode #stages, body.costmode #chev, body.costmode #tg, body.costmode .foot{display:none}
+body:not(.costmode) #cost, body:not(.costmode) #cchev{display:none}
+body.mapmode #stages, body.mapmode #chev, body.mapmode #tg, body.mapmode .foot{display:none}
+body:not(.mapmode) #map{display:none}
+.ctab tr.tech td{background:#f3f6ff}
+.ctab tr.tech td.n{color:#1d4ed8}
+.ctab tr.techs td{background:#f8faff;color:var(--ink2);font-size:11.5px}
+.ctab tr.techs td:first-child{padding-left:22px}
+.ctab tr.techs td.n{color:#1d4ed8;font-weight:600}
+.techamt{font-size:12px;font-weight:700;color:#1d4ed8}
+#map{padding:6px 40px 60px}
+.mxwrap{overflow:auto;max-height:calc(100vh - 120px);background:#fff;border-radius:16px;box-shadow:0 1px 0 #ece5dd;margin-top:18px}
+.mx{border-collapse:separate;border-spacing:0;font-size:12px}
+.mx th,.mx td{border-bottom:1px solid var(--g1)}
+.mx thead th{position:sticky;background:#fff;z-index:2}
+.mx thead tr:first-child th{top:0;height:26px}
+.mx thead tr:nth-child(2) th{top:26px;border-bottom:1px solid var(--g2)}
+.mx .nm{position:sticky;left:0;background:#fff;z-index:1;min-width:300px;max-width:300px;text-align:left;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx thead .nm{z-index:3}
+.mx .nm code{font:700 10px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);display:inline-block;width:38px}
+.mx .sg{font-size:11px;font-weight:800;color:var(--o);text-align:left;padding-left:5px;white-space:nowrap}
+.mx .sg.x{color:var(--red)}
+.mx .sc2{width:20px;min-width:20px;height:46px;cursor:pointer;vertical-align:bottom;padding:0 0 5px}
+.mx .sc2 span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:700;color:var(--ink2)}
+.mx .sc2.x span{color:var(--red)}
+.mx .sc2:hover span{color:var(--o)}
+.mx .cl{width:20px;min-width:20px;text-align:center;padding:0;height:24px}
+.mx .cl i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.mx .bl{border-left:2px solid var(--g2)}
+.mx tbody tr:hover td{background:#fff7f1}
+.mx tr.lh td{background:var(--bg);font-weight:800;height:30px}
+.mx tr.lh .nm i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:7px}
+.mx td.n,.mx th.n{text-align:right;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:74px}
+.mx th.n{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;vertical-align:bottom}
+.mx tr.ft2 td{position:sticky;bottom:0;background:#f3f6ff;z-index:1;height:44px;border-top:1px solid var(--g2)}
+.mx tr.ft2 .nm{z-index:3;font-weight:700;color:#1d4ed8;white-space:normal;line-height:1.3}
+.mx tr.ft2 .cl span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9.5px;color:#1d4ed8;font-weight:700}
+.tl2{display:grid;grid-template-columns:200px 1fr 90px 90px;gap:6px 12px;align-items:center;font-size:12.5px;margin-top:6px}
+.tl2 .bx{height:12px;border-radius:4px}
+.tl2 .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tl2 .h{font-size:10.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#cchev a b{color:var(--o)}
+
+/* ---------- cost view ---------- */
+#cost{padding:6px 40px 60px;max-width:1500px}
+.cbox{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 1px 0 #ece5dd}
+.chd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.chd h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.chd p{font-size:13px;color:var(--mut);margin-top:3px;max-width:720px;line-height:1.45}
+.ccy{display:flex;background:var(--g1);border-radius:9px;padding:3px}
+.ccy button{padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;color:var(--mut)}
+.ccy button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.kp div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.kp small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.kp b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:3px}
+.kp em{font-style:normal;font-size:11px;color:var(--mut)}
+.kp .hl{background:var(--o);color:#fff}
+.kp .hl small,.kp .hl em{color:rgba(255,255,255,.85)}
+.rev{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.rev div{display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.revl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:var(--ink2);margin-bottom:22px}
+.revl i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.wf{display:flex;align-items:flex-end;gap:6px;height:300px;padding:24px 0 0;border-bottom:1px solid var(--g2);position:relative}
+.wfc{flex:1;min-width:0;height:100%;position:relative;cursor:pointer}
+.wfc .bar{position:absolute;left:8%;right:8%;border-radius:4px;min-height:2px}
+.wfc .val{position:absolute;left:-10px;right:-10px;text-align:center;font-size:11px;font-weight:800;white-space:nowrap}
+.wfc:hover .bar{filter:brightness(.92)}
+.wfl{display:flex;gap:6px;margin-top:6px}
+.wfl div{flex:1;min-width:0;text-align:center;font-size:10.5px;font-weight:600;color:var(--ink2);line-height:1.25}
+.wfl div b{display:block;color:var(--o);font-size:10px}
+.wfl div.tot b{color:var(--green)}
+
+.cgroup{margin-top:34px}
+.cgh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.cgh h2{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.cgh span{font-size:13px;color:var(--mut)}
+.crow{display:grid;grid-template-columns:300px 1fr 190px;gap:22px;background:#fff;border-radius:20px;padding:20px 22px;margin-bottom:14px;position:relative;box-shadow:0 1px 0 #ece5dd;scroll-margin-top:110px}
+.crow::before{content:"";position:absolute;left:46px;top:-14px;height:14px;border-left:2px dashed #ddd2c6}
+.crow:first-of-type::before{display:none}
+.cid{display:inline-block;background:var(--o);color:#fff;font-weight:800;font-size:12px;border-radius:7px;padding:3px 8px}
+.crow h3{font-size:17px;font-weight:800;margin-top:8px;letter-spacing:-.01em;line-height:1.25}
+.crow .g{font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.th{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.th .tz{zoom:.27;pointer-events:none}
+.th .tz .dev{box-shadow:none}
+.th span{font-size:10px;font-weight:700;color:var(--mut)}
+.th.ex span{color:var(--red)}
+.th:hover span{color:var(--o)}
+.noscr{font-size:12px;color:var(--mut);margin-top:12px;font-style:italic}
+.archc{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.ctab{width:100%;border-collapse:collapse;font-size:12.5px}
+.ctab th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700;padding:0 8px 8px;border-bottom:1px solid var(--g2)}
+.ctab td{padding:8px;border-bottom:1px solid var(--g1);vertical-align:top;line-height:1.35}
+.ctab td.n{text-align:right;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+.ctab td.d{color:var(--mut);font-size:11.5px}
+.ctab tr.memo td{color:var(--mut)}
+.ctab tr.memo td:first-child{color:var(--ink2)}
+.ctab tr.memo td.n{font-weight:600;font-size:11.5px;white-space:normal;text-align:right;max-width:200px}
+.ctab tr.off td.n{color:#2563eb}
+.ctab tr.bel td.n{color:var(--ink2)}
+.ctab .src{display:block;font-size:10.5px;color:var(--mut);margin-top:3px}
+.ctab tr.sub td:first-child{padding-left:22px;color:var(--ink2)}
+.bt{display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.bt.R{background:#e5f6ed;color:#0f7a45}
+.bt.A{background:var(--o2);color:#c2410c}
+.bt.E{background:#fff;border:1px dashed var(--g3);color:var(--mut)}
+.bt.M{background:var(--g1);color:var(--mut)}
+.bt.O{background:#e8efff;color:#2563eb}
+.bt.B{background:#ececef;color:var(--ink2)}
+.ty{font-size:11px;color:var(--ink2);white-space:nowrap}
+.cr{display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--g1);padding-left:20px}
+.cr small{font-size:11px;color:var(--mut);font-weight:600}
+.camt{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.camt.z{color:var(--g3)}
+.cmeter{height:8px;border-radius:8px;background:var(--g1);overflow:hidden}
+.cmeter i{display:block;height:100%;background:var(--o);border-radius:8px}
+.cnote{font-size:11.5px;color:var(--ink2);line-height:1.4;background:var(--bg);border-radius:10px;padding:8px 10px}
+.cnote b{color:#2563eb}
+.cnote.k b{color:var(--ink)}
+.crow.zero{background:transparent;box-shadow:none;border:2px dashed #e2d8cc}
+.crow.zero .cid{background:var(--g3)}
+.legendc{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:12px;color:var(--ink2);margin-top:14px}
+.legendc span{display:inline-flex;align-items:center;gap:6px}
+.srcs{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.srcs li{margin-left:18px}
+.srcs b{color:var(--ink)}
+
+@media (max-width:1100px){
+  .crow{grid-template-columns:1fr}
+  .cr{border-left:0;padding-left:0}
+  .kp{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:700px){
+  #cost{padding:6px 16px 40px}
+  .top,.nav{padding-left:16px;padding-right:16px}
+  .shead,.track{padding-left:16px;padding-right:16px}
+  h1{font-size:26px}
+  .tg span.l{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow" id="hEye">Customer journey · Food delivery · Moderate-fidelity wireframes</div>
+  <h1 id="hTitle">From first ad to fifth reorder: the talabat customer journey</h1>
+  <p class="lede" id="hLede">45 steps across 8 stages, plus 6 failure branches. Each card shows the screen someone sees at that moment. Click any card to open it larger and see which parts of the enterprise architecture it uses.</p>
+  <div class="how" id="actors"></div>
+</header>
+
+<nav class="nav">
+  <div class="navrow">
+    <div class="mode" id="mode"><button data-m="arch" class="on">Journey</button><button data-m="map">Architecture map</button><button data-m="cost">Cost per step</button></div>
+    <div class="chev" id="chev"></div>
+    <div class="chev" id="cchev"></div>
+    <button class="tg" id="tg" aria-pressed="false"><span class="sw"></span><span class="l">Show systems</span></button>
+  </div>
+</nav>
+
+<main id="stages"></main>
+<main id="cost"></main>
+<main id="map"></main>
+
+<footer class="foot">
+  <b style="color:var(--ink)">Architecture layers used in the system tags</b>
+  <div class="legend" id="legend"></div>
+  <p style="margin-top:14px">Wireframes are illustrative and drawn for analysis; names of restaurants, riders and prices are sample data. Use ← → to move between steps once a card is open.</p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dtop">
+    <span class="sid" id="dId"></span><span class="stn" id="dStage"></span><span class="sp"></span>
+    <button id="dPrev" title="Previous step (←)">&#8592;</button>
+    <button id="dNext" title="Next step (→)">&#8594;</button>
+    <button id="dClose" title="Close (Esc)">&#10005;</button>
+  </div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<script>
+/* ================= Enterprise architecture catalogue ================= */
+const LAYERS = {
+  CH:["Channels","#64748b"], ED:["Edge & access","#0284c7"], ID:["Identity & trust","#7c3aed"],
+  CO:["Commerce core","#FF5A00"], PM:["Payments & money","#16a34a"], VO:["Vendor operations","#c2410c"],
+  LG:["Logistics","#0891b2"], EN:["Engagement","#db2777"], CC:["Customer care","#9333ea"],
+  IN:["Integration","#475569"], DA:["Data & AI","#2563eb"], BO:["Enterprise back office","#a16207"],
+  PL:["Platform & infrastructure","#334155"], X:["External parties","#9ca3af"]
+};
+const SYS = {
+  CH1:"Customer app (iOS/Android)",CH2:"Customer web / PWA",CH3:"Vendor app, tablet & portal",CH4:"Rider app",CH5:"Ops control-tower console",CH6:"Care agent console",CH7:"Corporate / B2B ordering portal",CH8:"Self-serve ads portal",
+  ED1:"CDN & image optimisation",ED2:"WAF, DDoS & bot management",ED3:"API gateway",ED4:"Backend-for-frontend (BFF)",ED5:"Feature flags & remote config",ED6:"Mobile SDKs (crash, analytics, attribution)",
+  ID1:"Customer identity (CIAM)",ID2:"OTP via SMS / WhatsApp",ID3:"Consent & privacy preferences",ID4:"Fraud & risk engine",ID5:"Device fingerprinting",ID6:"Workforce IAM / SSO",ID7:"Secrets & KMS",
+  CO1:"Profile & address book",CO2:"Geo & delivery zones",CO3:"Vendor registry & onboarding",CO4:"Menu & catalogue",CO5:"Search",CO6:"Recommendations & personalisation",CO7:"Pricing & fees (incl. surge)",CO8:"Promotions & vouchers",CO9:"Subscription (Pro)",CO10:"Loyalty",CO11:"Cart",CO12:"Checkout orchestration",CO13:"Order management (state machine)",CO14:"Ratings & reviews",CO15:"Tax & e-invoicing",
+  PM1:"Payment orchestration",PM2:"PSP / acquirer gateways",PM3:"Token vault & 3DS (PCI scope)",PM4:"Wallet & credits",PM5:"Cash-on-delivery reconciliation",PM6:"Digital wallets & BNPL",PM7:"Double-entry ledger",PM8:"Refunds & chargebacks",
+  VO1:"Order relay to vendor",VO2:"POS integration middleware",VO3:"Prep-time estimation",VO4:"Store hours & busy mode",VO5:"Vendor performance & quality",VO6:"Vendor ads & sponsored listings",
+  LG1:"Dispatch & assignment",LG2:"ETA prediction",LG3:"Maps, geocoding & routing",LG4:"Live location & tracking",LG5:"Rider onboarding & shifts",LG6:"Rider earnings & incentives",LG7:"3PL fleet partner management",LG8:"Proof of delivery",LG9:"Dark-store WMS & inventory",LG10:"Order batching",
+  EN1:"Notification hub (push, SMS, email, WhatsApp)",EN2:"CRM & marketing automation",EN3:"Customer data platform & segments",EN4:"Attribution & paid media",EN5:"Experimentation (A/B)",EN6:"Content CMS (banners)",EN7:"Referral programme",
+  CC1:"Help centre & self-service flows",CC2:"Chatbot / AI agent",CC3:"Ticketing",CC4:"Live chat & masked calling",CC5:"Compensation rules engine",CC6:"QA & voice of customer",
+  IN1:"Event streaming",IN2:"Workflow & saga orchestration",IN3:"Partner APIs & webhooks",IN4:"Back-office integration (ETL / iPaaS)",
+  DA1:"Data lake & warehouse",DA2:"Stream processing",DA3:"Feature store",DA4:"ML training & serving",DA5:"BI & reporting",DA6:"Demand & supply forecasting",DA7:"Data catalogue & governance",DA8:"GenAI / LLM gateway",
+  BO1:"ERP & general ledger",BO2:"Vendor settlement & payouts",BO3:"Rider payouts",BO4:"Treasury & reconciliation",BO5:"Procurement & AP",BO6:"HRIS",BO7:"Contract management",BO8:"Regulatory reporting",
+  PL1:"Cloud compute (Kubernetes)",PL2:"Databases",PL3:"Cache",PL4:"Object storage",PL5:"CI/CD",PL6:"Observability",PL7:"Incident management",PL8:"Multi-region & DR",PL9:"Security operations",PL10:"FinOps",
+  XAD:"Ad networks (social, search, video)",XAS:"App stores",XCN:"Card networks & issuing banks",XBN:"BNPL & wallet providers",XMP:"Maps provider",XSM:"SMS / WhatsApp provider",XTL:"Telephony provider",XPOS:"Restaurant POS vendors",X3P:"3PL rider fleets",XTX:"Tax authority",XBK:"Banks (payout rails)"
+};
+const layerOf = id => id.startsWith("X") ? "X" : id.replace(/\d+$/,"");
+
+const ACTORS = {
+  cus:["Customer","#FF5A00"], ven:["Restaurant / store","#c2410c"], rid:["Rider","#22252b"],
+  car:["Customer care","#9333ea"], bo:["Back office","#a16207"]
+};
+
+/* ================= icons ================= */
+const I = {
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>',
+  arrow:'<svg viewBox="0 0 38 14" fill="none"><path d="M1 7h33" stroke="#d9cfc4" stroke-width="2" stroke-dasharray="3 3"/><path d="M30 2l6 5-6 5" stroke="#FF5A00" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+/* ================= block renderers ================= */
+const esc = s => String(s);
+function map(o={}){
+  const h = o.h||150;
+  let s = `<div class="map ${o.full?'full':''}" style="height:${h}px">
+    <div class="wt" style="left:-10%;top:68%;width:55%;height:40%;border-radius:40%"></div>
+    <div class="rd" style="left:0;right:0;top:30%;height:7px"></div>
+    <div class="rd" style="left:0;right:0;top:62%;height:5px"></div>
+    <div class="rd" style="top:0;bottom:0;left:28%;width:6px"></div>
+    <div class="rd" style="top:0;bottom:0;left:70%;width:8px"></div>
+    <div class="rd" style="left:40%;right:0;top:12%;height:4px;transform:rotate(-12deg)"></div>`;
+  if(o.route) s += `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${o.route}" fill="none" stroke="#FF5A00" stroke-width="2.2" stroke-dasharray="4 2" vector-effect="non-scaling-stroke"/></svg>`;
+  (o.pins||[]).forEach(p=> s += `<div class="pin ${p[2]||''}" style="left:${p[0]}%;top:${p[1]}%"></div>`);
+  if(o.rider) s += `<div class="rider" style="left:${o.rider[0]}%;top:${o.rider[1]}%"></div>`;
+  if(o.pill) s += `<div class="mpill">${o.pill}</div>`;
+  return s + `</div>`;
+}
+const B = {
+  ab:(t)=>`<div class="ab">${I.back}<span>${t}</span></div>`,
+  home:()=>`<div class="home"><div class="loc"><small>Deliver to</small><b>${I.pin}Marina Gate 1 &#9662;</b></div><div class="av"></div></div>`,
+  wm:()=>`<div class="home"><div class="wm">talabat</div><div class="loc" style="text-align:right"><small>Deliver to</small><b>Marina Gate 1 &#9662;</b></div></div>`,
+  search:(p)=>`<div class="srch">${I.search}<span>${p}</span></div>`,
+  searchA:(q)=>`<div class="srch on">${I.search}<span>${q}</span><i class="cur"></i><span class="x">&#10005;</span></div>`,
+  tiles:(l)=>`<div class="tiles">${l.map((t,i)=>`<div class="tile ${i==0?'big':''}"><div class="ph"></div>${t}</div>`).join('')}</div>`,
+  ban:(t,s)=>`<div class="ban"><div><b>${t}</b><small>${s}</small></div><div class="ph"></div></div>`,
+  sec:(t,l)=>`<div class="sec">${t}${l?`<small>${l}</small>`:''}</div>`,
+  hs:(l)=>`<div class="hs">${l.map(x=>`<div><div class="ph img"></div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`,
+  chips:(l,a=0)=>`<div class="chipr">${l.map((c,i)=>`<span class="chip ${i===a?'on':''}">${c}</span>`).join('')}</div>`,
+  vendor:(n,m,tag,st,tk)=>`<div class="vc ${st||''}"><div class="ph img">${tag?`<span class="tag ${tk||''}">${tag}</span>`:''}</div><div class="in"><div class="lg"></div><b>${n}</b><small>${m}</small></div></div>`,
+  vrow:(n,m)=>`<div class="vr"><div class="ph img"></div><div><b>${n}</b><small>${m}</small></div></div>`,
+  hero:(n,m,h)=>`<div class="hero"><div class="ph img" style="${h?`height:${h}px`:''}"></div><div class="in"><div class="lg"></div><b>${n}</b><small>${m}</small></div></div>`,
+  item:(n,d,p,q)=>`<div class="it"><div class="t"><b>${n}</b>${d?`<small>${d}</small>`:''}<div class="pr">${p}</div></div><div class="ph img" style="overflow:visible"><span class="plus">${q||'+'}</span></div></div>`,
+  ttl:(n,p,d)=>`<div><div style="font-size:15px;font-weight:800">${n}</div><div class="txt" style="margin-top:2px">${d||''}</div><div style="font-weight:800;color:var(--o);margin-top:3px">${p}</div></div>`,
+  radio:(l,s=0)=>`<div class="rw">${l.map((x,i)=>{const [a,b]=Array.isArray(x)?x:[x,''];return `<div class="ro ${i===s?'on':''}"><span class="r"></span>${a}${b?`<span class="rt">${b}</span>`:''}</div>`}).join('')}</div>`,
+  check:(l,s=[])=>`<div class="rw">${l.map((x,i)=>{const [a,b]=Array.isArray(x)?x:[x,''];return `<div class="ro ${s.includes(i)?'on':''}"><span class="c">${s.includes(i)?'&#10003;':''}</span>${a}${b?`<span class="rt">${b}</span>`:''}</div>`}).join('')}</div>`,
+  list:(l)=>`<div class="rw">${l.map(x=>`<div class="ro">${x}<span class="ar">&#8250;</span></div>`).join('')}</div>`,
+  fld:(l,v)=>`<div class="fld"><small>${l}</small><b>${v}</b></div>`,
+  sum:(rows,t)=>`<div class="sum">${rows.map(r=>`<div class="${r[2]||''}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}<div class="tot"><span>Total</span><span>${t}</span></div></div>`,
+  seg:(l,s=0)=>`<div class="seg">${l.map((x,i)=>`<span class="${i===s?'on':''}">${x}</span>`).join('')}</div>`,
+  tips:(l,s)=>`<div class="tips">${l.map((x,i)=>`<span class="${i===s?'on':''}">${x}</span>`).join('')}</div>`,
+  map:(o)=>map(o),
+  tl:(c,l=["Confirmed","Preparing","On the way","Delivered"])=>`<div class="tl">${l.map((x,i)=>`<div class="${i<c?'d':i===c?'c':''}"><i></i><small>${x}</small></div>`).join('')}</div>`,
+  otp:(l)=>`<div class="otp">${l.map((x,i)=>`<span class="${x===''?'on':''}">${x}</span>`).join('')}</div>`,
+  tgl:(l,on,s)=>`<div class="tgl"><div>${l}${s?`<small>${s}</small>`:''}</div><span class="mini ${on?'on':''}"></span></div>`,
+  big:(sym,t,s,tone)=>`<div class="big ${tone||''}"><div class="bi">${sym}</div><b>${t}</b>${s?`<small>${s}</small>`:''}</div>`,
+  txt:(t)=>`<div class="txt">${t}</div>`,
+  mut:(t)=>`<div class="mut">${t}</div>`,
+  lnk:(t)=>`<div class="lnk">${t}</div>`,
+  div:(t)=>`<div class="div">${t}</div>`,
+  chat:(l)=>`<div class="chat">${l.map(m=>`<div class="msg ${m[0]}">${m[2]?`<em>${m[2]}</em>`:''}${m[1]}</div>`).join('')}</div>`,
+  stars:(l,n)=>`<div class="st">${l}<span>${'&#9733;'.repeat(n)}<em>${'&#9733;'.repeat(5-n)}</em></span></div>`,
+  badge:(t,k)=>`<div class="badge ${k||''}">${t}</div>`,
+  social:()=>`<div class="feed"><div class="ph" style="height:12px;width:60%;border-radius:4px"></div>
+     <div class="post"><div class="hd"><i></i><div><b>talabat</b><small>Sponsored</small></div></div>
+     <div class="ph">Hungry?<br>50% off your<br>first order</div>
+     <div class="ct">Delivered in 30 min<span>Order now</span></div></div>
+     <div class="post"><div class="hd"><i style="background:var(--g2)"></i><div><b>Sara shared a link</b><small>"Use my code, we both get AED 20"</small></div></div></div></div>`,
+  store:()=>`<div class="ash"><div class="ic">talabat</div><div><b>talabat: Food &amp; Grocery</b><small>Food delivery &amp; more</small><br><span class="get">GET</span></div></div>
+     <div class="ast"><div>4.7<small>&#9733;&#9733;&#9733;&#9733;&#9733;</small></div><div>#1<small>Food &amp; Drink</small></div><div>4+<small>Age</small></div></div>
+     <div class="shots"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>`,
+  splash:()=>`<div class="splash"><b>talabat</b><small>Getting things ready</small><div class="dl">Your 50% welcome offer is waiting</div></div>`,
+  sociallogin:()=>`<div class="btn ghost">Continue with Apple</div><div class="btn ghost">Continue with Google</div>`,
+  loadr:(l)=>`<div class="loadr">${l.map(x=>`<div class="${x[1]||''}"><i>${x[1]?'':'&#10003;'}</i>${x[0]}</div>`).join('')}</div>`,
+  spin:()=>`<div class="spin"></div>`,
+  rbar:(t,s,k)=>`<div class="rbar"><b>${t}</b><span class="${k||''}">${s}</span></div>`,
+  offer:()=>`<div class="offer"><div class="h">New delivery<em>AED 9.50 + tip</em></div>
+     <div class="leg"><i></i><div><b>Pick up · Shawarma Station</b><small>1.2 km · ready in 12 min</small></div></div>
+     <div class="leg"><i class="k"></i><div><b>Drop · Marina Gate 1</b><small>2.4 km · Apt 2304</small></div></div>
+     <div class="badge">Batched with order #48219 (same building)</div></div>`,
+  photo:()=>`<div class="photo"><span>Photo taken 19:31</span></div>`,
+  ci:(n,m,p,q)=>`<div class="ci"><div class="ph img" style="width:42px;height:42px;flex:0 0 42px"></div><div class="t"><b>${n}</b><small>${m}</small><div class="qty"><em>&minus;</em>${q}<em>+</em></div></div><div class="pr">${p}</div></div>`,
+  promo:(c,s)=>`<div class="promo"><div><b>${c}</b><small>${s}</small></div><span>Applied &#10003;</span></div>`,
+  procard:(t)=>`<div class="procard"><b>pro</b>${t}</div>`,
+  ups:(l)=>`<div class="ups">${l.map(x=>`<div><div class="ph img" style="overflow:visible"><span class="plus">+</span></div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`,
+  toast:(t,a)=>`<div class="toast">${t}<span>${a||''}</span></div>`,
+  eta:(t,s)=>`<div class="eta"><div><small>Estimated arrival</small><b>${t}</b></div><small>${s}</small></div>`,
+  rr:(n,s)=>`<div class="rr"><div class="av"></div><div class="t"><b>${n}</b><small>${s}</small></div><i>&#9990;</i><i>&#9993;</i></div>`,
+  lock:()=>`<div class="lock"><div class="clk">12:30</div><div class="dt">Friday, 11 December</div>
+     <div class="notif"><div class="ic">t</div><div><b>Lunch o'clock?</b><small>Shawarma Station has 20% off today. Your usual is one tap away.</small></div><em>now</em></div>
+     <div class="notif"><div class="ic">t</div><div><b>Your weekly groceries</b><small>Milk and eggs are back in stock at talabat mart.</small></div><em>9:02</em></div></div>`,
+  orow:(n,m,a)=>`<div class="orow"><div class="ph img"></div><div class="t"><b>${n}</b><small>${m}</small></div><span>${a}</span></div>`,
+  prohero:()=>`<div class="prohero"><b>talabat <em>pro</em></b><small>Free delivery and extra discounts on thousands of restaurants and shops.</small></div>`,
+  ben:(l)=>`<div class="ben">${l.map(x=>`<div>${x}</div>`).join('')}</div>`,
+  code:(c)=>`<div class="code">${c}</div>`,
+  bank3ds:()=>`<div class="bank"><div class="bx"><div class="bh">Secure verification<i></i></div>
+     <div class="txt">Confirm a payment of <b>AED 26.00</b> to <b>talabat</b> with the code sent to your phone ending 4821.</div>
+     <div class="otp"><span>7</span><span>3</span><span>0</span><span class="on"></span></div>
+     <div class="btn">Confirm payment</div><div class="mut">Cancel</div></div></div>`,
+  vorder:()=>`<div class="vapp"><div class="vside"><div class="vb">Shawarma Station</div>
+     <div class="o on">#48213 · NEW<small>2 items · 0:42 ago</small></div><div class="o">#48207 · Preparing<small>ready in 4 min</small></div><div class="o">#48201 · Waiting rider<small>rider 2 min away</small></div>
+     <div style="margin-top:auto;font-size:9px;opacity:.7">&#9679; Open · Busy mode off</div></div>
+     <div class="vmain"><div class="vh"><b>New order #48213</b><span class="badge g">Paid online</span></div>
+     <div class="row"><span>1 &times; Chicken shawarma plate<br><small style="color:var(--mut)">Saj bread · extra garlic</small></span><b>30.00</b></div>
+     <div class="row"><span>1 &times; Fries</span><b>9.00</b></div>
+     <div style="font-weight:700;margin-top:2px">Set preparation time</div>
+     <div class="prep"><span>10 min</span><span class="on">15 min</span><span>20 min</span><span>30 min</span></div>
+     <div class="vbtns"><div class="btn ghost">Reject</div><div class="btn grn" style="flex:2">Accept order</div></div></div></div>`,
+  desk:(nav,html)=>`<div class="dsk"><div class="dnav">${[0,1,2,3,4,5,6].map(i=>`<i class="${i===nav?'on':''}"></i>`).join('')}</div><div class="dmain">${html}</div></div>`,
+  agent:()=>`<div class="dsk"><div class="dnav"><i></i><i class="on"></i><i></i><i></i></div><div class="dmain" style="flex-direction:row;gap:10px">
+     <div style="flex:1.2;display:flex;flex-direction:column;gap:6px"><h5>Ticket #T-9921 · Cold food</h5>
+     ${B.chat([["th","The order was also cold","Customer"],["me","Sorry about that, Bilal. I've added AED 15 credit to your wallet.","Sara (agent)"]])}
+     <div class="inp"><span>Reply…</span><i></i></div></div>
+     <div style="flex:1;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--g1);padding-left:9px">
+     <b style="font-size:10px">Order #48213</b><div class="txt">Delivered 19:31 · 6 min late<br>Paid AED 26.00 card<br>Refunded AED 9.00 (fries)</div>
+     <b style="font-size:10px;margin-top:4px">Suggested by rules engine</b><div class="badge g">Credit AED 15 · within policy</div>
+     <b style="font-size:10px;margin-top:4px">Customer</b><div class="txt">42 orders · 1 complaint in 90 days · low risk</div></div></div></div>`
+};
+const FOOT = new Set(["btn","cbar","inp","nav","sociallogin2"]);
+B.btn=(t,k)=>`<div class="btn ${k||''}">${t}</div>`;
+B.cbar=(n,p,l)=>`<div class="cbar"><i>${n}</i>${l||'View basket'}<span>${p}</span></div>`;
+B.inp=(t)=>`<div class="inp"><span>${t||'Type a message…'}</span><i></i></div>`;
+B.nav=(a=0)=>`<div class="nav5">${["Home","Search","Orders","Account"].map((x,i)=>`<span class="${i===a?'on':''}"><i></i>${x}</span>`).join('')}</div>`;
+
+function renderScreen(st){
+  let body="", foot="", over="";
+  for(const b of st.ui){
+    const [t,...a]=b;
+    if(t==="sheet"){ // ["sheet", title, [blocks], btnLabel]
+      over += `<div class="ov"><div class="sh"><h4>${a[0]}</h4>${(a[1]||[]).map(x=>B[x[0]](...x.slice(1))).join('')}${a[2]?B.btn(a[2]):''}</div></div>`;
+      continue;
+    }
+    if(t==="notif"){ over += `<div class="notif"><div class="ic">t</div><div><b>${a[0]}</b><small>${a[1]}</small></div><em>now</em></div>`; continue; }
+    if(t==="bank3ds"){ over += B.bank3ds(); continue; }
+    const h = B[t](...a);
+    if(FOOT.has(t)) foot += h; else body += h;
+  }
+  const np = st.ui.some(b=>["splash","vorder","desk","agent"].includes(b[0]));
+  const sbar = `<div class="sb"><span>${st.dev==="tablet"?"7:14 PM":"9:41"}</span><span class="sbi"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><b></b></span></div>`;
+  if(st.dev==="desk"){
+    return `<div class="dev desk"><div class="scr"><div class="wbar"><i></i><i></i><i></i><span>${st.win||"Back office"}</span></div><div class="body np">${body}</div></div></div>`;
+  }
+  const splashSb = st.ui[0][0]==="splash" ? ' style="background:var(--o);color:#fff;position:relative;z-index:1"' : (st.dev==="rider"||st.ui[0][0]==="lock" ? ' style="background:#22252b;color:#fff;position:relative;z-index:1"' : '');
+  return `<div class="dev ${st.dev==="tablet"?"tablet":"phone"}"><div class="scr">${sbar.replace('class="sb"','class="sb"'+splashSb)}<div class="body ${np?'np':''}">${body}</div><div class="ft">${foot}</div>${over}</div></div>`;
+}
+
+/* ================= journey data ================= */
+const STAGES = [
+ {id:"S1", t:"Awareness & acquisition", g:"Turn a stranger into an install", steps:[
+  {id:"1.1",a:"cus",t:"Sees an ad or a friend's referral link",d:"A paid social ad with the first-order offer, or a referral link shared by a friend. Attribution tags travel with the click so the install can be credited.",sys:["EN4","EN7","XAD"],ui:[["social"]]},
+  {id:"1.2",a:"cus",t:"Lands on the app store listing",d:"Ratings, screenshots and the category rank do the convincing. Web visitors land on SEO pages for their area and cuisine instead.",sys:["CH2","ED1","CO5","XAS"],ui:[["store"]]},
+  {id:"1.3",a:"cus",t:"Installs and opens the app for the first time",d:"A deferred deep link carries the offer through the install, and remote config decides which onboarding variant this user sees.",sys:["CH1","ED6","EN4","ED5"],ui:[["splash"]]}
+ ]},
+ {id:"S2", t:"Onboarding", g:"Know where they are and who they are", steps:[
+  {id:"2.1",a:"cus",t:"Sets the delivery location on a map",d:"Location permission or a dropped pin. The address is geocoded and checked against delivery zones before anything else is shown.",sys:["CO2","LG3","CO1","XMP"],ui:[["ab","Set delivery location"],["map",{h:210,full:true,pins:[[52,52]],pill:"&#10003; We deliver here"}],["fld","Building / apartment","Marina Gate 1, Apt 2304"],["btn","Confirm location"]]},
+  {id:"2.2",a:"cus",t:"Signs up with a phone OTP",d:"Phone number plus a one-time code, or Apple / Google sign-in. Device fingerprinting and risk scoring run silently to catch multi-account abuse.",sys:["ID1","ID2","ID5","ID4","XSM"],ui:[["ab","Verify your number"],["txt","Enter the 4-digit code sent to <b>+971 50 ••• 4821</b>"],["otp",["4","8","2",""]],["mut","Resend code in 0:24"],["div","or"],["sociallogin"],["btn","Continue"]]},
+  {id:"2.3",a:"cus",t:"Chooses notification and tracking consent",d:"Separate toggles for order updates, marketing and ad personalisation, stored as consent records that every downstream system must respect.",sys:["ID3","EN1"],ui:[["big","&#128276;".replace(/.*/,"!"),"Stay in the loop","Live order updates, and offers if you want them"],["tgl","Order updates",1,"Status, rider and delivery alerts"],["tgl","Offers & promotions",1],["tgl","Personalised ads",0,"Use my activity to tailor ads"],["btn","Allow notifications"]]},
+  {id:"2.4",a:"cus",t:"Receives the welcome offer",d:"The first-order voucher is attached to the account, after a fraud check confirms this device and phone have not claimed it before.",sys:["CO8","EN2","ID4"],ui:[["wm"],["search","Search restaurants, dishes, groceries"],["tiles",["Food","Mart","Groceries","Pharmacy","Flowers"]],["sheet","Welcome gift",[["big","%","50% off your first order","Up to AED 30. Applied automatically at checkout."]],"Start ordering"]]}
+ ]},
+ {id:"S3", t:"Discovery", g:"Help them find something they want, fast", steps:[
+  {id:"3.1",a:"cus",t:"Browses the home feed",d:"Verticals, promotional banners and personalised rows. The layout itself is an experiment, and every row is ranked by the recommendation service.",sys:["ED4","CO6","EN6","EN5"],ui:[["wm"],["search","Search restaurants, dishes, groceries"],["tiles",["Food","Mart","Groceries","Pharmacy","Flowers"]],["ban","50% off your first order","Applied at checkout"],["sec","Picked for you","See all"],["hs",[["Shawarma Station","20–30 min"],["Burger Lab","25–35 min"],["Spice Route","30 min"]]],["nav",0]]},
+  {id:"3.2",a:"cus",t:"Searches for a dish or restaurant",d:"Typo-tolerant search across restaurants, dishes and grocery items, ranked using live availability and the user's history.",sys:["CO5","CO6","DA3"],ui:[["searchA","shawarma"],["chips",["Restaurants","Dishes","Groceries"]],["vrow","Shawarma Station","Arabic · 4.6 &#9733; · 20–30 min"],["vrow","Al Sufra Grill","Lebanese · 4.4 &#9733; · 25–35 min"],["vrow","Zaatar House","Arabic · 4.5 &#9733; · opens 6 PM"],["sec","Dishes"],["item","Chicken shawarma plate","Shawarma Station","AED 28"]]},
+  {id:"3.3",a:"cus",t:"Filters and sorts the results",d:"Sort by fastest, rating or fee; filter by offers, free delivery, Pro or cuisine. Delivery time and fee are computed per restaurant for this address.",sys:["CO5","CO7","LG2"],ui:[["ab","Arabic"],["chips",["Sort","Offers","Free delivery","Rating 4+"]],["vendor","Shawarma Station","4.6 · 20–30 min"],["sheet","Sort by",[["radio",["Recommended","Fastest delivery","Top rated","Lowest delivery fee"],1]],"Apply"]]},
+  {id:"3.4",a:"cus",t:"Compares restaurants: ETA, fee and status",d:"Each card shows a live ETA, the delivery fee for this distance, offers and open / busy / closed state pushed by the restaurant.",sys:["CO2","LG2","VO4","CO7"],ui:[["ab","Arabic near you"],["vendor","Shawarma Station","4.6 (2k+) · 20–30 min · <span class='pro'>Free with pro</span>","20% off","","o"],["vendor","Al Sufra Grill","4.4 · 35–45 min · AED 6.00","Busy · longer wait","","k"],["vendor","Zaatar House","Closed · opens 6 PM","","off"]]},
+  {id:"3.5",a:"cus",t:"Sees sponsored listings",d:"Restaurants pay to appear higher in the feed and in search. The ads auction runs inside the ranking call and is labelled as sponsored.",sys:["VO6","CO6","CH8"],ui:[["wm"],["search","Search restaurants, dishes, groceries"],["sec","Featured"],["vendor","Burger Lab","4.5 · 25–35 min · AED 3.00","Sponsored"],["vendor","Spice Route","4.3 · 30–40 min","Sponsored"],["nav",0]]},
+  {id:"3.6",a:"cus",t:"Opens a restaurant and browses the menu",d:"Menu categories, photos, prices and item availability come from the catalogue, kept in sync with the restaurant's tablet or POS.",sys:["CO4","CO14","ED1","VO2"],ui:[["hero","Shawarma Station","Arabic · 4.6 &#9733; (2k+) · 20–30 min · Free with pro"],["chips",["Popular","Plates","Wraps","Sides","Drinks"]],["item","Chicken shawarma plate","Garlic sauce, pickles, fries","AED 28"],["item","Beef shawarma wrap","Tahini, parsley, onion","AED 18"],["item","Hummus","With olive oil","AED 14"]]},
+  {id:"3.7",a:"cus",t:"Customises an item",d:"Required and optional modifiers, priced add-ons and a note to the kitchen, validated against the menu rules.",sys:["CO4"],ui:[["hero","","",80],["ttl","Chicken shawarma plate","AED 28.00","Garlic sauce, pickles, fries"],["sec","Choose bread <small style='color:var(--mut)'>Required</small>"],["radio",[["Arabic bread",""],["Saj bread","+AED 2"]],1],["sec","Extras"],["check",[["Extra garlic","+AED 0"],["Cheese","+AED 3"]],[0]],["btn","Add to basket · AED 30.00"]]}
+ ]},
+ {id:"S4", t:"Basket & checkout", g:"Get from 'I want this' to 'paid' with no friction", steps:[
+  {id:"4.1",a:"cus",t:"Adds to basket and sees suggestions",d:"The basket is saved server-side, and the recommendation service suggests items that are often ordered together.",sys:["CO11","CO6"],ui:[["hero","Shawarma Station","Arabic · 20–30 min",70],["toast","Added to basket","Undo"],["sec","Goes well with"],["ups",[["Fries","AED 9"],["Laban","AED 4"],["Kunafa","AED 16"]]],["item","Hummus","With olive oil","AED 14"],["cbar","1","AED 30.00"]]},
+  {id:"4.2",a:"cus",t:"Reviews the basket and fees",d:"Subtotal, delivery fee, service fee and any small-order fee are priced for this basket, address and moment of demand.",sys:["CO7","CO11"],ui:[["ab","Basket"],["ci","Chicken shawarma plate","Saj bread · extra garlic","AED 30.00",1],["ci","Fries","","AED 9.00",1],["sum",[["Subtotal","AED 39.00"],["Delivery fee","AED 4.99"],["Service fee","AED 1.50"]],"AED 45.49"],["btn","Checkout"]]},
+  {id:"4.3",a:"cus",t:"Applies a voucher; Pro benefits kick in",d:"Voucher eligibility, stacking rules and the Pro free-delivery benefit are evaluated together, with abuse checks on the voucher.",sys:["CO8","CO9","ID4"],ex:"E6",ui:[["ab","Offers"],["promo","WELCOME50","50% off first order, max AED 30"],["procard","Free delivery applied to this order"],["sum",[["Subtotal","AED 39.00"],["WELCOME50","– AED 19.50","g"],["Delivery fee","Free","g"],["Service fee","AED 1.50"]],"AED 21.00"],["btn","Continue"]]},
+  {id:"4.4",a:"cus",t:"Confirms the address and rider instructions",d:"Saved addresses with a map preview. Instructions go to the rider; an address outside the zone is blocked here.",sys:["CO1","CO2","LG3"],ui:[["ab","Checkout"],["map",{h:90,pins:[[55,60]]}],["fld","Deliver to","Marina Gate 1, Apt 2304"],["fld","Note for rider","Call on arrival, leave at door"],["chips",["Leave at door","Don't ring","Call me"],0]]},
+  {id:"4.5",a:"cus",t:"Chooses to get it now or schedule it",d:"Delivery now shows a predicted window. Scheduled slots depend on restaurant opening hours and forecast rider supply.",sys:["LG2","VO4","DA6"],ui:[["ab","Checkout"],["sec","When?"],["seg",["Deliver now","Schedule"],0],["eta","19:25 – 19:35","25–35 min"],["div","or pick a slot"],["radio",["Today 20:00 – 20:30","Today 20:30 – 21:00","Today 21:00 – 21:30"],-1]]},
+  {id:"4.6",a:"cus",t:"Adds a tip for the rider",d:"An optional tip, passed in full to the rider's earnings, plus an optional charity round-up.",sys:["CO12","LG6"],ui:[["ab","Checkout"],["sec","Tip your rider"],["tips",["AED 3","AED 5","AED 10","Other"],1],["txt","100% of your tip goes to your rider."],["sec","Give back"],["tgl","Round up for charity",0,"Adds AED 0.50"]]},
+  {id:"4.7",a:"cus",t:"Selects how to pay",d:"Saved cards, Apple / Google Pay, wallet credit, buy-now-pay-later or cash. Which options show depends on the market, basket size and risk score.",sys:["PM1","PM4","PM6","PM5"],ui:[["ab","Payment method"],["radio",[["Apple Pay",""],["Visa •••• 4242",""],["Wallet credit","AED 12.00"],["Pay later in 4",""],["Cash on delivery",""]],1],["lnk","+ Add new card"],["sum",[["Subtotal after discount","AED 19.50"],["Fees and tip","AED 6.50"]],"AED 26.00"],["btn","Place order · AED 26.00"]]},
+  {id:"4.8",a:"cus",t:"Verifies the payment (3-D Secure)",d:"The card is tokenised, the issuer may ask for a 3DS code, and the payment is authorised (not yet captured) through the cheapest working route.",sys:["PM2","PM3","ID4","XCN"],ex:"E1",ui:[["ab","Payment method"],["radio",[["Visa •••• 4242",""]],0],["bank3ds"]]},
+  {id:"4.9",a:"cus",t:"Places the order",d:"Checkout creates the order, reserves the voucher, writes ledger entries and publishes an 'order placed' event that wakes up every downstream service.",sys:["CO12","CO13","IN1","IN2","PM7"],ui:[["ab","Placing your order"],["spin"],["loadr",[["Payment authorised"],["Voucher reserved"],["Sending to Shawarma Station","p"],["Finding a rider","w"]]],["mut","This usually takes a few seconds"]]}
+ ]},
+ {id:"S5", t:"Fulfilment", g:"Cook it, collect it, deliver it, and keep them informed", steps:[
+  {id:"5.1",a:"cus",t:"Sees the order confirmed",d:"A confirmation screen and push with the first ETA. Order status now drives every screen the customer sees until delivery.",sys:["CO13","EN1"],ex:"E4",ui:[["notif","Order confirmed","Shawarma Station has your order #48213"],["big","&#10003;","Order confirmed","Arriving 19:25 – 19:35","ok"],["tl",0],["rr","Shawarma Station","Order #48213 · 2 items"],["btn","Track order"]]},
+  {id:"5.2",a:"ven",dev:"tablet",t:"Restaurant accepts and sets prep time",d:"The order lands on the vendor tablet (or straight into the POS). Accepting sets the prep time, which refines the ETA and the rider dispatch moment. For talabat mart, a dark-store picker packs the order instead.",sys:["VO1","VO2","VO3","CH3","LG9","XPOS"],ex:"E2",ui:[["vorder"]]},
+  {id:"5.3",a:"rid",dev:"rider",t:"A rider is offered and accepts the job",d:"Dispatch chooses a rider so they arrive as the food is ready, batching nearby orders where possible. Own-fleet and 3PL riders share the same pool.",sys:["LG1","LG10","LG2","LG5","CH4","X3P"],ex:"E3",ui:[["rbar","Online · Marina zone","Online"],["map",{h:120,route:"30,30 50,30 50,70 75,70",pins:[[30,30],[75,70,"k"]],rider:[22,45]}],["offer"],["btn","Accept · 0:12","grn"]]},
+  {id:"5.4",a:"cus",t:"Watches the food being prepared",d:"Status updates as the restaurant works, with an ETA that is recalculated as real prep and rider signals arrive.",sys:["CO13","EN1","LG2"],ui:[["ab","Order #48213"],["big","&#9832;".replace(/.*/,"~"),"Preparing your food","Shawarma Station is on it"],["tl",1],["eta","19:27 – 19:35","Rider assigned"],["rr","Ahmed · your rider","Heading to the restaurant"]]},
+  {id:"5.5",a:"rid",dev:"rider",t:"Rider picks up the order",d:"Geofence detects arrival at the restaurant; the rider checks the order number and seal, then confirms pickup.",sys:["LG4","CH4","VO1"],ui:[["rbar","At Shawarma Station","Pickup","o"],["big","2","Collect 2 orders","#48213 and #48219"],["check",[["#48213 · 2 items","sealed"],["#48219 · 1 item","sealed"]],[0,1]],["btn","Swipe to confirm pickup","grn"]]},
+  {id:"5.6",a:"cus",t:"Tracks the rider live on a map",d:"Rider GPS points stream in every few seconds; the map, route and countdown update in real time.",sys:["LG4","LG3","LG2","ED4","XMP"],ui:[["map",{h:220,full:true,route:"20,25 45,25 45,70 78,70",pins:[[78,70,"k"]],rider:[45,48]}],["eta","12 min","On the way"],["tl",2],["rr","Ahmed","Honda bike · 4.9 &#9733;"]]},
+  {id:"5.7",a:"cus",t:"Messages or calls the rider",d:"Chat and calls go through masked numbers, so neither side sees the other's phone number. Quick replies cover common cases.",sys:["CC4","XTL"],ui:[["ab","Ahmed · your rider"],["mut","Calls use a private number"],["chat",[["th","I'm at the building, which tower?","Ahmed"],["me","Tower 1, the main lobby. I'll come down"],["th","OK, waiting at reception","Ahmed"]]],["chips",["On my way","Leave at door","Call me"],-1],["inp"]]},
+  {id:"5.8",a:"rid",dev:"rider",t:"Hands over the order",d:"Contactless drop with photo proof, or a PIN for high-value orders. Completing the drop triggers payment capture.",sys:["LG8","CH4"],ex:"E5",ui:[["rbar","At Marina Gate 1","Drop-off","o"],["photo"],["fld","Delivery PIN from customer","4 8 2 1"],["txt","Leave at door: take a clear photo showing the door number."],["btn","Complete delivery","grn"]]},
+  {id:"5.9",a:"rid",dev:"rider",t:"Collects cash (cash-on-delivery orders)",d:"For cash orders the rider records what was collected. The cash becomes a balance the rider owes and is reconciled at deposit.",sys:["PM5","LG6"],ui:[["rbar","Collect payment","Cash","o"],["big","AED","Collect AED 26.00","Customer chose cash on delivery"],["fld","Cash received","AED 30.00"],["fld","Change to return","AED 4.00"],["btn","Cash collected","grn"]]},
+  {id:"5.10",a:"cus",t:"Order delivered; receipt and tax invoice sent",d:"Payment is captured, ledger entries settle, and a VAT-compliant e-invoice is issued and emailed.",sys:["PM1","PM7","CO15","EN1","XTX"],ui:[["notif","Delivered","Enjoy your meal!"],["big","&#10003;","Delivered at 19:31","Paid AED 26.00 with Visa •••• 4242","ok"],["tl",4],["sum",[["Items","AED 39.00"],["Discount","– AED 19.50","g"],["Fees & tip","AED 6.50"]],"AED 26.00"],["lnk","Download tax invoice"]]}
+ ]},
+ {id:"S6", t:"Post-order & support", g:"Close the loop and fix what went wrong", steps:[
+  {id:"6.1",a:"cus",t:"Rates the food and the rider",d:"Separate ratings for restaurant and rider, with tags. These feed vendor quality scores, rider performance and search ranking.",sys:["CO14","VO5"],ui:[["big","&#9733;","How was your order?","Shawarma Station · delivered by Ahmed"],["stars","Food",5],["stars","Delivery",4],["chips",["Hot & fresh","Well packed","Friendly"],0],["fld","Review (optional)","Best shawarma in the Marina"],["btn","Submit"]]},
+  {id:"6.2",a:"cus",t:"Reports a missing item through self-service",d:"Guided help flows resolve most issues without an agent. The customer picks the order, the issue type and the affected items.",sys:["CC1","CC2","DA8"],ui:[["ab","Help with order #48213"],["sec","What went wrong?"],["radio",["Missing or wrong items","Order arrived late","Food quality","Payment or refund","Something else"],0],["sec","Which items?"],["check",[["Fries","AED 9.00"]],[0]],["btn","Next"]]},
+  {id:"6.3",a:"cus",t:"Gets an instant refund",d:"The compensation engine checks order facts and customer history, then refunds automatically to wallet (instant) or card (days).",sys:["CC5","PM8","PM4","ID4"],ui:[["ab","Help with order #48213"],["big","&#10003;","AED 9.00 refunded","Sorry about the fries. It's in your wallet now.","ok"],["sec","Where should we send it?"],["seg",["Wallet · instant","Card · 5–7 days"],0],["btn","Done"]]},
+  {id:"6.4",a:"car",dev:"desk",win:"Care console",t:"Escalates to a live agent",d:"When self-service can't resolve it, the chat moves to an agent with full order context and a suggested remedy within policy.",sys:["CC3","CC4","CH6","CC5","CC6"],ui:[["agent"]]}
+ ]},
+ {id:"S7", t:"Retention & loyalty", g:"Make the second, fifth and fiftieth order effortless", steps:[
+  {id:"7.1",a:"cus",t:"Gets a timely, personal nudge",d:"Segments and send-time models choose who gets which offer and when, within the consent the customer gave in step 2.3.",sys:["EN2","EN3","CO6","EN1","DA4"],ui:[["lock"]]},
+  {id:"7.2",a:"cus",t:"Reorders in one tap",d:"Past orders are rebuilt into a basket, with price and availability rechecked against the live menu.",sys:["CO13","CO11","CO4"],ui:[["ab","Your orders"],["orow","Shawarma Station","Yesterday · AED 26.00 · 2 items","Reorder"],["orow","talabat mart","8 Dec · AED 84.50 · 14 items","Reorder"],["orow","Burger Lab","2 Dec · AED 41.00","Reorder"],["nav",2]]},
+  {id:"7.3",a:"cus",t:"Subscribes to Pro",d:"A recurring subscription with a free trial. Billing, renewal, benefits and churn-save offers run on the subscription service.",sys:["CO9","PM1","PM3","EN5"],ui:[["prohero"],["ben",["Free delivery on thousands of places","Extra discounts every week","Priority support"]],["radio",[["Monthly","AED 19 / mo"],["Yearly · save 17%","AED 190 / yr"]],0],["btn","Start 1-month free trial"]]},
+  {id:"7.4",a:"cus",t:"Refers a friend",d:"A personal code and share link. Rewards pay out only after the friend's first completed order and pass fraud checks.",sys:["EN7","CO8","ID4"],ui:[["ab","Invite friends"],["big","&#127873;".replace(/.*/,"+"),"Give AED 20, get AED 20","When a friend places their first order"],["code","BILAL20"],["btn","Share invite link"],["mut","3 friends joined · AED 60 earned"]]},
+  {id:"7.5",a:"cus",t:"Manages privacy and account data",d:"Consent changes, data export and account deletion. Requests propagate to every system holding personal data, within legal deadlines.",sys:["ID1","ID3","DA7"],ui:[["ab","Privacy & data"],["tgl","Offers & promotions",1],["tgl","Personalised ads",0],["tgl","Share location while ordering",1],["sec","Your data"],["list",["Download my data","Delete my account"]]]}
+ ]},
+ {id:"S8", t:"Behind the scenes", g:"What happens after every order that the customer never sees, and that still costs money", steps:[
+  {id:"8.1",a:"bo",dev:"desk",win:"Vendor settlement",t:"Settles with the restaurant",d:"Commission and fees are netted from the order value, and restaurants are paid out on a weekly cycle.",sys:["BO2","PM7","BO1","XBK"],ui:[["desk",1,`<h5>Vendor settlement · Week 49</h5><div class="flow"><span>Order value</span><em>&#8594;</em><span class="o">– Commission</span><em>&#8594;</em><span class="o">– Ads & fees</span><em>&#8594;</em><span>Payout</span></div><table class="tbl"><tr><th>Restaurant</th><th class="n">Orders</th><th class="n">GMV</th><th class="n">Comm.</th><th class="n">Payout</th></tr><tr><td>Shawarma Station</td><td class="n">1,204</td><td class="n">46,950</td><td class="n">9,390</td><td class="n">36,840</td></tr><tr><td>Burger Lab</td><td class="n">980</td><td class="n">40,180</td><td class="n">8,840</td><td class="n">30,110</td></tr><tr><td>Spice Route</td><td class="n">612</td><td class="n">27,540</td><td class="n">5,230</td><td class="n">22,060</td></tr></table>`]]},
+  {id:"8.2",a:"bo",dev:"desk",win:"Rider earnings",t:"Pays the rider",d:"Per-drop pay, distance, incentives and tips are calculated per rider and paid directly or through the 3PL partner.",sys:["LG6","BO3","LG7","X3P"],ui:[["desk",2,`<h5>Rider earnings · Ahmed K.</h5><div class="kpis"><div><small>Drops</small><b>142</b></div><div><small>Earnings</small><b>1,349</b></div><div><small>Tips</small><b>186</b></div><div><small>Cash owed</small><b class="bad">-412</b></div></div><table class="tbl"><tr><th>Component</th><th class="n">AED</th></tr><tr><td>Per-drop pay (142 &times; 7.00)</td><td class="n">994.00</td></tr><tr><td>Distance bonus</td><td class="n">205.00</td></tr><tr><td>Peak-hour incentive</td><td class="n">150.00</td></tr><tr><td>Customer tips (100%)</td><td class="n">186.00</td></tr></table>`]]},
+  {id:"8.3",a:"bo",dev:"desk",win:"Reconciliation",t:"Reconciles payments, cash and chargebacks",d:"PSP settlements, cash deposits and refunds are matched line by line against the ledger; mismatches and chargebacks are worked as exceptions.",sys:["BO4","PM8","PM5","PM7"],ui:[["desk",3,`<h5>Daily reconciliation · 10 Dec</h5><div class="kpis"><div><small>Matched</small><b class="ok">99.4%</b></div><div><small>Open items</small><b>37</b></div><div><small>Chargebacks</small><b class="bad">6</b></div></div><table class="tbl"><tr><th>Source</th><th class="n">Ledger</th><th class="n">Settled</th><th>Status</th></tr><tr><td>Card acquirer</td><td class="n">1.82M</td><td class="n">1.82M</td><td class="ok">Matched</td></tr><tr><td>Digital wallets</td><td class="n">640K</td><td class="n">640K</td><td class="ok">Matched</td></tr><tr><td>Rider cash</td><td class="n">212K</td><td class="n">205K</td><td class="bad">7K open</td></tr></table>`]]},
+  {id:"8.4",a:"bo",dev:"desk",win:"Analytics",t:"Learns from the data",d:"Every event lands in the warehouse; forecasting, ETA, ranking and fraud models retrain on it, and BI tracks unit economics.",sys:["DA1","DA2","DA4","DA5","DA6"],ui:[["desk",4,`<h5>Orders vs. forecast · Dubai Marina</h5><div class="bars"><i style="height:40%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:88%"></i><i style="height:95%"></i><i class="f" style="height:80%"></i><i class="f" style="height:60%"></i></div><div class="kpis"><div><small>Avg. ETA error</small><b>3.1 min</b></div><div><small>Contact rate</small><b>4.2%</b></div><div><small>Contribution / order</small><b>AED 2.40</b></div></div>`]]},
+  {id:"8.5",a:"bo",dev:"desk",win:"Tax & compliance",t:"Files VAT and regulatory reports",d:"E-invoices are cleared with the tax authority where required; VAT returns and regulatory reports are produced from the ledger.",sys:["CO15","BO8","BO1","XTX"],ui:[["desk",5,`<h5>E-invoicing · status</h5><table class="tbl"><tr><th>Market</th><th class="n">Invoices</th><th>Mode</th><th>Status</th></tr><tr><td>UAE</td><td class="n">412,880</td><td>Reporting</td><td class="ok">Submitted</td></tr><tr><td>KSA</td><td class="n">38,201</td><td>Clearance</td><td class="ok">Cleared</td></tr><tr><td>Kuwait</td><td class="n">205,114</td><td>Archive</td><td class="ok">Stored</td></tr></table><div class="badge">Next VAT return due 28 Jan</div>`]]}
+ ]},
+ {id:"EX", exc:true, t:"When things go wrong", g:"Six failure branches, each leaving the main flow at a specific step", steps:[
+  {id:"E1",a:"cus",from:"4.8",t:"Payment is declined",d:"The issuer declines or 3DS fails. The order is held for a few minutes while the customer retries; the orchestrator may retry on a second acquirer.",sys:["PM1","PM2","EN5"],ui:[["ab","Payment"],["big","&times;","Payment declined","Your bank declined this card. You haven't been charged.","bad"],["radio",[["Apple Pay",""],["Wallet credit","AED 12.00"],["Cash on delivery",""]],0],["btn","Pay with Apple Pay"]]},
+  {id:"E2",a:"cus",from:"5.2",t:"An item is unavailable",d:"The restaurant marks an item out of stock. The customer chooses a replacement or a partial refund; the menu updates for everyone else.",sys:["VO1","CO4","CO13","PM8","EN1"],ui:[["notif","Action needed","Fries are out of stock"],["big","!","Fries are unavailable","Shawarma Station ran out. What should we do?","warn"],["radio",[["Replace with potato wedges","+AED 2"],["Remove and refund","AED 9.00"],["Cancel whole order",""]],0],["btn","Confirm"]]},
+  {id:"E3",a:"cus",from:"5.3",t:"No rider is available",d:"Demand outstrips rider supply. Dispatch widens the search, surge incentives kick in, and the customer is told early, with a goodwill credit.",sys:["LG1","LG6","DA6","CC5","CH5"],ui:[["ab","Order #48213"],["big","&#8987;".replace(/.*/,"…"),"Finding you a rider","It's very busy right now. Your order may be about 10 minutes late.","warn"],["tl",1],["badge","AED 5 credit added for the wait","g"],["btn","OK","ghost"]]},
+  {id:"E4",a:"cus",from:"5.1",t:"Customer cancels",d:"Free before the restaurant accepts; after that, a fee covers food already being made. The authorisation is released or partially captured.",sys:["CO13","PM1","PM8","VO1"],ui:[["ab","Order #48213"],["tl",0],["rr","Shawarma Station","Order #48213"],["sheet","Cancel this order?",[["txt","The restaurant hasn't started yet, so cancelling is free."],["radio",["Ordered by mistake","Taking too long","Changed my mind"],0]],"Cancel order"]]},
+  {id:"E5",a:"rid",dev:"rider",from:"5.8",t:"Customer can't be reached",d:"The rider calls twice through masked calling and waits; support then decides whether to leave, return or discard the order.",sys:["CC4","CC3","LG8","CH5"],ui:[["rbar","At Marina Gate 1","Waiting","o"],["big","!","Customer not answering","Called 2 times · 19:31, 19:33","warn"],["eta","04:32","Waiting timer"],["btn","Call again","ghost"],["btn","Contact support","dark"]]},
+  {id:"E6",a:"cus",from:"4.3",t:"Voucher abuse is flagged",d:"Risk signals (shared device, recycled phone, many accounts) block the voucher and ask for verification instead of silently failing.",sys:["ID4","ID5","CO8","CC1"],ui:[["ab","Offers"],["big","!","We need to verify you","This offer can only be used once per person and device.","warn"],["txt","Your order can continue without the offer, or you can verify your identity to keep it."],["btn","Verify identity"],["btn","Continue without offer","ghost"]]}
+ ]}
+];
+
+/* ================= render page ================= */
+const ALL = [];
+STAGES.forEach(s=>s.steps.forEach(st=>{st.stage=s; st.dev=st.dev||"phone"; ALL.push(st);}));
+const byId = Object.fromEntries(ALL.map(s=>[s.id,s]));
+
+document.getElementById("actors").innerHTML = Object.values(ACTORS).map(a=>`<span><i class="adot" style="background:${a[1]}"></i>${a[0]}</span>`).join("") + `<span style="color:var(--red)"><i class="adot" style="background:var(--red)"></i>Failure branch</span>`;
+document.getElementById("legend").innerHTML = Object.entries(LAYERS).map(([k,v])=>`<span><i style="background:${v[1]}"></i>${k} · ${v[0]}</span>`).join("");
+document.getElementById("chev").innerHTML = STAGES.map(s=>`<a href="#${s.id}" data-s="${s.id}" class="${s.exc?'exc':''}"><b>${s.exc?'!':s.id.slice(1)}</b>${s.t}</a>`).join("");
+
+const chip = id => `<span class="sc ${id.startsWith('X')?'x':''}" style="--c:${LAYERS[layerOf(id)][1]}" title="${SYS[id]}">${id.startsWith('X')?SYS[id].split(' (')[0]:id}</span>`;
+
+document.getElementById("stages").innerHTML = STAGES.map((s,si)=>{
+  const cards = s.steps.map((st,i)=>{
+    const wide = st.dev==="tablet"||st.dev==="desk";
+    const prevWide = i>0 && (s.steps[i-1].dev==="tablet"||s.steps[i-1].dev==="desk");
+    const arrow = i>0 && !s.exc ? `<div class="arr ${(wide||prevWide)?'t':''}">${I.arrow}</div>` : (i>0?'<div style="flex:0 0 22px"></div>':'');
+    return `${arrow}<div class="step ${wide?'wide':''}" data-id="${st.id}" tabindex="0">
+      <div class="slab"><span class="sid">${st.id}</span><i class="adot" style="background:${ACTORS[st.a][1]}"></i>${ACTORS[st.a][0]}${st.from?`<span class="from">· from step ${st.from}</span>`:''}</div>
+      ${renderScreen(st)}
+      <div class="cap"><h3>${st.t}</h3>
+        <div class="chips">${st.sys.map(chip).join("")}</div>
+        ${st.ex?`<a class="exl" href="#EX" onclick="event.stopPropagation()">&#8627; ${st.ex}: ${byId[st.ex].t}</a>`:''}
+      </div></div>`;
+  }).join("");
+  const nx = STAGES[si+1];
+  const next = nx && !s.exc ? `<a class="next" href="#${nx.id}"><i>&#8595;</i>Next: ${nx.t}</a>` : "";
+  return `<section class="stage ${s.exc?'exc':''}" id="${s.id}">
+    <div class="shead"><div class="snum">${s.exc?'!':s.id}</div><div><div class="stitle">${s.t}</div><div class="sgoal">${s.g}</div></div><div class="scount">${s.steps.length} ${s.exc?'branches':'steps'} &#183; scroll &#8594;</div></div>
+    <div class="track">${cards}${next}</div></section>`;
+}).join("");
+
+/* systems toggle */
+const tg = document.getElementById("tg");
+tg.onclick = ()=>{const on=document.body.classList.toggle("showsys"); tg.classList.toggle("on",on); tg.setAttribute("aria-pressed",on);};
+
+/* active stage in nav */
+const links=[...document.querySelectorAll(".chev a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.dataset.s===e.target.id)); const a=links.find(l=>l.dataset.s===e.target.id); a&&a.scrollIntoView({block:"nearest",inline:"nearest"});}})},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll(".stage").forEach(s=>io.observe(s));
+
+/* drawer */
+const drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
+let cur=-1;
+function openStep(i){
+  cur=i; const st=ALL[i];
+  document.getElementById("dId").textContent=st.id;
+  document.getElementById("dStage").textContent=(st.stage.exc?"Failure branch":st.stage.id+" · "+st.stage.t);
+  document.getElementById("dPrev").disabled=i===0;
+  document.getElementById("dNext").disabled=i===ALL.length-1;
+  const groups={}; st.sys.forEach(id=>{(groups[layerOf(id)]=groups[layerOf(id)]||[]).push(id)});
+  const wide = st.dev==="tablet"||st.dev==="desk";
+  document.getElementById("dBody").innerHTML=`
+    <div class="dprev"><div class="dz ${wide?'w':''}">${renderScreen(st)}</div></div>
+    <div><span class="actor"><i class="adot" style="background:${ACTORS[st.a][1]}"></i>${ACTORS[st.a][0]}</span>
+      <h2>${st.t}</h2><p class="desc">${st.d}</p></div>
+    <div class="cnote">Technology cost attributed to this step: <b style="color:#1d4ed8">${money(po(TECHSCR[st.id]||0),3)}</b> per order (USD ${(TECHSCR[st.id]||0).toFixed(1)}mn a year), from the components below.</div>
+    ${st.ex?`<div class="dex">Can fail here: <a href="#" data-go="${st.ex}">${st.ex} · ${byId[st.ex].t} &#8594;</a></div>`:''}
+    ${st.from?`<div class="dex">Branches off the main flow at <a href="#" data-go="${st.from}">step ${st.from} · ${byId[st.from].t} &#8594;</a></div>`:''}
+    <div class="dsys"><h4>Architecture engaged · ${st.sys.length} components</h4>
+      ${Object.entries(groups).map(([l,ids])=>`<div class="dgrp"><div class="gl"><i style="background:${LAYERS[l][1]}"></i>${LAYERS[l][0]}</div><ul>${ids.map(id=>`<li><code>${id.startsWith('X')?'ext':id}</code><span style="flex:1">${SYS[id]}</span>${COMP[id]!=null?`<span style="color:#1d4ed8;font-weight:700;font-size:12px;white-space:nowrap">${money(po(COMP[id]/((UNITS[id]||[1]).length)),3)}</span>`:""}</li>`).join("")}</ul></div>`).join("")}
+    </div>
+    <div class="hint">Use &#8592; &#8594; to move between steps · Esc to close</div>`;
+  document.getElementById("dBody").scrollTop=0;
+  drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden","false");
+}
+function closeD(){drawer.classList.remove("on");scrim.classList.remove("on");drawer.setAttribute("aria-hidden","true");cur=-1;}
+document.getElementById("stages").addEventListener("click",e=>{const s=e.target.closest(".step"); if(s) openStep(ALL.findIndex(x=>x.id===s.dataset.id));});
+document.getElementById("stages").addEventListener("keydown",e=>{if(e.key==="Enter"){const s=e.target.closest(".step"); if(s) openStep(ALL.findIndex(x=>x.id===s.dataset.id));}});
+document.getElementById("dBody").addEventListener("click",e=>{const g=e.target.closest("[data-go]"); if(g){e.preventDefault(); openStep(ALL.findIndex(x=>x.id===g.dataset.go));}});
+document.getElementById("dPrev").onclick=()=>cur>0&&openStep(cur-1);
+document.getElementById("dNext").onclick=()=>cur<ALL.length-1&&openStep(cur+1);
+document.getElementById("dClose").onclick=closeD; scrim.onclick=closeD;
+document.addEventListener("keydown",e=>{if(cur<0)return; if(e.key==="Escape")closeD(); if(e.key==="ArrowRight"&&cur<ALL.length-1)openStep(cur+1); if(e.key==="ArrowLeft"&&cur>0)openStep(cur-1);});
+
+/* =====================================================================
+   COST VIEW
+   Every reported FY 2025 cost dollar (talabat Annual Report 2025, financial
+   review) is placed in exactly one cost step, so the steps add back up to
+   the reported P&L. Estimates that sit inside another line are shown as
+   memo rows and never added twice.
+   b (basis): R reported · A allocated (reported total split by assumption)
+              E estimate (memo, not added) · M memo / pointer (not added)
+              O offset revenue (not added) · B cash cost below Adj. EBITDA
+   ===================================================================== */
+const ORDERS = 585;            // FY25 orders, millions (AR25 p.17)
+const GMV = 9421;              // FY25 GMV, USD mn (AR25 p.18)
+const MREV = 3876;             // FY25 management revenue, USD mn (AR25 p.19)
+const ADJ = 23;                // add-backs: share-based pay 21 + D&A in cost of sales 3 − other 1 (AR25 p.20)
+const AED = 3.6725;
+let CCY = "USD";
+const po = mn => mn/ORDERS;
+const money = (usd,dp=2) => (usd<0?"−":"") + (CCY==="USD" ? "$"+Math.abs(usd).toFixed(dp) : "AED "+(Math.abs(usd)*AED).toFixed(dp));
+const rng = r => `${money(r[0])}–${money(r[1]).replace(/^\$|^AED /,"")}`;
+
+const BASIS = {R:"Reported",A:"Allocated",E:"Estimate",M:"Memo",O:"Offset",B:"Below EBITDA"};
+
+const ZERO = ["3.1","3.2","3.3","3.4","3.5","3.6","3.7","4.1","4.2","4.4","4.5","4.6","6.1","7.2","7.5"];
+const COST = [
+ {id:"C1", grp:"j", t:"Acquire the customer", g:"Getting someone to install and open the app. Paid for up front, spread here across every order.",
+  scr:["1.1","1.2","1.3"], arch:["EN4","EN7","ED6","CH2","XAD","XAS"], lines:[
+  {n:"Paid media: social, search (SEM), display, video, TV and radio", d:"Campaign spend; scales with acquisition targets", ty:"Variable", b:"R", mn:67, src:"AR25 p.20 and note 17(b): customer acquisition costs"},
+  {n:"Brand, influencers, sponsorships, marketing staff and tools", d:"Mostly a set budget", ty:"Semi-variable", b:"R", mn:29, src:"AR25 p.20 and note 17(c): other marketing expenses"},
+  {n:"Attribution and deep-link SDK fees", d:"Per attributed install or event", ty:"Variable", b:"M", v:"small · in this step's technology line"},
+  {n:"Referral reward paid when the friend orders", d:"Per successful referral", ty:"Contra-revenue", b:"M", v:"counted in C3 when redeemed"},
+  {n:"App store commission", d:"Not charged on physical goods and delivery", ty:"None", b:"M", v:"$0"},
+  {n:"SEO landing pages and web hosting", d:"Traffic", ty:"Fixed", b:"M", v:"in this step's technology line"}
+ ]},
+ {id:"C2", grp:"j", t:"Sign up and verify", g:"Identity, OTP and fraud systems behind sign-up, plus maps lookups for the address. No booked cost of its own beyond technology.",
+  scr:["2.1","2.2","2.3","2.4"], arch:["ID1","ID2","ID4","ID5","CO2","LG3","XSM","XMP"], lines:[
+  {n:"One-time passcode by SMS or WhatsApp", d:"1–2 messages per sign-up or re-login", ty:"Variable", b:"E", r:[0.02,0.06], suf:" per message · in this step's technology line"},
+  {n:"Address search and geocoding API calls", d:"Per lookup", ty:"Variable", b:"E", v:"≈ half a cent per call · in this step's technology line"},
+  {n:"Device fingerprinting and risk scoring", d:"Per sign-up or login check", ty:"Variable", b:"E", v:"fractions of a cent · in this step's technology line"},
+  {n:"Welcome-offer voucher", d:"Cost lands when it is redeemed", ty:"Contra-revenue", b:"M", v:"counted in C3"},
+  {n:"Consent and privacy platform", d:"Licence", ty:"Fixed", b:"M", v:"in this step's technology line"}
+ ]},
+ {id:"C0", grp:"j", t:"Browse, choose and build the basket", g:"No variable cost per order. Search, menus, ratings, tips and reorders run on technology the company pays for anyway; this step carries its share of it.",
+  scr:ZERO, arch:["CO5","CO6","CO4","CO7","CO11","CO14","EN5","EN6","VO6","ED4"], lines:[
+  {n:"Sponsored listings shown while browsing (3.5)", d:"Partner ad budgets", ty:"Revenue", b:"O", v:"earned in C11"},
+  {n:"Delivery and service fees shown in the basket", d:"Charged per order", ty:"Revenue", b:"O", v:"earned in C7"},
+  {n:"Rider tip chosen at checkout (4.6)", d:"Passed 100% to the rider", ty:"None", b:"M", v:"$0 to talabat"}
+ ]},
+ {id:"C3", grp:"j", t:"Discount the basket", g:"talabat-funded money off at checkout. Partner-funded discounts cost talabat nothing.",
+  scr:["2.4","4.3","7.4","E6"], arch:["CO8","CO9","CO7","ID4"], lines:[
+  {n:"talabat-funded vouchers: welcome, retention, win-back, referral", d:"Redemptions × voucher value", ty:"Contra-revenue", b:"R", mn:89, src:"AR25 p.20: direct talabat-funded vouchering in customer acquisition and retention costs"},
+  {n:"talabat pro free delivery and member discounts", d:"Pro members drive 51% of GMV (Jun 2026)", ty:"Revenue foregone", b:"M", v:"shows as lower delivery-fee revenue in C7"},
+  {n:"Partner-funded discounts", d:"Paid by restaurants and shops", ty:"None", b:"M", v:"$0 to talabat · partners funded USD 404mn in H1 2026 (7.2% of GMV)"},
+  {n:"Bank and card co-funded offers", d:"Paid by banks and card issuers", ty:"None", b:"M", v:"$0 to talabat"},
+  {n:"Voucher abuse prevented (E6)", d:"Risk engine blocks repeat claims", ty:"Fixed", b:"M", v:"risk tooling in this step's technology line"},
+  {n:"Offset: talabat pro subscription fees", d:"Members × monthly or yearly fee", ty:"Revenue", b:"O", mn:74, src:"AR25 p.17: subscription revenue"}
+ ]},
+ {id:"C4", grp:"j", t:"Take the payment", g:"Every online payment pays acceptance fees. Cash orders avoid them but cost money to collect.",
+  scr:["4.7","4.8","4.9","5.9","5.10","E1"], arch:["PM1","PM2","PM3","PM5","PM6","PM7","XCN","XBN"], lines:[
+  {n:"Card and wallet acceptance fees (interchange, scheme, acquirer markup)", d:"≈70% of orders paid online × ≈2% of a USD 16.10 order", ty:"Variable", b:"A", mn:135, src:"Estimate carved out of 'other direct costs', which AR25 note 16 says include payment service providers"},
+  {n:"3-D Secure and card-token fees", d:"Per authentication or token", ty:"Variable", b:"E", r:[0.01,0.03], suf:" per card order · within the line above"},
+  {n:"Buy-now-pay-later merchant fees", d:"≈3–6% of BNPL orders", ty:"Variable", b:"E", v:"small share of orders · within the line above"},
+  {n:"Chargebacks and payment-fraud losses", d:"≈0.05–0.10% of GMV", ty:"Variable", b:"E", r:[0.01,0.02], suf:" · within the line above"},
+  {n:"Failed or retried authorisations (E1)", d:"Per attempt", ty:"Variable", b:"E", v:"fractions of a cent · within the line above"},
+  {n:"Cash on delivery: handling, leakage, deposits", d:"Cash share of orders", ty:"Variable", b:"M", v:"inside C7 and C12"},
+  {n:"Payment orchestration platform and PCI compliance", d:"Licences and audits", ty:"Fixed", b:"M", v:"in this step's technology line"},
+  {n:"Offset: online-payment fees some partners pay", d:"Per partner contract", ty:"Revenue", b:"O", v:"part of commission revenue"}
+ ]},
+ {id:"C5", grp:"j", t:"Hand the order to the partner", g:"Getting the order onto the restaurant's tablet or POS and keeping it moving.",
+  scr:["5.2","E2"], arch:["VO1","VO2","VO3","VO4","CH3","XPOS"], lines:[
+  {n:"Order transmission and handling: tablets, data SIMs, POS integration, order-ops monitoring", d:"Per order and per active partner", ty:"Semi-variable", b:"A", mn:100, src:"Part of 'order processing and handling costs' USD 180mn, 1.9% of GMV (AR25 p.19). The split with C9 is an assumption"},
+  {n:"Vendor tablet device", d:"≈ USD 150–300 per partner, replaced every 2–3 years", ty:"Capex", b:"E", v:"within the line above"},
+  {n:"POS integration aggregator", d:"Per integrated order", ty:"Variable", b:"E", r:[0.02,0.05], suf:" per order · within the line above"},
+  {n:"Item unavailable: refund or substitute (E2)", d:"Stock-out rate", ty:"Contra-revenue", b:"M", v:"counted in C9"},
+  {n:"Order rejected by the partner", d:"Rejection rate", ty:"Variable", b:"M", v:"counted in C9"}
+ ]},
+ {id:"C6", grp:"j", t:"Pick and pack in a dark store (talabat mart)", g:"talabat's own grocery stores buy stock, staff stores and pack orders. Spread across all orders here; far higher per mart order.",
+  scr:["5.2"], arch:["LG9","CO4","DA6"], lines:[
+  {n:"Cost of goods sold for talabat mart (incl. store staff, packaging, waste)", d:"Mart GMV USD 1.25bn; ~95% of mart GMV is booked as revenue", ty:"Variable", b:"A", mn:860, src:"'Other direct costs' USD 995mn (AR25 p.19 and note 16) less the payment fees moved to C4"},
+  {n:"Store staff: pickers, packers, managers (2,408 tMart and kitchens employees)", d:"Shifts per store", ty:"Semi-variable", b:"M", v:"within the line above", sub:1},
+  {n:"Packaging, bags, cold-chain consumables", d:"Per order", ty:"Variable", b:"M", v:"within the line above", sub:1},
+  {n:"Shrinkage, expiry and waste", d:"Inventory turns", ty:"Variable", b:"M", v:"within the line above", sub:1},
+  {n:"Store rent (lease payments, ~160 dark stores)", d:"Number and size of stores", ty:"Fixed", b:"B", mn:40, src:"AR25 p.21 cash-flow bridge"},
+  {n:"Store fit-out and equipment (capex)", d:"New stores and density", ty:"Capex", b:"B", mn:58, src:"AR25 p.21 cash-flow bridge (≈0.6% of GMV)"},
+  {n:"Store fixed costs were 5.7% of UAE mart GMV in Q2 2026", d:"Leasing, managers, overheads, utilities", ty:"Fixed", b:"M", v:"Q2 2026 results p.8"}
+ ]},
+ {id:"C7", grp:"j", t:"Deliver the order", g:"The single biggest cost: paying riders, mostly through third-party fleet partners. Customer delivery and service fees recover more than half of it.",
+  scr:["5.3","5.5","5.6","5.8","E3","E5"], arch:["LG1","LG2","LG3","LG4","LG5","LG6","LG7","LG8","LG10","CH4","X3P","XMP"], lines:[
+  {n:"Rider pay through 3PL partners: per drop, distance, waiting, incentives and surge", d:"Drops × pay rate; peaks need incentives", ty:"Variable", b:"R", mn:1457, src:"AR25 p.19 delivery costs; USD 1.5bn paid to 157k riders (p.17)"},
+  {n:"of which base per-drop and distance pay (≈75%)", d:"Drops and kilometres", ty:"Variable", b:"E", r:[1.80,1.95], suf:"", sub:1},
+  {n:"of which incentives, peak and surge bonuses (≈15%, incl. E3)", d:"Demand peaks, weather, rider shortages", ty:"Variable", b:"E", r:[0.30,0.45], suf:"", sub:1},
+  {n:"of which 3PL margin, insurance, visas, gear (≈10%)", d:"Fleet partner contracts", ty:"Semi-variable", b:"E", r:[0.20,0.30], suf:"", sub:1},
+  {n:"Fleet managers and on-ground tPatrollers (961 + 888 staff)", d:"Headcount", ty:"Fixed", b:"M", v:"split across delivery costs and G&A; not itemised"},
+  {n:"Failed delivery (E5): rider still paid, food written off", d:"Failure rate", ty:"Variable", b:"M", v:"rider pay above; refund in C9"},
+  {n:"Routing, ETA and distance-matrix map calls", d:"Several calls per order", ty:"Variable", b:"E", r:[0.01,0.03], suf:" · in this step's technology line"},
+  {n:"Rider tips", d:"Paid by the customer, 100% to the rider", ty:"None", b:"M", v:"$0 to talabat"},
+  {n:"Offset: delivery and service fees paid by customers", d:"Fee per order; lower for pro members", ty:"Revenue", b:"O", mn:859, src:"AR25 p.19"}
+ ]},
+ {id:"C8", grp:"j", t:"Keep the customer informed", g:"Status updates, live tracking and rider contact. Its cost is the messaging, maps and tracking technology it runs on.",
+  scr:["5.1","5.4","5.6","5.7","5.10"], arch:["EN1","CC4","LG4","CO15","XSM","XTL","XTX"], lines:[
+  {n:"Push notifications", d:"Per status change", ty:"Variable", b:"E", v:"≈ $0"},
+  {n:"SMS fallback and WhatsApp updates", d:"Per message", ty:"Variable", b:"E", r:[0.01,0.05], suf:" per message · in this step's technology line"},
+  {n:"Masked calls and chat between customer and rider (5.7, E5)", d:"Per minute", ty:"Variable", b:"E", r:[0.01,0.03], suf:" per minute · in this step's technology line"},
+  {n:"Live-tracking map tiles and location streaming", d:"Per tracking session", ty:"Variable", b:"E", v:"in this step's technology line"},
+  {n:"Email receipt and e-invoice issue or clearance (e.g. KSA)", d:"Per invoice", ty:"Variable", b:"E", v:"fractions of a cent · in this step's technology line"}
+ ]},
+ {id:"C9", grp:"j", t:"Support and make good", g:"Contacts, refunds and goodwill when something goes wrong. Most of the failure branches land here.",
+  scr:["6.2","6.3","6.4","E2","E3","E4","E5"], arch:["CC1","CC2","CC3","CC4","CC5","CC6","PM8","PM4","DA8"], lines:[
+  {n:"Contact centre: 1,006 in-house agents, outsourced overflow, telephony, ticketing", d:"Contacts per order × handling time", ty:"Semi-variable", b:"A", mn:80, src:"Rest of 'order processing and handling costs' USD 180mn (AR25 p.19). The split with C5 is an assumption"},
+  {n:"AI chatbot and LLM self-service", d:"Per conversation", ty:"Variable", b:"E", r:[0.01,0.03], suf:" per chat · within the line above"},
+  {n:"Refunds, compensation and goodwill credits (missing items, late or cold food, E2–E5)", d:"Issue rate × refund value", ty:"Contra-revenue", b:"A", mn:31, src:"'Vouchers and other discounts' USD 120mn (AR25 p.19) less USD 89mn vouchering in C3"},
+  {n:"Cancelled after cooking (E4): partner still paid for the food", d:"Late-cancellation rate", ty:"Variable", b:"M", v:"within the line above"},
+  {n:"Chargeback dispute handling", d:"Per dispute", ty:"Variable", b:"M", v:"inside C4 and C12"}
+ ]},
+ {id:"C10", grp:"j", t:"Retain and re-engage", g:"Bringing customers back. The money spent lands elsewhere: vouchers in C3, waived pro delivery fees in C7.",
+  scr:["7.1","7.3"], arch:["EN2","EN3","EN5","CO6","CO9","CO10"], lines:[
+  {n:"CRM campaigns: push, email, WhatsApp", d:"Per send", ty:"Variable", b:"E", r:[0,0.02], suf:" per message · in this step's technology line"},
+  {n:"Retention and win-back vouchers", d:"Redeemed at checkout", ty:"Contra-revenue", b:"M", v:"counted in C3"},
+  {n:"talabat pro free-delivery benefit", d:"Pro orders × waived fee", ty:"Revenue foregone", b:"M", v:"lower fee revenue in C7; fees offset in C3"},
+  {n:"talabat pro programme investment (FY 2026 plan)", d:"Part of USD 75mn strategic opex", ty:"Semi-variable", b:"M", v:"FY26 plan · Q2 2026 results p.12"},
+  {n:"Segmentation, personalisation and experimentation tools", d:"Licences and compute", ty:"Fixed", b:"M", v:"in this step's technology line"}
+ ]},
+ {id:"C11", grp:"a", t:"Win and enable partners", g:"Signing restaurants and shops and keeping them selling. Not a customer screen, but every order depends on it.",
+  scr:[], arch:["CO3","CO4","VO5","VO6","CH3","CH8"], lines:[
+  {n:"Restaurant acquisition and partner sales support", d:"New partners, account management", ty:"Semi-variable", b:"R", mn:98, src:"AR25 p.20 and note 17(a)"},
+  {n:"Sales team (874 employees)", d:"Headcount", ty:"Fixed", b:"M", v:"within the line above (assumption)"},
+  {n:"Menu digitisation, photography, onboarding and checks", d:"Per new partner", ty:"Variable", b:"M", v:"within the line above"},
+  {n:"Offset: advertising and listing fees (sponsored listings, 3.5)", d:"Partner ad budgets", ty:"Revenue", b:"O", mn:323, src:"AR25 p.17–19 (3.4% of GMV)"}
+ ]},
+ {id:"C12", grp:"a", t:"Settle and reconcile", g:"Paying partners, matching every payment and cash deposit to the ledger.",
+  scr:["8.1","8.2","8.3"], arch:["BO2","BO3","BO4","PM5","PM7","PM8","XBK"], lines:[
+  {n:"Finance operations: settlement, reconciliation, payout runs, bank charges", d:"Payout volume and exceptions", ty:"Semi-variable", b:"A", mn:15, src:"Assumed share of G&A excl. D&A, USD 122mn (AR25 p.20)"},
+  {n:"Partner payout transfers (weekly, bi-weekly or monthly)", d:"Per transfer", ty:"Variable", b:"E", v:"within the line above"},
+  {n:"Rider payouts", d:"Paid through 3PL partners", ty:"Variable", b:"M", v:"inside C7"},
+  {n:"Rider cash deposits (cash on delivery)", d:"Cash volume", ty:"Variable", b:"M", v:"within the line above"},
+  {n:"Benefit: partner payables float (USD 198mn at year end)", d:"Settlement terms", ty:"Working capital", b:"M", v:"a cash benefit, not a cost"}
+ ]},
+ {id:"C13", grp:"a", t:"Run the platform and the company", g:"Head office, group services and the technology no single journey step uses (security, CI/CD, ERP, BI). Fixed in the short term, so the cost per order falls as orders grow.",
+  scr:["8.4","8.5"], arch:["PL1","PL2","PL6","PL8","PL9","DA1","DA4","ED1","ED3","ID6","BO1","BO8"], lines:[
+  {n:"Delivery Hero shared group costs: non-technology global services", d:"Group recharge", ty:"Fixed", b:"A", mn:31, src:"Shared group cost USD 156mn (AR25 p.20; note 23: the parent's charges for use of global services). Assumed 20% non-tech; the other 80% (USD 125mn) is in the technology pool"},
+  {n:"G&A: support functions (1,248 staff), consulting, office, travel, telecom, insurance", d:"Headcount and contracts", ty:"Fixed", b:"A", mn:107, src:"G&A excl. D&A USD 122mn less USD 15mn in C12"},
+  {n:"Capitalised product development", d:"Engineering time on new features", ty:"Capex", b:"M", v:"part of USD 58mn capex; not split out"},
+  {n:"Tax and regulatory: e-invoicing, VAT, regulatory reporting", d:"Per market", ty:"Fixed", b:"M", v:"inside the lines above"},
+  {n:"Corporate income tax (15.5% effective rate)", d:"Profit before tax", ty:"Tax", b:"B", mn:85, src:"AR25 p.21"}
+ ]}
+];
+
+/* ---------------- technology cost model ----------------
+   Pool (FY25): IT expense USD 60mn (reported) + 80% of Delivery Hero shared
+   group cost USD 156mn = USD 125mn (assumption) -> USD 185mn.
+   1. Pool split across architecture layers and components (estimates, TW weights).
+   2. Each component's cost split equally across the journey steps (screens) that
+      use it; each screen's share goes to the cost step(s) it belongs to.
+   3. Components no screen uses go to C13.                                   */
+const TECH_IT = 60, TECH_SHARED = 125, TECH_POOL = TECH_IT + TECH_SHARED;
+const LAYER_TECH = {CH:16,ED:10,ID:12,CO:34,PM:9,VO:9,LG:36,EN:16,CC:6,IN:5,DA:18,BO:6,PL:8};
+const LAYER_WHY = {
+  CH:"Mobile and web engineering for the customer, vendor and rider apps and consoles",
+  ED:"CDN and image delivery, WAF and bot defence, API gateway, BFFs, feature flags, app SDKs",
+  ID:"Login and OTP messages, fraud and device-risk vendors, consent, IAM and secrets",
+  CO:"Search and recommendation compute and ML, catalogue, pricing, promotions, cart, checkout, order management",
+  PM:"Payment orchestration, token vault, wallet, ledger and refunds (excluding per-transaction PSP fees)",
+  VO:"Order relay, POS integrations, prep-time models, vendor portal and the ads platform",
+  LG:"Dispatch, ETA and batching models, maps and routing APIs, GPS ingestion, rider app back-end, shift planning",
+  EN:"Push, SMS, WhatsApp and email sends, CRM, CDP, attribution, experimentation",
+  CC:"Help centre, chatbot / LLM, ticketing licences, masked calling",
+  IN:"Event streaming and workflow orchestration",
+  DA:"Warehouse and lake, streaming, feature store, ML training and serving, BI, GenAI gateway",
+  BO:"ERP, settlement and payout engines, reconciliation, HR and contract systems",
+  PL:"Shared cloud platform, databases, CI/CD, observability, security operations, DR"
+};
+const TW = {
+  CH1:6,CH2:1.5,CH3:2,CH4:3,CH5:1.5,CH6:1,CH7:0.5,CH8:0.5,
+  ED1:3,ED2:2,ED3:2,ED4:1.5,ED5:0.5,ED6:1,
+  ID1:2,ID2:2.5,ID3:0.5,ID4:4,ID5:1.5,ID6:1,ID7:0.5,
+  CO1:1,CO2:2,CO3:1,CO4:3,CO5:6,CO6:6,CO7:2.5,CO8:2.5,CO9:1.5,CO10:0.5,CO11:1.5,CO12:2,CO13:3,CO14:1,CO15:0.5,
+  PM1:2,PM2:0.5,PM3:1.5,PM4:1.5,PM5:0.5,PM6:0.5,PM7:1.5,PM8:1,
+  VO1:2,VO2:2,VO3:1,VO4:0.5,VO5:1,VO6:2.5,
+  LG1:6,LG2:4,LG3:10,LG4:5,LG5:3,LG6:2,LG7:1,LG8:1.5,LG9:2,LG10:1.5,
+  EN1:6,EN2:3,EN3:2.5,EN4:2,EN5:1,EN6:0.5,EN7:1,
+  CC1:0.5,CC2:1,CC3:1.5,CC4:2,CC5:0.5,CC6:0.5,
+  IN1:2.5,IN2:1.5,IN3:0.5,IN4:0.5,
+  DA1:5,DA2:2,DA3:1.5,DA4:4,DA5:1.5,DA6:1.5,DA7:0.5,DA8:2,
+  BO1:1.5,BO2:1.5,BO3:0.5,BO4:1,BO5:0.3,BO6:0.5,BO7:0.2,BO8:0.5,
+  PL1:1,PL2:1,PL3:0.5,PL4:0.5,PL5:1.5,PL6:1.5,PL7:0.3,PL8:0.5,PL9:1,PL10:0.2
+};
+const COMP = {};
+Object.keys(TW).forEach(id=>{const L=layerOf(id); const sum=Object.keys(TW).filter(k=>layerOf(k)===L).reduce((a,k)=>a+TW[k],0); COMP[id]=LAYER_TECH[L]*TW[id]/sum;});
+const SCR2STEP = {}; COST.forEach(s=>s.scr.forEach(id=>(SCR2STEP[id]=SCR2STEP[id]||[]).push(s.id)));
+const UNITS = {};
+ALL.forEach(st=>st.sys.forEach(c=>{ if(COMP[c]!=null) (UNITS[c]=UNITS[c]||[]).push(st.id); }));
+COST.filter(s=>!s.scr.length).forEach(s=>s.arch.forEach(c=>{ if(COMP[c]!=null) (UNITS[c]=UNITS[c]||[]).push("@"+s.id); }));
+const TECHSTEP={}, TECHSTEPC={}, TECHSCR={};
+const addT=(step,c,v)=>{ TECHSTEP[step]=(TECHSTEP[step]||0)+v; (TECHSTEPC[step]=TECHSTEPC[step]||{})[c]=(TECHSTEPC[step][c]||0)+v; };
+Object.keys(COMP).forEach(c=>{
+  const u=UNITS[c]||[];
+  if(!u.length){ addT("C13",c,COMP[c]); return; }
+  const per=COMP[c]/u.length;
+  u.forEach(id=>{
+    if(id[0]==="@"){ addT(id.slice(1),c,per); return; }
+    TECHSCR[id]=(TECHSCR[id]||0)+per;
+    const steps=SCR2STEP[id]||["C13"]; steps.forEach(s=>addT(s,c,per/steps.length));
+  });
+});
+
+const base    = s => s.lines.filter(l=>["R","A"].includes(l.b) && l.mn).reduce((a,l)=>a+l.mn,0);
+const counted = s => base(s) + (TECHSTEP[s.id]||0);
+const below   = s => s.lines.filter(l=>l.b==="B" && l.mn).reduce((a,l)=>a+l.mn,0);
+const offset  = s => s.lines.filter(l=>l.b==="O" && l.mn).reduce((a,l)=>a+l.mn,0);
+const TOTAL = COST.reduce((a,s)=>a+counted(s),0);   // should equal 120 + 2,632 + 531 = 3,283
+
+function thumbs(ids){
+  if(!ids.length) return `<div class="noscr">No customer screen: runs behind the scenes</div>`;
+  return `<div class="thumbs">${ids.map(id=>{const st=byId[id]; return `<div class="th ${id.startsWith('E')?'ex':''}" data-open="${id}" title="${st.id} · ${st.t}"><div class="tz">${renderScreen(st)}</div><span>${id}</span></div>`}).join("")}</div>`;
+}
+function lineRow(l){
+  const cls = l.b==="O"?"off":l.b==="B"?"bel":(["R","A"].includes(l.b)&&l.mn)?"":"memo";
+  let val;
+  if(l.mn!=null) val = (l.b==="O"?"+":"") + money(po(l.mn));
+  else if(l.r) val = "≈ "+rng(l.r)+(l.suf||"");
+  else val = l.v||"";
+  return `<tr class="${cls} ${l.sub?'sub':''}"><td>${l.n}${l.src?`<span class="src">${l.src}</span>`:""}</td><td class="d">${l.d}</td><td><span class="ty">${l.ty}</span></td><td><span class="bt ${l.b}">${BASIS[l.b]}</span></td><td class="n">${val}</td></tr>`;
+}
+function techRows(s){
+  const t=TECHSTEP[s.id]; if(!t) return "";
+  const byL={}; Object.entries(TECHSTEPC[s.id]).forEach(([c,v])=>{const L=layerOf(c); (byL[L]=byL[L]||{v:0,c:[]}); byL[L].v+=v; byL[L].c.push([c,v]);});
+  const parts=Object.entries(byL).sort((a,b)=>b[1].v-a[1].v);
+  return `<tr class="tech"><td><b>Technology behind this step</b><span class="src">Share of the USD 185mn technology pool (IT USD 60mn + 80% of Delivery Hero shared group cost). Split across components by estimate, then by how many steps use each component. See the architecture map.</span></td><td class="d">Mostly fixed; falls per order as volume grows</td><td><span class="ty">Fixed</span></td><td><span class="bt A">Allocated</span></td><td class="n">${money(po(t),3)}</td></tr>`
+   + parts.map(([L,o])=>`<tr class="techs"><td>${LAYERS[L][0]}</td><td class="d" colspan="3">${o.c.sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>SYS[x[0]]).join(", ")}${o.c.length>4?` +${o.c.length-4} more`:""}</td><td class="n">${money(po(o.v),3)}</td></tr>`).join("");
+}
+function costRow(s){
+  const c=counted(s), b=below(s), o=offset(s), pc=po(c), t=TECHSTEP[s.id]||0;
+  const share = c/TOTAL*100;
+  let notes="";
+  if(o) notes += `<div class="cnote">Recovers <b>${money(po(o))}</b> in revenue${s.id==="C7"?`. Net delivery cost: <b style="color:var(--ink)">${money(po(c-o))}</b> per order (6.3% of GMV)`:""}.</div>`;
+  if(b) notes += `<div class="cnote k">Plus <b>${money(po(b))}</b> per order paid in cash below Adj. EBITDA (rent, capex or tax).</div>`;
+  if(!base(s) && t) notes += `<div class="cnote k">No booked cost of its own: the whole figure is this step's share of <b>technology</b>.</div>`;
+  return `<section class="crow" id="${s.id}">
+    <div><span class="cid">${s.id}</span><h3>${s.t}</h3><p class="g">${s.g}</p>${thumbs(s.scr)}
+      <div class="archc">${s.arch.map(chip).join("")}</div></div>
+    <div><table class="ctab"><thead><tr><th>Cost line</th><th>What drives it</th><th>Type</th><th>Basis</th><th style="text-align:right">Per order</th></tr></thead><tbody>${techRows(s)}${s.lines.map(lineRow).join("")}</tbody></table></div>
+    <div class="cr"><small>Counted cost per order</small><div class="camt ${c?'':'z'}">${money(pc)}</div>
+      <div class="cmeter"><i style="width:${Math.max(share,c?1:0)}%"></i></div>
+      <small>${c?share.toFixed(1)+"% of all costs · "+(c/GMV*100).toFixed(1)+"% of GMV":"No added cost"}</small>
+      <small>${c?"FY25: USD "+Math.round(c).toLocaleString()+"mn":""}</small>${t?`<span class="techamt">of which technology ${money(po(t),3)} (USD ${t.toFixed(1)}mn)</span>`:""}${notes}</div>
+  </section>`;
+}
+function renderCost(){
+  const rev = po(MREV), tot = po(TOTAL), ebit = rev - tot + po(ADJ);
+  const revParts = [["Commission",1297,"#FF5A00"],["Delivery & service fees",859,"#f59e0b"],["Advertising",323,"#2563eb"],["Subscriptions & other (incl. mart sales)",1397,"#16a34a"]];
+  const max = rev, H = 250;
+  let run = rev;
+  const cols = [{lab:"Revenue",val:rev,top:rev,h:rev,col:"#16a34a",id:""}];
+  COST.forEach(s=>{const c=po(counted(s)); cols.push({lab:s.t.replace(/\(.*\)/,""),id:s.id,val:-c,top:run,h:c,col:"#FF5A00",tech:po(TECHSTEP[s.id]||0)}); run-=c;});
+  cols.push({lab:"Non-cash add-backs",id:"",val:po(ADJ),top:run+po(ADJ),h:po(ADJ),col:"#9ca3af"});
+  cols.push({lab:"Adj. EBITDA",id:"",val:ebit,top:ebit,h:ebit,col:"#0f7a45",tot:1});
+  const y = v => H - v/max*H;
+  const wf = cols.map(c=>`<div class="wfc" ${c.id?`data-go="${c.id}"`:""} title="${c.lab}: ${money(c.val)}">
+      <div class="val" style="top:${y(c.top)-16}px;color:${c.val<0?'var(--ink2)':c.col}">${c.val<0?"−":""}${money(Math.abs(c.val))}</div>
+      <div class="bar" style="top:${y(c.top)}px;height:${Math.max(c.h/max*H,2)}px;background:${c.col};overflow:hidden">${c.tech?`<i style="display:block;height:${Math.max(c.tech/max*H,2)}px;background:#1d4ed8"></i>`:""}</div></div>`).join("");
+  const wfl = cols.map(c=>`<div class="${c.tot?'tot':''}">${c.id?`<b>${c.id}</b>`:"<b>&nbsp;</b>"}${c.lab}</div>`).join("");
+  document.getElementById("cost").innerHTML = `
+  <div class="cbox">
+    <div class="chd"><div><h2>One average order, FY 2025</h2><p>What talabat earns on an average order, and which journey steps spend it. Figures are the FY 2025 annual report totals divided by 585mn orders, so mart, food and grocery orders are blended.</p></div>
+      <div class="ccy" id="ccy"><button data-c="USD" class="${CCY==='USD'?'on':''}">USD</button><button data-c="AED" class="${CCY==='AED'?'on':''}">AED</button></div></div>
+    <div class="kp">
+      <div><small>Orders</small><b>585mn</b><em>FY 2025</em></div>
+      <div><small>Customer pays (avg. order)</small><b>${money(po(GMV))}</b><em>GMV ÷ orders</em></div>
+      <div><small>talabat revenue</small><b>${money(rev)}</b><em>${(MREV/GMV*100).toFixed(0)}% of order value</em></div>
+      <div><small>Cost of all steps</small><b>${money(tot)}</b><em>${(TOTAL/GMV*100).toFixed(1)}% of order value</em></div>
+      <div class="hl"><small>Adj. EBITDA</small><b>${money(ebit)}</b><em>6.5% of order value</em></div>
+      <div><small>of which technology</small><b style="color:#1d4ed8">${money(po(TECH_POOL))}</b><em>${(TECH_POOL/GMV*100).toFixed(1)}% of order value</em></div>
+      <div><small>Q2 2026 Adj. EBITDA</small><b>5.0%</b><em>of GMV, after the USD 175mn investment plan</em></div>
+    </div>
+    <small style="font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em">Where the revenue comes from</small>
+    <div class="rev">${revParts.map(p=>`<div style="flex:${p[1]};background:${p[2]}">${money(po(p[1]))}</div>`).join("")}</div>
+    <div class="revl">${revParts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}</span>`).join("")}<span style="color:var(--mut)">Before vouchers and discounts of ${money(po(120))}, which are costed in C3 and C9</span></div>
+    <small style="font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em">Where it goes, step by step · click a bar</small>
+    <div class="wf">${wf}</div>
+    <div class="wfl">${wfl}</div>
+    <div class="legendc"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1d4ed8"></i>Technology share of the step</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FF5A00"></i>Everything else</span></div>
+    <div class="legendc"><b style="color:var(--ink)">Basis:</b>
+      <span><span class="bt R">Reported</span>a line straight from the annual report</span>
+      <span><span class="bt A">Allocated</span>a reported total split between steps by assumption</span>
+      <span><span class="bt E">Estimate</span>industry rate, shown for completeness, not added</span>
+      <span><span class="bt M">Memo</span>sits inside another line, not added</span>
+      <span><span class="bt O">Offset</span>revenue earned at this step</span>
+      <span><span class="bt B">Below EBITDA</span>cash cost outside Adj. EBITDA</span></div>
+  </div>
+
+  <div class="cgroup"><div class="cgh"><h2>Along the customer journey</h2><span>${COST.filter(s=>s.grp==="j").length} steps, in the order the customer meets them</span></div>
+    ${COST.filter(s=>s.grp==="j").map(costRow).join("")}
+  </div>
+  <div class="cgroup"><div class="cgh"><h2>Always on, behind the scenes</h2><span>3 steps every order depends on</span></div>
+    ${COST.filter(s=>s.grp==="a").map(costRow).join("")}
+  </div>
+  <div class="cbox" style="margin-top:30px" id="SRC">
+    <div class="chd"><div><h2>Sources and assumptions</h2></div></div>
+    <ul class="srcs">
+      <li><b>talabat Annual Report 2025</b>: GMV USD 9,421mn, 585mn orders, management revenue USD 3,876mn (p.17–19); cost of sales USD 2,632mn = delivery 1,457 + order processing and handling 180 + other direct 995 (p.19); marketing 193 = restaurant acquisition 98 + customer acquisition 67 + other 29, IT 60, G&A excl. D&A 122, other incl. shared group costs 156 (p.20); vouchering USD 89mn (p.20); capex 58, leases 40, tax 85 (p.21); headcount by function (people section).</li>
+      <li><b>talabat Q2 2026 results (12 Aug 2026)</b>: Adj. EBITDA 5.0% of GMV; delivery cost ≈15% of GMV; mart fixed costs 5.7% of UAE mart GMV; partner-funded savings USD 404mn in H1 2026; pro members drive 51% of GMV; USD 175mn FY 2026 investment plan; Kuwait fee caps from 1 Sep 2026.</li>
+      <li><b>Reconciliation</b>: the counted steps add up to ${money(tot)} per order (USD ${TOTAL.toLocaleString()}mn = vouchers and discounts 120 + cost of sales 2,632 + operating costs 531). Revenue ${money(rev)} − costs + non-cash add-backs ${money(po(ADJ))} = Adj. EBITDA ${money(ebit)}, matching the reported USD 615mn.</li>
+      <li><b>Assumptions to validate</b>: payment fees (USD 135mn, ≈70% of orders paid online at ≈2%); the 100 / 80 split of order processing between C5 and C9; USD 15mn of G&A for finance operations; the 75 / 15 / 10 split of rider pay; all per-message, per-call and per-device estimates. These come from typical industry rates, not from talabat disclosures.</li>
+      <li><b>Technology pool</b>: IT expense USD 60mn (reported) + 80% of the USD 156mn Delivery Hero shared group cost (assumption; note 23 describes it as charges for use of global services, which include the group tech stack and the rider staffing algorithm) = USD 185mn, ${money(po(TECH_POOL))} per order. The split of the pool across layers and components is an estimate. Each component's cost is then shared equally across the journey steps that use it. Tech-like vendor costs booked in cost of sales stay where they are: payment processing fees (C4), tablets and POS integrations (C5), contact-centre telephony (C9).</li>
+      <li>Per-order figures are blended across food, grocery and mart orders. A food-only order carries almost none of C6, so its true cost is lower.</li>
+    </ul>
+  </div>`;
+}
+
+/* ---------------- architecture map ---------------- */
+function renderMap(){
+  const cols = ALL, starts = new Set(STAGES.map(s=>ALL.indexOf(s.steps[0])));
+  const used = {}; ALL.forEach((st,i)=>st.sys.forEach(c=>{(used[c]=used[c]||new Set()).add(i)}));
+  const stageHdr = STAGES.map(s=>`<th colspan="${s.steps.length}" class="sg bl ${s.exc?'x':''}" title="${s.t}">${s.exc?'Failures':s.id+' '+s.t.split(' ')[0]}</th>`).join("");
+  const stepHdr = cols.map((st,i)=>`<th class="sc2 ${st.stage.exc?'x':''} ${starts.has(i)?'bl':''}" data-ci="${i}" data-open="${st.id}" title="${st.id} · ${st.t}"><span>${st.id}</span></th>`).join("");
+  let body="";
+  Object.entries(LAYERS).forEach(([L,[name,col]])=>{
+    const ids = Object.keys(SYS).filter(id=>layerOf(id)===L);
+    const lt = LAYER_TECH[L];
+    body += `<tr class="lh"><td class="nm" style="--c:${col}"><i></i>${L} · ${name}</td>${cols.map((st,i)=>`<td class="cl ${starts.has(i)?'bl':''}" data-ci="${i}"></td>`).join("")}<td class="n">${ids.filter(id=>used[id]).length} of ${ids.length}</td><td class="n">${lt!=null?lt:'—'}</td><td class="n">${lt!=null?money(po(lt),3):''}</td></tr>`;
+    ids.forEach(id=>{
+      const u=used[id]||new Set();
+      body += `<tr><td class="nm" title="${SYS[id]}"><code>${id.startsWith('X')?'ext':id}</code>${SYS[id]}</td>${cols.map((st,i)=>`<td class="cl ${starts.has(i)?'bl':''}" data-ci="${i}">${u.has(i)?`<i style="background:${col}"></i>`:''}</td>`).join("")}<td class="n">${u.size||(L==='X'?'':'<span style="color:var(--mut)">shared</span>')}</td><td class="n">${COMP[id]!=null?COMP[id].toFixed(1):'—'}</td><td class="n">${COMP[id]!=null?money(po(COMP[id]),3):''}</td></tr>`;
+    });
+  });
+  const foot = `<tr class="ft2"><td class="nm">Technology per order, by step (US cents)</td>${cols.map((st,i)=>`<td class="cl ${starts.has(i)?'bl':''}" data-ci="${i}" title="${st.id}: ${money(po(TECHSCR[st.id]||0),3)} per order"><span>${(po(TECHSCR[st.id]||0)*100).toFixed(1)}</span></td>`).join("")}<td class="n" colspan="3" style="text-align:left;color:#1d4ed8;font-weight:700">Unused by any step: ${money(po(TECHSTEP.C13||0),3)} → C13</td></tr>`;
+  const layers = Object.entries(LAYER_TECH).sort((a,b)=>b[1]-a[1]);
+  document.getElementById("map").innerHTML = `
+  <div class="cbox">
+    <div class="chd"><div><h2>What the technology costs</h2><p>talabat doesn't itemise tech spend. The pool below is its IT expense plus the technology part of what it pays Delivery Hero for group services. How that pool splits across the architecture is an estimate; every component's share then follows the journey steps that use it, into the cost view.</p></div>
+      <div class="ccy"><button data-c="USD" class="${CCY==='USD'?'on':''}">USD</button><button data-c="AED" class="${CCY==='AED'?'on':''}">AED</button></div></div>
+    <div class="kp">
+      <div class="hl" style="background:#1d4ed8"><small>Technology pool, FY 2025</small><b>USD ${TECH_POOL}mn</b><em>${money(po(TECH_POOL))} per order · ${(TECH_POOL/GMV*100).toFixed(1)}% of GMV</em></div>
+      <div><small>IT expense</small><b>USD ${TECH_IT}mn</b><em><span class="bt R">Reported</span> 436 tech FTEs, tools, R&amp;D</em></div>
+      <div><small>Delivery Hero group tech</small><b>USD ${TECH_SHARED}mn</b><em><span class="bt A">Allocated</span> 80% of USD 156mn shared group cost</em></div>
+      <div><small>Components in the map</small><b>${Object.keys(COMP).length}</b><em>${Object.keys(COMP).filter(c=>UNITS[c]).length} used by a journey step</em></div>
+      <div><small>Not in the pool</small><b>${money(po(135))}</b><em>payment fees per order, booked in cost of sales (C4)</em></div>
+    </div>
+    <div class="tl2"><span class="h">Layer</span><span class="h">What the money buys</span><span class="h" style="text-align:right">USD mn / yr</span><span class="h" style="text-align:right">Per order</span>
+      ${layers.map(([L,v])=>`<span style="font-weight:700"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${LAYERS[L][1]};margin-right:6px"></i>${LAYERS[L][0]}</span><span><div class="bx" style="width:${v/36*100}%;background:${LAYERS[L][1]};opacity:.85"></div><span style="font-size:11.5px;color:var(--mut)">${LAYER_WHY[L]}</span></span><span class="n">${v}</span><span class="n">${money(po(v),3)}</span>`).join("")}
+    </div>
+  </div>
+  <div class="cgh" style="margin-top:30px"><h2>Journey × architecture</h2><span>Every journey step (columns) against every architecture component (rows). Click a step to open its screen.</span></div>
+  <div class="mxwrap"><table class="mx" id="mx"><thead><tr><th class="nm"></th>${stageHdr}<th class="n">Steps</th><th class="n">USD mn</th><th class="n">Per order</th></tr><tr><th class="nm" style="vertical-align:bottom;font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em">Component</th>${stepHdr}<th class="n"></th><th class="n"></th><th class="n"></th></tr></thead><tbody>${body}${foot}</tbody></table></div>`;
+}
+const hl = document.createElement("style"); document.head.appendChild(hl);
+document.getElementById("map").addEventListener("mouseover",e=>{const c=e.target.closest("[data-ci]"); hl.textContent = c?`#mx [data-ci="${c.dataset.ci}"]{background:#fff1e8 !important}`:"";});
+document.getElementById("map").addEventListener("click",e=>{
+  const c=e.target.closest(".ccy button"); if(c){CCY=c.dataset.c; const y=scrollY; renderMap(); scrollTo(0,y); return;}
+  const t=e.target.closest("[data-open]"); if(t) openStep(ALL.findIndex(x=>x.id===t.dataset.open));
+});
+
+/* nav for cost view */
+document.getElementById("cchev").innerHTML = `<a href="#cost" data-s="cost"><b>$</b>One order</a>` + COST.map(s=>`<a href="#${s.id}" data-s="${s.id}"><b>${s.id}</b>${s.t.replace(/\(.*\)/,"")}</a>`).join("") + `<a href="#SRC"><b>i</b>Sources</a>`;
+
+/* mode switch */
+const HEAD = {
+  arch:["Customer journey · Food delivery · Moderate-fidelity wireframes","From first ad to fifth reorder: the talabat customer journey","45 steps across 8 stages, plus 6 failure branches. Each card shows the screen someone sees at that moment. Click any card to open it larger and see which parts of the enterprise architecture it uses."],
+  cost:["Cost per step · Food delivery · FY 2025 actuals","Where each order's money goes","The 45 screens grouped into 14 cost steps. Every reported FY 2025 cost dollar is placed in exactly one step, so the steps add back up to talabat's reported P&L. Technology is no longer one overhead: each step carries the cost of the systems it uses (shown in blue)."],
+  map:["Enterprise architecture · Food delivery · FY 2025 tech cost","Which systems each journey step runs on, and what they cost","All 51 journey steps mapped against 103 architecture components in 13 layers, plus 11 external parties, with an estimated yearly cost for each component. Hover a column to follow a step; click it to open the screen."]
+};
+function setMode(m){
+  document.body.classList.toggle("costmode", m==="cost");
+  document.body.classList.toggle("mapmode", m==="map");
+  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+  const h=HEAD[m]; hEye.textContent=h[0]; hTitle.textContent=h[1]; hLede.textContent=h[2];
+  document.getElementById("actors").style.display = m==="arch"?"":"none";
+  if(m==="cost") renderCost();
+  if(m==="map") renderMap();
+  scrollTo(0,0);
+}
+document.getElementById("mode").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) setMode(b.dataset.m);});
+document.getElementById("cost").addEventListener("click",e=>{
+  const c=e.target.closest("#ccy button"); if(c){CCY=c.dataset.c; const y=scrollY; renderCost(); scrollTo(0,y); return;}
+  const t=e.target.closest("[data-open]"); if(t){openStep(ALL.findIndex(x=>x.id===t.dataset.open)); return;}
+  const g=e.target.closest("[data-go]"); if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:"smooth"});}
+});
+</script>
+</body>
+</html>
