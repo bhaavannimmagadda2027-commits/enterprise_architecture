@@ -12,7 +12,7 @@
   --bg:#f7f4f0; --card:#fff; --red:#e5372b; --green:#14a05a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{scroll-padding-top:120px}
 body{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
@@ -25,7 +25,7 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;font-w
 .how span{display:inline-flex;align-items:center;gap:7px}
 .adot{width:10px;height:10px;border-radius:50%;display:inline-block}
 
-.nav{position:sticky;top:0;z-index:20;background:rgba(247,244,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e9e3dc;padding:10px 40px}
+.nav{position:sticky;top:0;z-index:20;background:#f7f4f0;border-bottom:1px solid #e9e3dc;padding:10px 40px}
 .navrow{display:flex;align-items:center;gap:14px;max-width:1500px}
 .chev{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
 .chev::-webkit-scrollbar{display:none}
@@ -51,7 +51,13 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;font-w
 .stitle{font-size:21px;font-weight:800;letter-spacing:-.01em}
 .sgoal{font-size:13px;color:var(--mut);margin-top:3px}
 .scount{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
-.track{display:flex;align-items:flex-start;overflow-x:auto;padding:8px 40px 26px;scroll-snap-type:x proximity}
+.track{display:flex;align-items:flex-start;overflow-x:auto;padding:8px 40px 26px;overscroll-behavior-x:contain;cursor:grab}
+.track.drag{cursor:grabbing;user-select:none}
+.track.drag .step{pointer-events:none}
+.tnav{display:flex;gap:6px;margin-left:10px}
+.tnav button{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #e3dcd4;font-size:15px;font-weight:800;color:var(--ink2);line-height:1}
+.tnav button:hover:not(:disabled){border-color:var(--o);color:var(--o)}
+.tnav button:disabled{opacity:.3;cursor:default}
 .track::-webkit-scrollbar{height:8px}
 .track::-webkit-scrollbar-thumb{background:#ddd5cc;border-radius:8px}
 .arr{flex:0 0 46px;align-self:stretch;display:flex;align-items:flex-start;padding-top:250px;justify-content:center}
@@ -61,9 +67,9 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;font-w
 .next i{width:44px;height:44px;border-radius:50%;border:2px dashed var(--g3);display:grid;place-items:center;font-style:normal;font-size:18px;color:var(--o)}
 .next:hover i{border-color:var(--o)}
 
-.step{flex:0 0 auto;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;gap:10px;border-radius:22px;padding:10px;transition:background .15s, transform .15s}
+.step{flex:0 0 auto;cursor:pointer;display:flex;flex-direction:column;gap:10px;border-radius:22px;padding:10px;transition:background .15s, transform .15s}
 .step:hover{background:rgba(255,90,0,.06)}
-.step:hover .dev{transform:translateY(-3px);box-shadow:0 18px 30px -14px rgba(60,30,0,.35)}
+.step:hover .dev{transform:translateY(-3px)}
 .slab{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--mut)}
 .sid{background:var(--ink);color:#fff;border-radius:6px;padding:2px 6px;font-size:11px;letter-spacing:.02em}
 .stage.exc .sid{background:var(--red)}
@@ -79,7 +85,7 @@ body.showsys .chips{display:flex}
 .from{font-size:11px;font-weight:700;color:var(--red)}
 
 /* ---------- devices ---------- */
-.dev{position:relative;transition:transform .15s, box-shadow .15s;box-shadow:0 10px 24px -14px rgba(60,30,0,.3)}
+.dev{position:relative;transition:transform .15s;box-shadow:0 10px 24px -14px rgba(60,30,0,.3)}
 .phone{width:236px;height:480px;border-radius:32px;background:#1d1d1f;padding:7px}
 .phone::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:62px;height:17px;border-radius:12px;background:#1d1d1f;z-index:6}
 .tablet{width:400px;height:300px;border-radius:20px;background:#2b2b2e;padding:9px}
@@ -899,7 +905,7 @@ document.getElementById("stages").innerHTML = STAGES.map((s,si)=>{
   const nx = STAGES[si+1];
   const next = nx && !s.exc ? `<a class="next" href="#${nx.id}"><i>&#8595;</i>Next: ${nx.t}</a>` : "";
   return `<section class="stage ${s.exc?'exc':''}" id="${s.id}">
-    <div class="shead"><div class="snum">${s.exc?'!':s.id}</div><div><div class="stitle">${s.t}</div><div class="sgoal">${s.g}</div></div><div class="scount">${s.steps.length} ${s.exc?'branches':'steps'} &#183; scroll &#8594;</div></div>
+    <div class="shead"><div class="snum">${s.exc?'!':s.id}</div><div><div class="stitle">${s.t}</div><div class="sgoal">${s.g}</div></div><div class="scount">${s.steps.length} ${s.exc?'branches':'steps'}</div><div class="tnav"><button type="button" data-tn="-1" aria-label="Scroll left">&#8592;</button><button type="button" data-tn="1" aria-label="Scroll right">&#8594;</button></div></div>
     <div class="track">${cards}${next}</div></section>`;
 }).join("");
 
@@ -909,8 +915,32 @@ tg.onclick = ()=>{const on=document.body.classList.toggle("showsys"); tg.classLi
 
 /* active stage in nav */
 const links=[...document.querySelectorAll(".chev a")];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.dataset.s===e.target.id)); const a=links.find(l=>l.dataset.s===e.target.id); a&&a.scrollIntoView({block:"nearest",inline:"nearest"});}})},{rootMargin:"-45% 0px -50% 0px"});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.dataset.s===e.target.id)); const a=links.find(l=>l.dataset.s===e.target.id); if(a){const c=a.parentElement, l=a.offsetLeft-c.offsetLeft; if(l<c.scrollLeft||l+a.offsetWidth>c.scrollLeft+c.clientWidth) c.scrollTo({left:l-40,behavior:"smooth"});}}})},{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll(".stage").forEach(s=>io.observe(s));
+
+/* smooth scrolling for in-page links (CSS smooth scroll removed so re-renders never animate) */
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented) return;
+  const t=document.getElementById(a.getAttribute("href").slice(1)); if(!t) return;
+  e.preventDefault(); t.scrollIntoView({behavior:"smooth",block:"start"}); history.replaceState(null,"",a.getAttribute("href"));
+});
+
+/* horizontal step rows: arrow buttons, click-drag, and button state */
+function tnUpdate(tr){const b=tr.parentElement.querySelectorAll(".tnav button"); if(!b.length) return; b[0].disabled=tr.scrollLeft<=2; b[1].disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-2;}
+document.querySelectorAll(".track").forEach(tr=>{
+  tnUpdate(tr);
+  tr.addEventListener("scroll",()=>tnUpdate(tr),{passive:true});
+  let x0=0,s0=0,down=false,moved=false;
+  tr.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0) return; down=true; moved=false; x0=e.clientX; s0=tr.scrollLeft;});
+  tr.addEventListener("pointermove",e=>{if(!down) return; const dx=e.clientX-x0; if(!moved&&Math.abs(dx)>6){moved=true; tr.classList.add("drag"); tr.setPointerCapture(e.pointerId);} if(moved) tr.scrollLeft=s0-dx;});
+  const up=()=>{if(!down) return; down=false; if(moved){tr.classList.remove("drag"); const eat=ev=>{ev.stopPropagation(); ev.preventDefault();}; tr.addEventListener("click",eat,{capture:true,once:true}); setTimeout(()=>tr.removeEventListener("click",eat,{capture:true}),50);}};
+  tr.addEventListener("pointerup",up); tr.addEventListener("pointercancel",up);
+});
+addEventListener("resize",()=>document.querySelectorAll(".track").forEach(tnUpdate),{passive:true});
+document.getElementById("stages").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tn]"); if(!b) return; e.stopPropagation();
+  const tr=b.closest(".stage").querySelector(".track"); tr.scrollBy({left:+b.dataset.tn*tr.clientWidth*0.8,behavior:"smooth"});
+},true);
 
 /* drawer */
 const drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
@@ -1291,7 +1321,7 @@ function renderMap(){
   <div class="mxwrap"><table class="mx" id="mx"><thead><tr><th class="nm"></th>${stageHdr}<th class="n">Steps</th><th class="n">USD mn</th><th class="n">Per order</th></tr><tr><th class="nm" style="vertical-align:bottom;font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em">Component</th>${stepHdr}<th class="n"></th><th class="n"></th><th class="n"></th></tr></thead><tbody>${body}${foot}</tbody></table></div>`;
 }
 const hl = document.createElement("style"); document.head.appendChild(hl);
-document.getElementById("map").addEventListener("mouseover",e=>{const c=e.target.closest("[data-ci]"); hl.textContent = c?`#mx [data-ci="${c.dataset.ci}"]{background:#fff1e8 !important}`:"";});
+let hlCi=null; document.getElementById("map").addEventListener("mouseover",e=>{const c=e.target.closest("[data-ci]"), ci=c?c.dataset.ci:null; if(ci===hlCi) return; hlCi=ci; hl.textContent = ci?`#mx [data-ci="${ci}"]{background:#fff1e8 !important}`:"";});
 document.getElementById("map").addEventListener("click",e=>{
   const c=e.target.closest(".ccy button"); if(c){CCY=c.dataset.c; const y=scrollY; renderMap(); scrollTo(0,y); return;}
   const t=e.target.closest("[data-open]"); if(t) openStep(ALL.findIndex(x=>x.id===t.dataset.open));
