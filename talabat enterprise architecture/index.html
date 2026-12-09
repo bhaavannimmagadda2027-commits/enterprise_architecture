@@ -1034,7 +1034,7 @@ const COST = [
  ]},
  {id:"C4", grp:"j", t:"Take the payment", g:"Every online payment pays acceptance fees. Cash orders avoid them but cost money to collect.",
   scr:["4.7","4.8","4.9","5.9","5.10","E1"], arch:["PM1","PM2","PM3","PM5","PM6","PM7","XCN","XBN"], lines:[
-  {n:"Card and wallet acceptance fees (interchange, scheme, acquirer markup)", d:"≈70% of orders paid online × ≈2% of a USD 16.10 order", ty:"Variable", b:"A", mn:135, src:"Estimate carved out of 'other direct costs', which AR25 note 16 says include payment service providers"},
+  {n:"Card and wallet acceptance fees (interchange, scheme, acquirer markup)", d:"≈78% of GMV paid online × ≈1.5% blended rate", ty:"Variable", b:"A", mn:110, src:"Estimate carved out of 'other direct costs', which AR25 note 16 says include payment service providers. 1.17% of GMV, against 1.01% for Delivery Hero group (fees for payment services EUR 499mn on EUR 49.2bn GMV, DH AR25)"},
   {n:"3-D Secure and card-token fees", d:"Per authentication or token", ty:"Variable", b:"E", r:[0.01,0.03], suf:" per card order · within the line above"},
   {n:"Buy-now-pay-later merchant fees", d:"≈3–6% of BNPL orders", ty:"Variable", b:"E", v:"small share of orders · within the line above"},
   {n:"Chargebacks and payment-fraud losses", d:"≈0.05–0.10% of GMV", ty:"Variable", b:"E", r:[0.01,0.02], suf:" · within the line above"},
@@ -1045,7 +1045,7 @@ const COST = [
  ]},
  {id:"C5", grp:"j", t:"Hand the order to the partner", g:"Getting the order onto the restaurant's tablet or POS and keeping it moving.",
   scr:["5.2","E2"], arch:["VO1","VO2","VO3","VO4","CH3","XPOS"], lines:[
-  {n:"Order transmission and handling: tablets, data SIMs, POS integration, order-ops monitoring", d:"Per order and per active partner", ty:"Semi-variable", b:"A", mn:100, src:"Part of 'order processing and handling costs' USD 180mn, 1.9% of GMV (AR25 p.19). The split with C9 is an assumption"},
+  {n:"Order transmission and handling: tablets, data SIMs, POS integration, order-ops monitoring", d:"Per order and per active partner", ty:"Semi-variable", b:"A", mn:70, src:"Part of 'order processing and handling costs' USD 180mn, 1.9% of GMV (AR25 p.19). The split with C9 is an estimate: ~85k active partners × USD 10–20 a month for devices and SIMs, plus order-ops staff and data transfer. May also hold server hosting (≈USD 28mn at Delivery Hero's 0.3% of GMV), which talabat does not disclose"},
   {n:"Vendor tablet device", d:"≈ USD 150–300 per partner, replaced every 2–3 years", ty:"Capex", b:"E", v:"within the line above"},
   {n:"POS integration aggregator", d:"Per integrated order", ty:"Variable", b:"E", r:[0.02,0.05], suf:" per order · within the line above"},
   {n:"Item unavailable: refund or substitute (E2)", d:"Stock-out rate", ty:"Contra-revenue", b:"M", v:"counted in C9"},
@@ -1053,7 +1053,7 @@ const COST = [
  ]},
  {id:"C6", grp:"j", t:"Pick and pack in a dark store (talabat mart)", g:"talabat's own grocery stores buy stock, staff stores and pack orders. Spread across all orders here; far higher per mart order.",
   scr:["5.2"], arch:["LG9","CO4","DA6"], lines:[
-  {n:"Cost of goods sold for talabat mart (incl. store staff, packaging, waste)", d:"Mart GMV USD 1.25bn; ~95% of mart GMV is booked as revenue", ty:"Variable", b:"A", mn:860, src:"'Other direct costs' USD 995mn (AR25 p.19 and note 16) less the payment fees moved to C4"},
+  {n:"Cost of goods sold for talabat mart (incl. store staff, packaging, waste)", d:"Mart GMV USD 1.25bn; ~95% of mart GMV is booked as revenue", ty:"Variable", b:"A", mn:885, src:"'Other direct costs' USD 995mn (AR25 p.19 and note 16) less the USD 110mn payment fees moved to C4"},
   {n:"Store staff: pickers, packers, managers (2,408 tMart and kitchens employees)", d:"Shifts per store", ty:"Semi-variable", b:"M", v:"within the line above", sub:1},
   {n:"Packaging, bags, cold-chain consumables", d:"Per order", ty:"Variable", b:"M", v:"within the line above", sub:1},
   {n:"Shrinkage, expiry and waste", d:"Inventory turns", ty:"Variable", b:"M", v:"within the line above", sub:1},
@@ -1083,7 +1083,7 @@ const COST = [
  ]},
  {id:"C9", grp:"j", t:"Support and make good", g:"Contacts, refunds and goodwill when something goes wrong. Most of the failure branches land here.",
   scr:["6.2","6.3","6.4","E2","E3","E4","E5"], arch:["CC1","CC2","CC3","CC4","CC5","CC6","PM8","PM4","DA8"], lines:[
-  {n:"Contact centre: 1,006 in-house agents, outsourced overflow, telephony, ticketing", d:"Contacts per order × handling time", ty:"Semi-variable", b:"A", mn:80, src:"Rest of 'order processing and handling costs' USD 180mn (AR25 p.19). The split with C5 is an assumption"},
+  {n:"Contact centre: 1,006 in-house agents, outsourced overflow, telephony, ticketing", d:"Contacts per order × handling time", ty:"Semi-variable", b:"A", mn:110, src:"Rest of 'order processing and handling costs' USD 180mn (AR25 p.19). The split with C5 is an estimate: 5–8% of 585mn orders raise a contact at USD 1–2 each"},
   {n:"AI chatbot and LLM self-service", d:"Per conversation", ty:"Variable", b:"E", r:[0.01,0.03], suf:" per chat · within the line above"},
   {n:"Refunds, compensation and goodwill credits (missing items, late or cold food, E2–E5)", d:"Issue rate × refund value", ty:"Contra-revenue", b:"A", mn:31, src:"'Vouchers and other discounts' USD 120mn (AR25 p.19) less USD 89mn vouchering in C3"},
   {n:"Cancelled after cooking (E4): partner still paid for the food", d:"Late-cancellation rate", ty:"Variable", b:"M", v:"within the line above"},
@@ -1114,7 +1114,8 @@ const COST = [
  ]},
  {id:"C13", grp:"a", t:"Run the platform and the company", g:"Head office, group services and the technology no single journey step uses (security, CI/CD, ERP, BI). Fixed in the short term, so the cost per order falls as orders grow.",
   scr:["8.4","8.5"], arch:["PL1","PL2","PL6","PL8","PL9","DA1","DA4","ED1","ED3","ID6","BO1","BO8"], lines:[
-  {n:"Delivery Hero shared group costs: non-technology global services", d:"Group recharge", ty:"Fixed", b:"A", mn:31, src:"Shared group cost USD 156mn (AR25 p.20; note 23: the parent's charges for use of global services). Assumed 20% non-tech; the other 80% (USD 125mn) is in the technology pool"},
+  {n:"Delivery Hero shared group costs: non-technology global services", d:"Group recharge", ty:"Fixed", b:"A", mn:39, src:"Shared group cost USD 156mn (AR25 p.20; note 23: the parent's charges for use of global services). Assumed 25% non-tech (business advisory and corporate support under the CSSA, per the IPO prospectus); the other 75% (USD 117mn) is in the technology pool. Range 70–85%"},
+  {n:"Other operating expenses (non-group)", d:"Miscellaneous", ty:"Fixed", b:"R", mn:12, src:"Other expenses USD 169mn less shared group cost USD 156mn (AR25 p.20), less USD 1mn of rounding so the lines add to reported operating costs of USD 587mn. Other income (USD 12mn) is netted against IT in the technology pool"},
   {n:"G&A: support functions (1,248 staff), consulting, office, travel, telecom, insurance", d:"Headcount and contracts", ty:"Fixed", b:"A", mn:107, src:"G&A excl. D&A USD 122mn less USD 15mn in C12"},
   {n:"Capitalised product development", d:"Engineering time on new features", ty:"Capex", b:"M", v:"part of USD 58mn capex; not split out"},
   {n:"Tax and regulatory: e-invoicing, VAT, regulatory reporting", d:"Per market", ty:"Fixed", b:"M", v:"inside the lines above"},
@@ -1123,14 +1124,15 @@ const COST = [
 ];
 
 /* ---------------- technology cost model ----------------
-   Pool (FY25): IT expense USD 60mn (reported) + 80% of Delivery Hero shared
-   group cost USD 156mn = USD 125mn (assumption) -> USD 185mn.
+   Pool (FY25): IT expense USD 60mn (reported) − USD 12mn other income, mainly
+   engineering work billed back to Delivery Hero (AR25 note 22) + 75% of Delivery
+   Hero shared group cost USD 156mn = USD 117mn (assumption) -> USD 165mn.
    1. Pool split across architecture layers and components (estimates, TW weights).
    2. Each component's cost split equally across the journey steps (screens) that
       use it; each screen's share goes to the cost step(s) it belongs to.
    3. Components no screen uses go to C13.                                   */
-const TECH_IT = 60, TECH_SHARED = 125, TECH_POOL = TECH_IT + TECH_SHARED;
-const LAYER_TECH = {CH:16,ED:10,ID:12,CO:34,PM:9,VO:9,LG:36,EN:16,CC:6,IN:5,DA:18,BO:6,PL:8};
+const TECH_IT = 60, TECH_BILLBACK = 12, TECH_SHARED = 117, TECH_POOL = TECH_IT - TECH_BILLBACK + TECH_SHARED;
+const LAYER_TECH = {CH:12,ED:7.5,ID:9,CO:26.5,PM:7,VO:7,LG:27.5,EN:12,CC:4.5,IN:4,DA:13.5,BO:4.5,PL:30};
 const LAYER_WHY = {
   CH:"Mobile and web engineering for the customer, vendor and rider apps and consoles",
   ED:"CDN and image delivery, WAF and bot defence, API gateway, BFFs, feature flags, app SDKs",
@@ -1202,7 +1204,7 @@ function techRows(s){
   const t=TECHSTEP[s.id]; if(!t) return "";
   const byL={}; Object.entries(TECHSTEPC[s.id]).forEach(([c,v])=>{const L=layerOf(c); (byL[L]=byL[L]||{v:0,c:[]}); byL[L].v+=v; byL[L].c.push([c,v]);});
   const parts=Object.entries(byL).sort((a,b)=>b[1].v-a[1].v);
-  return `<tr class="tech"><td><b>Technology behind this step</b><span class="src">Share of the USD 185mn technology pool (IT USD 60mn + 80% of Delivery Hero shared group cost). Split across components by estimate, then by how many steps use each component. See the architecture map.</span></td><td class="d">Mostly fixed; falls per order as volume grows</td><td><span class="ty">Fixed</span></td><td><span class="bt A">Allocated</span></td><td class="n">${money(po(t),3)}</td></tr>`
+  return `<tr class="tech"><td><b>Technology behind this step</b><span class="src">Share of the USD 165mn technology pool (IT USD 60mn less USD 12mn billed back to Delivery Hero + 75% of Delivery Hero shared group cost). Split across components by estimate, then by how many steps use each component. See the architecture map.</span></td><td class="d">Mostly fixed; falls per order as volume grows</td><td><span class="ty">Fixed</span></td><td><span class="bt A">Allocated</span></td><td class="n">${money(po(t),3)}</td></tr>`
    + parts.map(([L,o])=>`<tr class="techs"><td>${LAYERS[L][0]}</td><td class="d" colspan="3">${o.c.sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>SYS[x[0]]).join(", ")}${o.c.length>4?` +${o.c.length-4} more`:""}</td><td class="n">${money(po(o.v),3)}</td></tr>`).join("");
 }
 function costRow(s){
@@ -1277,8 +1279,8 @@ function renderCost(){
       <li><b>talabat Annual Report 2025</b>: GMV USD 9,421mn, 585mn orders, management revenue USD 3,876mn (p.17–19); cost of sales USD 2,632mn = delivery 1,457 + order processing and handling 180 + other direct 995 (p.19); marketing 193 = restaurant acquisition 98 + customer acquisition 67 + other 29, IT 60, G&A excl. D&A 122, other incl. shared group costs 156 (p.20); vouchering USD 89mn (p.20); capex 58, leases 40, tax 85 (p.21); headcount by function (people section).</li>
       <li><b>talabat Q2 2026 results (12 Aug 2026)</b>: Adj. EBITDA 5.0% of GMV; delivery cost ≈15% of GMV; mart fixed costs 5.7% of UAE mart GMV; partner-funded savings USD 404mn in H1 2026; pro members drive 51% of GMV; USD 175mn FY 2026 investment plan; Kuwait fee caps from 1 Sep 2026.</li>
       <li><b>Reconciliation</b>: the counted steps add up to ${money(tot)} per order (USD ${TOTAL.toLocaleString()}mn = vouchers and discounts 120 + cost of sales 2,632 + operating costs 531). Revenue ${money(rev)} − costs + non-cash add-backs ${money(po(ADJ))} = Adj. EBITDA ${money(ebit)}, matching the reported USD 615mn.</li>
-      <li><b>Assumptions to validate</b>: payment fees (USD 135mn, ≈70% of orders paid online at ≈2%); the 100 / 80 split of order processing between C5 and C9; USD 15mn of G&A for finance operations; the 75 / 15 / 10 split of rider pay; all per-message, per-call and per-device estimates. These come from typical industry rates, not from talabat disclosures.</li>
-      <li><b>Technology pool</b>: IT expense USD 60mn (reported) + 80% of the USD 156mn Delivery Hero shared group cost (assumption; note 23 describes it as charges for use of global services, which include the group tech stack and the rider staffing algorithm) = USD 185mn, ${money(po(TECH_POOL))} per order. The split of the pool across layers and components is an estimate. Each component's cost is then shared equally across the journey steps that use it. Tech-like vendor costs booked in cost of sales stay where they are: payment processing fees (C4), tablets and POS integrations (C5), contact-centre telephony (C9).</li>
+      <li><b>Assumptions (checked 9 Dec 2026)</b>: payment fees (USD 110mn, ≈78% of GMV paid online at ≈1.5%, benchmarked to Delivery Hero's 1.0% of GMV); the 70 / 110 split of order processing between C5 and C9; 75% tech share of shared group cost; USD 15mn of G&A for finance operations; the 75 / 15 / 10 split of rider pay; all per-message, per-call and per-device estimates. These come from typical industry rates, not from talabat disclosures.</li>
+      <li><b>Technology pool</b>: IT expense USD 60mn (reported) less USD 12mn other income, mainly engineering work billed back to Delivery Hero under the software development agreement (AR25 note 22), + 75% of the USD 156mn Delivery Hero shared group cost (assumption; the IPO prospectus describes it as licence fees for Delivery Hero technology plus corporate support services) = USD 165mn, ${money(po(TECH_POOL))} per order. The split of the pool across layers and components is an estimate; platform and infrastructure carries USD 30mn for cloud hosting, in line with Delivery Hero, where hosting is about a quarter of tech spend. Each component's cost is then shared equally across the journey steps that use it. Tech-like vendor costs booked in cost of sales stay where they are: payment processing fees (C4), tablets and POS integrations (C5), contact-centre telephony (C9).</li>
       <li>Per-order figures are blended across food, grocery and mart orders. A food-only order carries almost none of C6, so its true cost is lower.</li>
     </ul>
   </div>`;
@@ -1308,13 +1310,13 @@ function renderMap(){
       <div class="ccy"><button data-c="USD" class="${CCY==='USD'?'on':''}">USD</button><button data-c="AED" class="${CCY==='AED'?'on':''}">AED</button></div></div>
     <div class="kp">
       <div class="hl" style="background:#1d4ed8"><small>Technology pool, FY 2025</small><b>USD ${TECH_POOL}mn</b><em>${money(po(TECH_POOL))} per order · ${(TECH_POOL/GMV*100).toFixed(1)}% of GMV</em></div>
-      <div><small>IT expense</small><b>USD ${TECH_IT}mn</b><em><span class="bt R">Reported</span> 436 tech FTEs, tools, R&amp;D</em></div>
-      <div><small>Delivery Hero group tech</small><b>USD ${TECH_SHARED}mn</b><em><span class="bt A">Allocated</span> 80% of USD 156mn shared group cost</em></div>
+      <div><small>IT expense</small><b>USD ${TECH_IT-TECH_BILLBACK}mn</b><em><span class="bt R">Reported</span> USD ${TECH_IT}mn IT expense less USD ${TECH_BILLBACK}mn billed back to Delivery Hero</em></div>
+      <div><small>Delivery Hero group tech</small><b>USD ${TECH_SHARED}mn</b><em><span class="bt A">Allocated</span> 75% of USD 156mn shared group cost</em></div>
       <div><small>Components in the map</small><b>${Object.keys(COMP).length}</b><em>${Object.keys(COMP).filter(c=>UNITS[c]).length} used by a journey step</em></div>
-      <div><small>Not in the pool</small><b>${money(po(135))}</b><em>payment fees per order, booked in cost of sales (C4)</em></div>
+      <div><small>Not in the pool</small><b>${money(po(110))}</b><em>payment fees per order, booked in cost of sales (C4)</em></div>
     </div>
     <div class="tl2"><span class="h">Layer</span><span class="h">What the money buys</span><span class="h" style="text-align:right">USD mn / yr</span><span class="h" style="text-align:right">Per order</span>
-      ${layers.map(([L,v])=>`<span style="font-weight:700"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${LAYERS[L][1]};margin-right:6px"></i>${LAYERS[L][0]}</span><span><div class="bx" style="width:${v/36*100}%;background:${LAYERS[L][1]};opacity:.85"></div><span style="font-size:11.5px;color:var(--mut)">${LAYER_WHY[L]}</span></span><span class="n">${v}</span><span class="n">${money(po(v),3)}</span>`).join("")}
+      ${layers.map(([L,v])=>`<span style="font-weight:700"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${LAYERS[L][1]};margin-right:6px"></i>${LAYERS[L][0]}</span><span><div class="bx" style="width:${v/Math.max(...Object.values(LAYER_TECH))*100}%;background:${LAYERS[L][1]};opacity:.85"></div><span style="font-size:11.5px;color:var(--mut)">${LAYER_WHY[L]}</span></span><span class="n">${v}</span><span class="n">${money(po(v),3)}</span>`).join("")}
     </div>
   </div>
   <div class="cgh" style="margin-top:30px"><h2>Journey × architecture</h2><span>Every journey step (columns) against every architecture component (rows). Click a step to open its screen.</span></div>
