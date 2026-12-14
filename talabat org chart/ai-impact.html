@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>talabat AI role impact</title>
+<style>
+:root{
+  --bg:#f6f4f1; --card:#fff; --ink:#1d1d1f; --ink2:#4a4a4f; --mut:#86868b; --line:#cfc8bf; --rule:#e7e1da;
+  --exec:#ff5a00; --soft:#fff3ea; --link:#1d4ed8;
+  --auto:#d9480f; --aug:#f2b84b; --hum:#5b6b8c;
+  --autoBg:#fde4d8; --augBg:#fdf1d8; --humBg:#e4e8f0;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141416; --card:#1f1f22; --ink:#f2f2f4; --ink2:#c9c9cf; --mut:#8e8e96; --line:#4a4a50; --rule:#2c2c31;
+  --exec:#ff7a33; --soft:#2a201a; --link:#7aa2ff;
+  --auto:#ff7a45; --aug:#f2c063; --hum:#8fa3d1; --autoBg:#3a1f14; --augBg:#352a14; --humBg:#1f2635;
+}}
+:root[data-theme="dark"]{
+  --bg:#141416; --card:#1f1f22; --ink:#f2f2f4; --ink2:#c9c9cf; --mut:#8e8e96; --line:#4a4a50; --rule:#2c2c31;
+  --exec:#ff7a33; --soft:#2a201a; --link:#7aa2ff;
+  --auto:#ff7a45; --aug:#f2c063; --hum:#8fa3d1; --autoBg:#3a1f14; --augBg:#352a14; --humBg:#1f2635;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--link)}
+header,main{max-width:1160px;margin:0 auto;padding-left:24px;padding-right:24px}
+header{padding-top:32px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--exec);font-weight:700}
+.eyebrow a{text-decoration:none;color:var(--mut)} .eyebrow a:hover{color:var(--exec)}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 8px;max-width:900px}
+h2{font-size:22px;letter-spacing:-.01em;margin:34px 0 6px}
+h3{font-size:16px;margin-bottom:6px}
+.lede{color:var(--ink2);max-width:860px}
+main{padding-bottom:60px}
+
+.answer{margin-top:18px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--exec);border-radius:12px;padding:14px 18px;max-width:900px}
+.answer p{color:var(--ink2);margin-top:4px}
+.answer b{color:var(--ink)}
+
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:13px;color:var(--ink2)}
+.key span{display:inline-flex;align-items:flex-start;gap:8px;max-width:340px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none;margin-top:3px}
+.sw.a{background:var(--auto)} .sw.g{background:var(--aug)} .sw.h{background:var(--hum)}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span{font-size:12px;color:var(--mut)}
+
+/* heatmap org */
+.org{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.ob{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.ob h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ob h3 small{font-size:12px;color:var(--mut);font-weight:400}
+.onode{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:9px;padding:7px 10px;margin-top:6px;background:var(--bg)}
+.onode:hover{border-color:var(--exec)}
+.onode.lead{border-top:3px solid var(--exec)}
+.onode.kid{margin-left:22px;position:relative}
+.onode.kid::before{content:"";position:absolute;left:-14px;top:-7px;bottom:50%;width:10px;border-left:2px solid var(--line);border-bottom:2px solid var(--line);border-bottom-left-radius:4px}
+.onode .r1{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:650}
+.onode .r1 em{font-style:normal;font-weight:600;font-size:11px;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.v-R{background:var(--autoBg);color:var(--auto)} .v-A{background:var(--augBg);color:#8a5a00} .v-H{background:var(--humBg);color:var(--hum)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .v-A{color:var(--aug)} }
+:root[data-theme="dark"] .v-A{color:var(--aug)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:6px;background:var(--rule)}
+.bar i{display:block;height:100%}
+.bar i.a{background:var(--auto)} .bar i.g{background:var(--aug)} .bar i.h{background:var(--hum)}
+.onode .r2{font-size:11.5px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* ranking */
+.rank{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin-top:12px}
+.rrow{display:grid;grid-template-columns:260px 1fr 46px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.rrow:last-child{border-bottom:0}
+.rrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .bar{height:14px;margin:0}
+.rrow .pc{text-align:right;font-weight:700;color:var(--auto);font-variant-numeric:tabular-nums}
+
+/* patterns */
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.pcard{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;border-top:4px solid var(--hum)}
+.pcard.a{border-top-color:var(--auto)} .pcard.g{border-top-color:var(--aug)}
+.pcard p{font-size:13px;color:var(--ink2)}
+.pcard ul{margin-top:8px;padding-left:17px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink2)}
+.pcard ul b{color:var(--ink)}
+
+.e2e{margin-top:12px;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.e2e table{width:100%;border-collapse:collapse;font-size:13px}
+.e2e th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--soft)}
+.e2e td{padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2)}
+.e2e td:first-child{color:var(--ink);font-weight:600}
+.e2e tr:last-child td{border-bottom:0}
+.ev{display:inline-block;font:700 10px/1 ui-monospace,Menlo,Consolas,monospace;padding:3px 5px;border-radius:4px;background:var(--exec);color:#fff;text-decoration:none;white-space:nowrap}
+.ev.x{background:var(--mut)}
+
+/* role cards */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);margin-top:26px;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.tabs a,.tabs button{font:inherit;font-size:13px;text-decoration:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.tabs a:hover,.tabs button:hover{border-color:var(--exec)}
+.role{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-top:14px;overflow:hidden;scroll-margin-top:64px}
+.rh{padding:13px 18px;display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:center;border-bottom:1px solid var(--rule)}
+.rh .t{font-size:17px;font-weight:750;letter-spacing:-.01em}
+.rh .w{font-size:12.5px;color:var(--mut)}
+.rh .bar{height:12px}
+.rh .lg{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);margin-top:4px;font-variant-numeric:tabular-nums}
+.verd{padding:10px 18px;font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border-bottom:1px solid var(--rule)}
+.verd p{color:var(--ink2)} .verd p b{color:var(--ink)}
+table.tasks{width:100%;border-collapse:collapse;font-size:13px}
+table.tasks th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:8px 18px 6px;font-weight:700}
+table.tasks td{padding:7px 18px;border-top:1px solid var(--rule);vertical-align:top;color:var(--ink2)}
+table.tasks td.tk{color:var(--ink);font-weight:600;width:30%}
+table.tasks td.pc{width:56px;font-variant-numeric:tabular-nums;color:var(--ink)}
+table.tasks td.md{width:104px}
+.md span{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.md .A{background:var(--autoBg);color:var(--auto)} .md .G{background:var(--augBg);color:#8a5a00} .md .H{background:var(--humBg);color:var(--hum)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .md .G{color:var(--aug)} }
+:root[data-theme="dark"] .md .G{color:var(--aug)}
+.after{padding:10px 18px 14px;font-size:13px;color:var(--ink2);border-top:1px solid var(--rule);background:var(--soft)}
+.after b{color:var(--ink)}
+
+.method{margin-top:30px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.method ul{padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink2)}
+
+@media (max-width:900px){
+  .org,.cols3{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rh{grid-template-columns:1fr}
+  .rrow{grid-template-columns:150px 1fr 40px}
+}
+@media (max-width:560px){
+  header,main{padding-left:16px;padding-right:16px}
+  h1{font-size:25px}
+  .tabs{position:static}
+  .role{scroll-margin-top:8px}
+  .verd{grid-template-columns:1fr;gap:2px}
+  table.tasks thead{display:none}
+  table.tasks tr{display:grid;grid-template-columns:1fr auto auto;gap:2px 10px;padding:8px 16px;border-top:1px solid var(--rule)}
+  table.tasks td{border:0;padding:0}
+  table.tasks td.tk{width:auto;grid-column:1}
+  table.tasks td.pc,table.tasks td.md{width:auto}
+  table.tasks td.how{grid-column:1/-1}
+  .rrow{grid-template-columns:1fr 36px}
+  .rrow .bar{grid-column:1/-1;grid-row:2}
+  .e2e table,.e2e tbody,.e2e tr,.e2e td{display:block}
+  .e2e thead{display:none}
+  .e2e tr{padding:10px 14px;border-bottom:1px solid var(--rule)}
+  .e2e td{border:0;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow"><a href="./">← Organization chart</a> · <a href="roles.html">Role profiles</a> · AI impact · as of December 2026</div>
+  <h1>Which parts of each operations and business role AI can do, and whether it can replace the role</h1>
+  <p class="lede">I broke each of the 19 roles in the COO and CBO branches into the tasks that fill its week, gave each task a share of the role's time, and rated each one by what AI can do with it today. The rating uses what talabat says it already runs (from its 2025 Annual Report and announcements) and what AI tools can reliably do in late 2026.</p>
+
+  <div class="answer">
+    <h3>The short answer</h3>
+    <p><b>None of the 19 roles can be replaced end to end.</b> Every one of them keeps a core that needs trust, authority, physical presence or accountability: negotiating with a chain's owner, leading a team, standing in a dark kitchen, or answering to the board for a trade-off.</p>
+    <p><b>But AI can already do a large share of the work in about a third of them</b>, mainly the analytical, monitoring and reporting roles. Those roles change shape: fewer people, each owning the AI system and its exceptions. The work AI can take over completely sits mostly <b>one level below</b> these roles: tier-1 support, menu tagging, invoice matching, lead qualification, shift planning and routine reporting.</p>
+  </div>
+
+  <div class="key">
+    <span><i class="sw a"></i><span><b>Automate.</b> AI does the task end to end at production quality. People only audit samples and handle exceptions.</span></span>
+    <span><i class="sw g"></i><span><b>Augment.</b> AI does the heavy lifting (analysis, drafts, options) but a person must decide, sign or deliver it.</span></span>
+    <span><i class="sw h"></i><span><b>Human.</b> The value is trust, authority, judgment under accountability, or being there in person. AI only assists at the edges.</span></span>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <h2>The org chart, coloured by AI impact</h2>
+  <p class="lede">Each bar shows the share of the role's time that AI can automate, augment, or must leave to a person. The label is the overall verdict. Click any role for its task breakdown.</p>
+  <div class="org" id="org"></div>
+
+  <h2>Ranked by how much of the role AI can do end to end</h2>
+  <div class="rank" id="rank"></div>
+
+  <h2>Three kinds of job</h2>
+  <div class="cols3">
+    <div class="pcard a"><h3>Reshaped: AI does most of the work</h3><p>Roles whose time goes mostly on watching numbers, tuning systems, building reports and running routine partner touchpoints.</p><ul id="lsR"></ul><p style="margin-top:8px">What's left for the person: setting the rules the AI follows, checking its exceptions, and the conversations it can't have.</p></div>
+    <div class="pcard g"><h3>Augmented: same job, much faster</h3><p>Roles that mix analysis with relationships and coordination. AI clears the prep, so people spend more time with partners and on decisions.</p><ul id="lsA"></ul></div>
+    <div class="pcard"><h3>Human-led: AI assists at the edges</h3><p>Leadership roles, where most of the week is people, negotiation, regulators and accountability. AI gives them a better morning brief and faster analysis.</p><ul id="lsH"></ul></div>
+  </div>
+
+  <h2>Work AI can do entirely end to end</h2>
+  <p class="lede">These are tasks, not whole roles. Most sit in the teams under the roles above. Where talabat already does it, the evidence is linked.</p>
+  <div class="e2e"><table>
+    <thead><tr><th>Work</th><th>What AI does end to end</th><th>Whose work it was</th><th>Evidence</th></tr></thead>
+    <tbody id="e2e"></tbody>
+  </table></div>
+
+  <nav class="tabs">
+    <a href="#coo-roles">COO branch roles</a>
+    <a href="#cbo-roles">CBO branch roles</a>
+    <a href="#method">How this was scored</a>
+  </nav>
+  <h2 id="coo-roles">Chief Operations Officer branch, role by role</h2>
+  <div id="cooList"></div>
+  <h2 id="cbo-roles">Chief Business Officer branch, role by role</h2>
+  <div id="cboList"></div>
+
+  <div class="method" id="method">
+    <h3>How this was scored, and its limits</h3>
+    <ul>
+      <li><b>Tasks and time shares</b> come from the role profiles page, which draws on talabat job postings where they exist. The time shares are my estimates of a typical week. talabat doesn't publish them.</li>
+      <li><b>"Automate"</b> needs all three: AI can do the task with no person in the loop on each instance, quality is good enough to ship, and the tools exist in 2026. Where talabat already runs it, that's cited.</li>
+      <li><b>Verdicts:</b> 50% or more of the role's time automatable = Reshaped. 30–49% = Augmented, heavily. Under 30% = Human-led.</li>
+      <li><b>This is about what AI can do, not what talabat plans.</b> talabat hasn't announced role cuts tied to AI. Adoption also depends on data quality, Arabic-language performance, regulation and how much risk the business accepts.</li>
+      <li><b>Physical delivery is out of scope.</b> talabat is piloting high-rise delivery robots in Dubai, but riders aren't among these 19 roles.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+const EV={
+  ar:"https://ir.talabat.com/wp-content/uploads/2026/03/20260331_talabat-Annual-Report-2025-En-Interactive.pdf",
+  gpt:"https://www.deliveryhero.com/newsroom/delivery-hero-talabat-first-ai-shopping-assistant-mena/",
+  sup:"https://248am.com/mark/interesting/talabat-now-using-chatgpt-for-support/",
+  sap:"https://jobs.smartrecruiters.com/DeliveryHero/744000162294451-sr-specialist-strategic-accounts-partnerships-mena",
+  spp:"https://careers.deliveryhero.com/job/sr-manager-special-projects-and-performance-mena-in-dubai-uae-jid-4772"
+};
+// task: [name, % of time, mode A/G/H, how]
+const R=[
+{b:"coo",k:"c-coo",t:"Chief Operations Officer",w:"Pedram Assadi",lead:1,
+ tasks:[["Monitor ops health and spot problems",15,"A","An agent reads every market's delivery time, cost and incident feeds overnight and sends a ranked brief with likely causes."],
+ ["Weekly reviews and target setting",20,"G","AI builds the review pack and root-causes misses; the COO sets targets and holds leaders to them."],
+ ["Trade-offs: fleet fees, budgets, service vs cost",20,"G","AI models scenarios (cost per order vs delivery time); the COO decides and owns the outcome."],
+ ["Peak-event and incident command",10,"G","AI forecasts the Ramadan or White Friday load and drafts the plan; a person runs the room when things break."],
+ ["Leading and developing leaders",20,"H","Hiring, coaching and holding VPs and directors accountable."],
+ ["Executive team, CEO and board",15,"H","Shared decisions across chiefs and answering for results."]],
+ rep:"No. The job is deciding trade-offs and leading the people who run operations. AI makes the COO's information far better, but someone has to own the decisions.",
+ after:"A smaller leadership team working from AI-run monitoring, with more time on the few big trade-offs each week."},
+{b:"coo",k:"vpro",t:"VP, Regional Operations",w:"Khee Lim",
+ tasks:[["Track market KPIs and explain variances",20,"A","Automated daily variance reports per market, with drivers already identified."],
+ ["Write and roll out operating playbooks",20,"G","AI drafts playbooks from what worked in the best market; the VP adapts them and gets buy-in."],
+ ["Peak readiness across countries",15,"G","AI forecasts demand and rider gaps; the VP agrees staffing with each country."],
+ ["Handle escalations and incidents",20,"G","AI triages and suggests fixes; the VP makes the call."],
+ ["Coach country operations heads",25,"H","One-to-ones, performance management, hiring."]],
+ rep:"No. Its value is making eight country teams run to one standard, which is a people job. The reporting part of the role mostly disappears.",
+ after:"Less time on dashboards, more time in markets coaching the country heads."},
+{b:"coo",k:"logopt",t:"Director, Logistics Optimization",w:"Vaishali Goel",
+ tasks:[["Tune dispatch and batching parameters",25,"A","Closed-loop optimisation adjusts batching, zone sizes and radius within guardrails. talabat already runs predictive dispatch and route optimisation."],
+ ["Forecast demand and plan rider shifts",20,"A","talabat's rider staffing algorithm already turns demand forecasts into shifts riders pick in advance."],
+ ["Find bottlenecks (rider wait at restaurants)",15,"A","Continuous detection of slow restaurants and zones, sent straight to account managers."],
+ ["Design and read experiments",20,"G","AI proposes and analyses tests; the director decides what ships."],
+ ["Turn models into rules country teams trust",20,"H","Explaining trade-offs and getting city managers to adopt them."]],
+ rep:"Not entirely, but it's the most automatable role here. The person becomes the owner of the optimisation system: setting its guardrails, approving changes and answering for the trade-off between rider cost and delivery time.",
+ after:"A small team of model owners rather than analysts tuning parameters by hand."},
+{b:"coo",k:"clm",t:"Country Logistics Manager",w:"One per market",
+ tasks:[["Watch peaks and move riders between zones",25,"A","Real-time dispatch rebalances riders and pauses far-away restaurants automatically when late rates climb."],
+ ["Match rider supply to the forecast",15,"A","Shift planning and fill alerts to fleet partners run from the staffing algorithm."],
+ ["Logistics KPI reporting",10,"A","Generated daily."],
+ ["Manage fleet suppliers",15,"G","AI tracks partner performance and drafts the conversation; the manager runs it."],
+ ["Restaurant setup and problems on the ground",15,"H","Pickup points, rider parking, mall management: physical work."],
+ ["Lead the team, rider welfare, local authorities",20,"H","People, safety and relationships with police and municipalities."]],
+ rep:"No. Half of the role is live control that AI can take over, but someone still has to be in the city for people, partners, authorities and incidents.",
+ after:"Fewer live controllers in the ops room; the manager spends the peak on exceptions and on the street."},
+{b:"coo",k:"tpl",t:"Senior Key Account Manager, 3PL Partners",w:"Dubai",
+ tasks:[["Partner scorecards and performance tracking",20,"A","Automated scorecards on SLAs, rider supply and recruitment targets."],
+ ["Compliance monitoring (licences, visas, documents)",15,"A","Document checks and expiry alerts run automatically."],
+ ["Corrective action plans",15,"G","AI drafts the plan from the data; the manager agrees it with the partner."],
+ ["Market intel: regulation, rider pay, competitors",10,"G","AI scans news and rules; the manager judges what matters."],
+ ["Renewals and fee negotiations",20,"H","AI prepares the numbers, but the negotiation is a person-to-person conversation."],
+ ["Partner relationship and site visits",20,"H","Trust with fleet owners who employ most of the riders."]],
+ rep:"No. Fleet partners supply most of talabat's 157k riders. The relationship and the fee negotiation are too important to hand to an agent.",
+ after:"Each manager can cover more fleet partners because tracking and compliance run themselves."},
+{b:"coo",k:"cx",t:"Senior Manager, Customer Experience Strategy",w:"Regional CX team",
+ tasks:[["Analyse contact reasons and find pain points",25,"A","AI reads and classifies every support conversation and flags new issues the day they start."],
+ ["Quality-check conversations and bot answers",15,"A","AI scores every conversation, not a sample."],
+ ["Run fix programmes across teams",25,"G","AI sizes each issue; the manager gets product, ops and partner teams to fix it."],
+ ["Design self-service and AI-agent flows",15,"G","Designing what the AI support agent should and shouldn't do."],
+ ["Lead the team and stakeholders",20,"H","People leadership."]],
+ rep:"No. This role becomes more important as AI agents take over frontline support, because someone has to decide what the AI may promise customers and own the experience.",
+ after:"The role shifts from analysing complaints to designing and governing the AI support agent."},
+{b:"coo",k:"pg",t:"Account Manager, Restaurant Partners",w:"Partner Growth",
+ tasks:[["Onboarding: menus, photos, item tags",20,"A","AI digitises menus and tags items; talabat already uses AI item tagging."],
+ ["Monitor availability, prep time, errors and nudge",20,"A","Automated alerts and messages to the restaurant when it goes offline or slows down. talabat runs prep-time algorithms."],
+ ["Recommend ads and promotions",15,"A","Self-serve ads with AI-recommended budgets and bids."],
+ ["Update CRM",10,"A","Logged automatically from calls and messages."],
+ ["Monthly performance reviews",15,"G","AI writes the review; a person delivers it to mid-size partners."],
+ ["Visits, relationship, saving partners who want to leave",20,"H","Face-to-face trust with owners."]],
+ rep:"Partly yes. For the long tail of small restaurants, an AI agent can run the whole relationship: onboarding, nudges, ads and reviews in Arabic and English. For mid-size and growing restaurants a person is still worth it.",
+ after:"Many fewer account managers, focused on high-potential partners; the long tail is served by an AI account manager."},
+{b:"coo",k:"kit",t:"General Manager, Cloud Kitchens",w:"talabat Kitchens",
+ tasks:[["Site P&L reporting",15,"A","Generated automatically."],
+ ["Pick locations and brands",20,"G","AI finds demand gaps by area and cuisine; the GM decides where to build and whom to sign."],
+ ["Grow tenant brands",10,"G","AI-generated growth plans for each tenant."],
+ ["Lease units to brands",20,"H","Selling to brand owners."],
+ ["Run sites: hygiene, maintenance, rider handover",25,"H","Physical operations and food-safety accountability."],
+ ["Lead the team",10,"H","People leadership."]],
+ rep:"No. It's a physical-asset business with food-safety accountability. AI helps choose sites; it can't run a kitchen.",
+ after:"Better site and brand decisions; the day-to-day stays hands-on."},
+{b:"coo",k:"cmo",t:"Chief Marketing Officer",w:"Selin Süzer",lead:1,
+ tasks:[["Brand and creative direction",20,"G","Gen AI produces many creative options; the CMO chooses and protects the brand."],
+ ["Budget allocation and measurement",20,"G","AI marketing-mix models suggest where money works; the CMO decides."],
+ ["Campaign execution and optimisation",15,"A","Bidding, targeting and personalisation run by algorithms. talabat already uses AI for smart targeting."],
+ ["talabat pro strategy",10,"G","AI models price and benefit options."],
+ ["Lead the marketing organisation",20,"H","People leadership."],
+ ["Executive and market alignment",15,"H","Shared decisions with the other chiefs."]],
+ rep:"No. Brand judgment and leadership stay human. The execution layer under the CMO changes most.",
+ after:"A leaner marketing team that briefs AI tools instead of agencies for routine production."},
+{b:"coo",k:"mktf",t:"Head of Marketing, Food",w:"Omar Ezz",
+ tasks:[["Produce creative variants and localise",20,"A","Gen AI makes and localises banners, push messages and copy in Arabic and English."],
+ ["Target audiences and personalise offers",20,"A","Personalised offers per customer. talabat's ranking and personalisation already add USD 30mn+ EBITDA a year."],
+ ["Measure campaigns and report",15,"A","Incrementality reports generated automatically."],
+ ["Plan the campaign calendar",15,"G","AI proposes; the head decides."],
+ ["Negotiate co-funding with restaurant brands",15,"H","Commercial conversations with brands."],
+ ["Manage team and agencies",15,"H","People leadership."]],
+ rep:"No, but over half the work is automatable. The role becomes a small team directing AI production and negotiating co-funded campaigns.",
+ after:"Fewer people producing creative; the head spends more time with brand partners."},
+{b:"coo",k:"spp",t:"Senior Manager, Special Projects & Performance",w:"COO office",
+ tasks:[["Build the weekly business review pack",25,"A","An agent pulls the data, writes the commentary and builds the slides."],
+ ["Performance and variance analysis",20,"A","Automated, with drivers identified."],
+ ["Budget tracking",10,"A","Automated against plan."],
+ ["Lead profit-improvement projects",25,"G","AI finds and sizes opportunities; the manager runs the project with teams."],
+ ["Run AI initiatives",10,"G","The posting itself asks this role to lead AI productivity work."],
+ ["Present to and influence leadership",10,"H","Getting the COO and others to act."]],
+ rep:"Not entirely, but it's one of the most affected. The reporting work, more than half the role, is what AI does best. What's left is running projects and persuading leaders.",
+ after:"The analyst layer under this role shrinks sharply; the manager becomes a project lead."},
+{b:"coo",k:"pro",t:"Regional Director, COO Office (talabat pro)",w:"Hussein Daher",
+ tasks:[["Subscriber analytics and churn prediction",20,"A","Models predict who will cancel and why."],
+ ["Personalised retention offers",15,"A","Offers chosen and sent automatically per subscriber."],
+ ["Pricing and benefit tests",20,"G","AI runs and reads the experiments; the director approves changes."],
+ ["Cross-team roadmap with product and finance",15,"G","AI drafts business cases."],
+ ["Benefit partnerships (streaming, ride-hailing)",20,"H","Partnership deals with other companies."],
+ ["Lead the team",10,"H","People leadership."]],
+ rep:"No. Pricing decisions and partnerships with other companies stay human. Retention mechanics become largely automatic.",
+ after:"Retention runs on autopilot; the director focuses on partnerships and pricing."},
+
+{b:"cbo",k:"c-cbo",t:"Chief Business Officer",w:"Jérémy Doutté",lead:1,
+ tasks:[["Monitor commercial performance",10,"A","Daily brief on GMV, take rate and partner churn."],
+ ["Commission and pricing strategy",20,"G","AI simulates how restaurants and customers respond to fee changes; the CBO decides."],
+ ["Market commercial plans with MDs",15,"G","AI drafts plans from data."],
+ ["Negotiate with the largest chains",25,"H","Annual terms with the owners of regional chains."],
+ ["Executive leadership",15,"H","Shared decisions with the other chiefs."],
+ ["Lead the commercial organisation",15,"H","People leadership."]],
+ rep:"No. The heart of the role is negotiating with the biggest restaurant groups and leading the commercial teams.",
+ after:"Faster, better-modelled pricing decisions; the same relationships."},
+{b:"cbo",k:"srdc",t:"Senior Director, Commercial",w:"Sami Kahale",
+ tasks:[["Track pipelines and targets",20,"A","Automated pipeline views and forecasts."],
+ ["Find selection gaps",15,"A","AI finds cuisines and areas where customers search but can't find what they want."],
+ ["Approve non-standard deals",15,"G","AI checks terms against policy and margin; the director approves."],
+ ["Design sales incentives",10,"G","AI models incentive options."],
+ ["Coach country commercial directors",25,"H","People leadership."],
+ ["Close strategic deals",15,"H","Negotiation."]],
+ rep:"No. It's a leadership and deal-making role. Pipeline tracking and gap-finding become automatic.",
+ after:"More time coaching and closing, less time compiling pipelines."},
+{b:"cbo",k:"cd",t:"Commercial Director (country)",w:"e.g. Egypt, Qatar",
+ tasks:[["Team KPIs and pipeline review",15,"A","Automated."],
+ ["Qualify and prioritise leads",15,"A","talabat already uses AI to qualify sales leads, cutting manual effort."],
+ ["Reporting to the MD",10,"A","Generated."],
+ ["Set terms and pricing for the country",10,"G","AI recommends; the director decides."],
+ ["Deals with large local chains",25,"H","Local relationships and negotiation."],
+ ["Lead the country team",25,"H","People leadership."]],
+ rep:"No. Local relationships and team leadership are the job. The sales team under it shrinks as lead qualification and long-tail selling automate.",
+ after:"A smaller, more senior sales team working AI-qualified leads."},
+{b:"cbo",k:"kam",t:"Senior Key Account Manager (Food)",w:"Dubai",
+ tasks:[["Performance reporting and Salesforce",20,"A","Reports and CRM updates generated automatically."],
+ ["Prepare quarterly reviews: insights and decks",15,"A","An agent writes the review deck with recommendations."],
+ ["Plan campaigns with brands",15,"G","AI proposes campaigns tied to the brand's calendar."],
+ ["Coordinate ops issues for the brand",15,"G","AI routes and tracks issues; the manager pushes for fixes."],
+ ["Deliver reviews and keep the relationship",20,"H","Trust with the brand's e-commerce and marketing heads."],
+ ["Negotiate terms and deals",15,"H","Negotiation."]],
+ rep:"No. Key accounts are talabat's largest partners, and they expect a person. Prep work drops sharply, so each manager can hold more accounts.",
+ after:"Bigger portfolios per manager; more time in partner meetings."},
+{b:"cbo",k:"sap",t:"Strategic Accounts & Partnerships (Senior Specialist)",w:"Regional business team",
+ tasks:[["Analyse large datasets and flag early signals",25,"A","Automated anomaly and opportunity detection across partners."],
+ ["Build partner review decks",15,"A","Generated with recommendations. The posting already expects AI use to speed up analysis."],
+ ["Track investment vs agreed volumes",10,"A","Automated contract tracking."],
+ ["Plan campaigns across markets",10,"G","AI drafts; the specialist aligns markets."],
+ ["Resolve POS and ops issues",10,"G","AI routes; the specialist chases."],
+ ["Run workstreams across functions",10,"G","AI tracks status; the specialist unblocks."],
+ ["Pitch, negotiate and travel to partners",20,"H","About two weeks a month on the road with partners."]],
+ rep:"Not entirely. Half the role is analysis AI can do, but the pitching, negotiation and on-the-ground trust building can't be automated.",
+ after:"Fewer analysts; specialists spend most of their time with partners."},
+{b:"cbo",k:"dsp",t:"Director, Special Projects & Performance, MENA",w:"CIO office from 2026",
+ tasks:[["Monitor market performance",20,"A","Automated across eight markets."],
+ ["Diagnose why a market is lagging",20,"G","AI finds the drivers; the director decides what's real."],
+ ["Run the AI adoption programme",15,"G","The posting names AI adoption as part of the job."],
+ ["Lead market turnarounds",25,"H","Leading people through a turnaround."],
+ ["Strategic partner to the chief",20,"H","Trusted adviser."]],
+ rep:"No. Turnarounds and advising a chief are judgment and leadership work.",
+ after:"Diagnosis gets faster; the director spends more time leading the fixes."},
+{b:"cbo",k:"md",t:"Country Managing Director",w:"Eight markets",lead:1,
+ tasks:[["Monitor the country dashboard",10,"A","Daily brief."],
+ ["Country plan and resource allocation",20,"G","AI drafts plans and scenarios; the MD decides."],
+ ["Respond to competitors",10,"G","AI tracks competitor moves; the MD decides the response."],
+ ["Lead the country leadership team",25,"H","People leadership."],
+ ["Government and regulator relations",20,"H","Rider rules, licences, public affairs."],
+ ["Partner and community relations",15,"H","Being talabat's face in the country."]],
+ rep:"No. It's the least automatable role on the chart: being the company's representative to government, partners and staff in a country.",
+ after:"Better information, same job."}
+];
+
+R.forEach(r=>{
+  const s={A:0,G:0,H:0}; r.tasks.forEach(t=>s[t[2]]+=t[1]); r.s=s;
+  r.v = s.A>=50?"R":(s.A>=30?"A":"H");
+});
+const VL={R:"Reshaped",A:"Augmented, heavily",H:"Human-led"};
+const bar=s=>`<div class="bar" role="img" aria-label="Automate ${s.A}%, augment ${s.G}%, human ${s.H}%"><i class="a" style="width:${s.A}%"></i><i class="g" style="width:${s.G}%"></i><i class="h" style="width:${s.H}%"></i></div>`;
+
+// stats
+const n=R.length, avg=k=>Math.round(R.reduce((a,r)=>a+r.s[k],0)/n);
+const cnt=v=>R.filter(r=>r.v===v).length;
+document.getElementById("stats").innerHTML=[
+ [`${avg("A")}%`,"of the average role's time AI can do end to end"],
+ [`${avg("G")}%`,"AI does the heavy lifting, a person decides"],
+ [`${avg("H")}%`,"stays human: trust, authority, presence"],
+ [`0 of ${n}`,`roles fully replaceable · ${cnt("R")} reshaped · ${cnt("A")} augmented · ${cnt("H")} human-led`]
+].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+
+// org heatmap
+const node=(r,kid)=>`<a class="onode ${r.lead?'lead':''} ${kid?'kid':''}" href="#${r.k}"><div class="r1"><span>${r.t}</span><em class="v-${r.v}">${VL[r.v]}</em></div>${bar(r.s)}<div class="r2">${r.w} · automate ${r.s.A}% · augment ${r.s.G}% · human ${r.s.H}%</div></a>`;
+const branch=(b,title,sub)=>{const rs=R.filter(r=>r.b===b);return `<div class="ob"><h3>${title}<small>${sub}</small></h3>${rs.map((r,i)=>node(r,i>0&&!r.lead)).join("")}</div>`;};
+document.getElementById("org").innerHTML=branch("coo","Chief Operations Officer","12 roles")+branch("cbo","Chief Business Officer","7 roles · MDs report to the CIO from 2026");
+
+// rank
+document.getElementById("rank").innerHTML=[...R].sort((a,b)=>b.s.A-a.s.A).map(r=>`<div class="rrow"><a class="nm" href="#${r.k}" style="color:var(--ink);text-decoration:none">${r.t}</a>${bar(r.s)}<span class="pc">${r.s.A}%</span></div>`).join("");
+
+// lists
+["R","A","H"].forEach(v=>{document.getElementById("ls"+v).innerHTML=R.filter(r=>r.v===v).sort((a,b)=>b.s.A-a.s.A).map(r=>`<li><a href="#${r.k}" style="color:var(--ink)"><b>${r.t}</b></a> · ${r.s.A}%</li>`).join("");});
+
+// end-to-end table
+const E=[
+ ["Tier-1 customer support","Answers \"where is my order\", missing-item and refund-within-policy contacts in chat, in Arabic and English, and closes them.","Support agents under the CX team",[["talabat uses ChatGPT for support",EV.sup]]],
+ ["Grocery shopping help","Turns a request (\"ingredients for a family biryani\") into a talabat mart basket.","Nobody; it's new service",[["Delivery Hero newsroom",EV.gpt]]],
+ ["Menu digitisation and item tagging","Reads a restaurant's menu and photos, creates items and tags them for search.","Partner onboarding and content teams",[["Annual Report 2025",EV.ar]]],
+ ["Invoice matching","Matches partner invoices and payments without manual checks.","Finance operations",[["Annual Report 2025",EV.ar]]],
+ ["Sales lead qualification","Scores and prioritises restaurants and shops to sign.","Sales associates",[["Annual Report 2025",EV.ar]]],
+ ["Rider shift planning","Turns demand forecasts into shifts riders choose ahead of time.","Logistics planners",[["Annual Report 2025",EV.ar]]],
+ ["Dispatch, batching and routing","Assigns orders to riders, stacks orders and plans routes in real time.","Live dispatch controllers",[["Annual Report 2025",EV.ar]]],
+ ["Prep-time estimation","Predicts when food will be ready so riders arrive on time.","Nobody did this well by hand",[["Annual Report 2025",EV.ar]]],
+ ["Personalised ranking and offers","Decides what each customer sees and which offer they get.","CRM and marketing executives",[["Annual Report 2025: USD 30mn+ EBITDA a year",EV.ar]]],
+ ["Ad bidding for partners","Sets and adjusts restaurants' ad bids for return on spend.","Ad operations specialists",[["Annual Report 2025",EV.ar]]],
+ ["Weekly business review packs","Pulls data, writes commentary and builds slides.","Business and performance analysts",[["COO office posting: lead AI initiatives",EV.spp]]],
+ ["Long-tail partner nudges","Messages small restaurants when they go offline, slow down or get bad reviews.","Account managers",[["Inferred",""]]],
+ ["Creative variants and localisation","Produces and translates banners, push messages and copy.","Marketing executives, agencies",[["Inferred",""]]],
+ ["Fleet-partner compliance checks","Checks rider documents, licences and visa expiry.","Partner operations",[["Inferred",""]]]
+];
+document.getElementById("e2e").innerHTML=E.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3].map(x=>x[1]?`<a class="ev" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`:`<span class="ev x">${x[0]}</span>`).join(" ")}</td></tr>`).join("");
+
+// role cards
+const ML={A:"Automate",G:"Augment",H:"Human"};
+const card=r=>`<article class="role" id="${r.k}">
+ <div class="rh"><div><div class="t">${r.t}</div><div class="w">${r.w} · <span class="v-${r.v}" style="padding:1px 7px;border-radius:999px;font-weight:700">${VL[r.v]}</span></div></div>
+ <div>${bar(r.s)}<div class="lg"><span>Automate ${r.s.A}%</span><span>Augment ${r.s.G}%</span><span>Human ${r.s.H}%</span></div></div></div>
+ <div class="verd"><b>Can AI replace it?</b><p>${r.rep}</p></div>
+ <table class="tasks"><thead><tr><th>Task</th><th>Time</th><th>AI can</th><th>How</th></tr></thead><tbody>
+ ${r.tasks.map(t=>`<tr><td class="tk">${t[0]}</td><td class="pc">${t[1]}%</td><td class="md"><span class="${t[2]}">${ML[t[2]]}</span></td><td class="how">${t[3]}</td></tr>`).join("")}
+ </tbody></table>
+ <div class="after"><b>What the role looks like after.</b> ${r.after}</div></article>`;
+document.getElementById("cooList").innerHTML=R.filter(r=>r.b==="coo").map(card).join("");
+document.getElementById("cboList").innerHTML=R.filter(r=>r.b==="cbo").map(card).join("");
+</script>
+</body>
+</html>
