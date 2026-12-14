@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>talabat organization chart</title>
+<style>
+:root{
+  --bg:#f6f4f1; --card:#fff; --ink:#1d1d1f; --ink2:#4a4a4f; --mut:#86868b; --line:#cfc8bf; --rule:#e7e1da;
+  --gov:#3b4a6b; --exec:#ff5a00; --fn:#fff3ea;
+  --ar:#1f7a4d; --pr:#1d4ed8; --li:#7c3aed; --gap:#b45309;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141416; --card:#1f1f22; --ink:#f2f2f4; --ink2:#c9c9cf; --mut:#8e8e96; --line:#4a4a50; --rule:#2c2c31;
+  --gov:#8fa3d1; --exec:#ff7a33; --fn:#2a201a; --ar:#4ade80; --pr:#7aa2ff; --li:#b794f6; --gap:#f59e0b;
+}}
+:root[data-theme="dark"]{
+  --bg:#141416; --card:#1f1f22; --ink:#f2f2f4; --ink2:#c9c9cf; --mut:#8e8e96; --line:#4a4a50; --rule:#2c2c31;
+  --gov:#8fa3d1; --exec:#ff7a33; --fn:#2a201a; --ar:#4ade80; --pr:#7aa2ff; --li:#b794f6; --gap:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{max-width:1200px;margin:0 auto;padding:32px 24px 8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--exec);font-weight:700}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 8px}
+.lede{color:var(--ink2);max-width:820px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tag{display:inline-block;font:700 10px/1 ui-monospace,Menlo,Consolas,monospace;padding:3px 5px;border-radius:4px;color:#fff;vertical-align:1px;text-decoration:none}
+.tag.AR{background:var(--ar)} .tag.PR{background:var(--pr)} .tag.LI{background:var(--li)} .tag.GAP{background:var(--gap)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag{color:#111} }
+:root[data-theme="dark"] .tag{color:#111}
+.ctl{display:flex;gap:8px;margin-top:14px}
+.ctl button{font:inherit;font-size:12.5px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.ctl button:hover{border-color:var(--exec)}
+
+main{max-width:1200px;margin:0 auto;padding:12px 24px 60px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:28px 0 10px;font-weight:700}
+
+/* governance band */
+.gov{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.box h3{font-size:13.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.box h3 i{width:8px;height:8px;border-radius:2px;background:var(--gov);display:inline-block}
+.box ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.box li{font-size:12.5px;color:var(--ink2)}
+.box li b{color:var(--ink);font-weight:600}
+.parent{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:12px;font-size:12.5px;color:var(--ink2)}
+.parent .pill{background:var(--card);border:1px dashed var(--line);border-radius:999px;padding:6px 12px}
+
+/* CEO + connector */
+.ceo{display:flex;flex-direction:column;align-items:center;margin-top:18px}
+.vline{width:2px;height:18px;background:var(--line)}
+.node{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--exec);border-radius:10px;padding:9px 12px;min-width:220px}
+.node .t{font-size:11.5px;font-weight:700;color:var(--exec);text-transform:uppercase;letter-spacing:.03em}
+.node .n{font-size:15px;font-weight:700;margin-top:1px}
+.node .n.none{color:var(--gap);font-weight:600;font-size:13px}
+.node .m{font-size:11.5px;color:var(--mut);margin-top:3px}
+.ceo .node{text-align:center;border-left-width:1px;border-top:4px solid var(--exec)}
+.staff{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.staff .node{border-left-color:var(--gov);min-width:200px}
+.staff .node .t{color:var(--gov)}
+
+/* executive branches */
+.branches{position:relative;margin-top:18px;padding-top:18px;border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}
+.br{position:relative}
+.br::before{content:"";position:absolute;top:-20px;left:22px;width:2px;height:20px;background:var(--line)}
+.br>.node{margin-bottom:8px}
+.fns{margin-left:12px;border-left:2px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:6px}
+.fn{position:relative;background:var(--fn);border-radius:8px;padding:6px 9px}
+.fn::before{content:"";position:absolute;left:-14px;top:14px;width:12px;height:2px;background:var(--line)}
+.fn .ft{font-size:12.5px;font-weight:650}
+.fn .p{font-size:12px;color:var(--ink2);margin-top:2px;display:flex;flex-direction:column;gap:2px}
+.fn .p span{display:block}
+.fn .p em{font-style:normal;color:var(--mut)}
+.fn.sub{background:transparent;border:1px dashed var(--line)}
+details.fn summary{cursor:pointer;list-style:none}
+details.fn summary::-webkit-details-marker{display:none}
+details.fn summary .ft::after{content:" +";color:var(--mut);font-weight:400}
+details.fn[open] summary .ft::after{content:" −"}
+details.fn .kids{margin-top:6px;display:flex;flex-direction:column;gap:5px;border-left:2px solid var(--line);padding-left:10px}
+
+/* markets */
+.markets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.mk{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:9px 12px}
+.mk .c{font-size:11.5px;font-weight:700;color:var(--exec);text-transform:uppercase;letter-spacing:.04em}
+.mk .n{font-weight:700;font-size:14px}
+.mk .m{font-size:11.5px;color:var(--mut)}
+
+.notes{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.notes .box p,.notes .box li{font-size:12.5px;color:var(--ink2)}
+.notes .box ul{list-style:disc;padding-left:18px;gap:5px}
+.src{font-size:12px;color:var(--ink2);margin-top:8px}
+.src ol{padding-left:20px;display:flex;flex-direction:column;gap:3px}
+.src a{color:var(--pr);word-break:break-word}
+
+@media (max-width:1000px){
+  .gov{grid-template-columns:1fr 1fr}
+  .branches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .markets{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  header,main{padding-left:16px;padding-right:16px}
+  .gov,.branches,.markets,.notes{grid-template-columns:1fr}
+  .node{min-width:0}
+}
+@media print{ .ctl{display:none} details.fn{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">talabat Holding plc · Organization chart · as of December 2026</div>
+  <h1>Who runs talabat, and how the functions branch out</h1>
+  <p class="lede">Built from the 2025 Integrated Annual Report (governance pages 50–68, with the official organisation structure on page 61), talabat and trade press announcements from 2026, and public LinkedIn profile headlines. Each name carries its source. Where a seat exists but no holder is publicly named, it says so instead of guessing.</p>
+  <div class="legend">
+    <span><a class="tag AR">AR</a> Annual Report 2025 (official)</span>
+    <span><a class="tag PR">PR</a> 2026 press announcement</span>
+    <span><a class="tag LI">LI</a> LinkedIn self-reported title (not verified by talabat)</span>
+    <span><a class="tag GAP">?</a> Role exists, holder not publicly named</span>
+  </div>
+  <div class="ctl"><button id="openAll" type="button">Expand all functions</button><button id="closeAll" type="button">Collapse all</button></div>
+</header>
+
+<main>
+  <h2>Ownership and board oversight</h2>
+  <div class="parent"><span class="pill">Delivery Hero SE · majority shareholder</span><span>→</span><span class="pill">Listed on DFM since 10 Dec 2024 · free float</span></div>
+  <div class="gov" id="gov"></div>
+
+  <h2>Executive management</h2>
+  <div class="ceo" id="ceo"></div>
+  <div class="branches" id="branches"></div>
+
+  <h2>Markets · eight country businesses</h2>
+  <p class="lede" style="font-size:13px">Since April 2026 the Chief International Officer oversees the Managing Directors of all eight markets and regional key accounts <a class="tag PR" href="#s7">PR</a>. In the 2025 report the Chief Business Officer worked with the Managing Directors across the eight markets <a class="tag AR" href="#s1">AR</a>.</p>
+  <div class="markets" id="markets"></div>
+
+  <div class="notes">
+    <div class="box">
+      <h3><i style="background:var(--gap)"></i>Read this before using the chart</h3>
+      <ul>
+        <li>The skeleton (board, committees, C-suite seats and the functions under each) is talabat's own, from page 61 of the 2025 Annual Report.</li>
+        <li>Two C-suite seats were vacated on 15 Dec 2025 (Chief Product Officer, VP People &amp; Strategy). No successor has been announced publicly, so they're shown as open.</li>
+        <li>New 2026 seats (Chief International Officer, Chief Marketing Officer) come from announcements. Their exact reporting lines weren't published, so they're placed by what each announcement says the role covers.</li>
+        <li>Director-level names come from LinkedIn headlines. They show where a function sits, but titles change and aren't confirmed by the company.</li>
+        <li>Only director level and above are named. Seats below that are shown as functions.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3><i></i>Sources</h3>
+      <div class="src"><ol id="srcs"></ol></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const SRC = [
+  ["s1","talabat Integrated Annual Report 2025 (31 Mar 2026), governance report pp. 50–68","https://ir.talabat.com/wp-content/uploads/2026/03/20260331_talabat-Annual-Report-2025-En-Interactive.pdf"],
+  ["s2","talabat IR, Leadership Team","https://ir.talabat.com/leadership-team/"],
+  ["s3","TradeArabia, talabat appoints Selin Suzer as Chief Marketing Officer (18 Sep 2026)","https://www.tradearabia.com/News/486484/talabat-appoints-new-Chief-Marketing-Officer"],
+  ["s4","I Love Qatar, talabat appoints Moaiad Aqel as Qatar Managing Director (Oct 2026)","https://www.iloveqatar.net/news/business/talabat-moaiad-aqel-managing-director-qatar-2026"],
+  ["s5","People Matters ME, talabat appoints Zain Bashir as Managing Director of Bahrain (Oct 2026)","https://me.peoplemattersglobal.com/news/appointments/talabat-appoints-zain-bashir-as-managing-director-of-bahrain-52820"],
+  ["s6","FintechGate, talabat appoints Noor Mohamed Al-Bahar as Managing Director in Kuwait (Oct 2026)","https://www.facebook.com/fintechgate1/posts/talabat-appoints-noor-mohamed-al-bahar-as-managing-director-in-kuwaital-bahar-wi/122178596930710394/"],
+  ["s7","Arageek, talabat appoints Bader Al-Ghanim as first Chief International Officer (13 Apr 2026)","https://www.arageek.com/en/talabat-appoints-first-chief-international-officer-to-boost-regional-integration"],
+  ["s8","talabat corporate news, talabat Egypt partners event (Hadeer Shalaby, VP & MD Egypt)","https://corporate.talabat.com/news/corporate-website-news-item-31/"],
+  ["s9","Crunchbase / public talks, Sven Herzing, CTO talabat","https://www.crunchbase.com/person/sven-herzing-af41"],
+  ["s10","LinkedIn public profile headlines (individual links on each name)","https://www.linkedin.com/company/talabat-com/"]
+];
+const tag = (s, href) => {
+  if (!s) return "";
+  const h = href || "#s1", ext = /^https?:/.test(h);
+  return `<a class="tag ${s}" href="${h}"${ext?' target="_blank" rel="noopener"':''}>${s==='GAP'?'?':s}</a>`;
+};
+const li = u => "https://"+u;
+
+/* governance */
+const GOV = [
+  {h:"Board of Directors · 6", rows:[
+    ["Pieter-Jan Vandepitte","Chairperson · Non-Independent, Non-Executive (COO, Delivery Hero)","AR"],
+    ["Andreas Krause","Vice-Chairperson · Non-Independent, Non-Executive (General Counsel, Delivery Hero)","AR"],
+    ["Marie-Anne Popp","Non-Independent, Non-Executive (CFO, Delivery Hero)","AR"],
+    ["Tomaso Rodriguez","Non-Independent, Non-Executive (CEO until 21 Nov 2025)","AR"],
+    ["Abdullah Alharoun","Independent, Non-Executive","AR"],
+    ["Abdul Wahab Al-Halabi","Independent, Non-Executive (from 12 Nov 2025)","AR"],
+  ], foot:["Board Secretary","seat in AR structure; holder not named","GAP"]},
+  {h:"Audit Committee", rows:[
+    ["Abdullah Alharoun","Chair","AR"],["Abdul Wahab Al-Halabi","Member","AR"],["Marie-Anne Popp","Member","AR"],
+    ["Isabel Poscherstnikov","Non-Director member","AR"],["Thomas Haas","Non-Director member","AR"]],
+    foot:["Internal Audit → Oussama El Kadri","Head of Internal Audit, reports to the Audit Committee","AR"]},
+  {h:"Nomination & Remuneration Committee", rows:[
+    ["Abdul Wahab Al-Halabi","Chair","AR"],["Andreas Krause","Member","AR"],["Marie-Anne Popp","Member","AR"],
+    ["Abdullah Alharoun","Member","AR"],["Ana Mitrasevic","Non-Director member","AR"]]},
+  {h:"Executive Committee", rows:[
+    ["Suseem Jain","Chair · Non-Executive member","AR"],["Julia Schmidtmann","Non-Executive member","AR"],["Khaled Alfakesh","Executive member (CFO)","AR"]],
+    foot:["Role","Approves matters delegated under the DOA; 150+ decisions via Jira in 2025","AR"]},
+];
+document.getElementById("gov").innerHTML = GOV.map(g=>`<div class="box"><h3><i></i>${g.h}</h3><ul>${
+  g.rows.map(r=>`<li><b>${r[0]}</b> ${tag(r[2],'#s1')}<br>${r[1]}</li>`).join("")}${
+  g.foot?`<li style="margin-top:6px;padding-top:6px;border-top:1px solid var(--rule)"><b>${g.foot[0]}</b> ${tag(g.foot[2],'#s1')}<br>${g.foot[1]}</li>`:""}</ul></div>`).join("");
+
+/* CEO */
+document.getElementById("ceo").innerHTML = `
+  <div class="node"><div class="t">Chief Executive Officer</div><div class="n">Toon Gyssels ${tag("AR","#s1")}</div><div class="m">Since 21 Nov 2025 · previously talabat COO and interim CEO; succeeded Tomaso Rodriguez</div></div>
+  <div class="vline"></div>`;
+
+/* executive branches: [title, name, src, srcHref, meta, functions[]] ; function = {f, p:[[name,title,src,href]], kids:[...] } */
+const P = (n,t,s,h)=>({n,t,s,h});
+const BR = [
+  {t:"Chief Financial Officer", n:"Khaled Alfakesh", s:"AR", m:"Since 2016 · 200+ people · finance, legal, risk, tax, capital control", fns:[
+    {f:"Finance", kids:[{f:"Tax"},{f:"Financial Planning"},{f:"Finance Systems"},{f:"Payroll &amp; Recruitment"}]},
+    {f:"Legal &amp; GRC", p:[P("Vice President of Legal","holder not publicly named","GAP","#s1"), P("Omar Saeed","Director, Governance, Risk &amp; Compliance (from Jan 2026)","AR","#s1")]},
+    {f:"Investor Relations", p:[P("Shadi Salman, CFA","Head of Investor Relations","AR","#s1")]},
+    {f:"FinTech", kids:[{f:"talabat pay, payments, BNPL"}]},
+  ]},
+  {t:"Chief Operations Officer", n:"Pedram Assadi", s:"AR", m:"Since 2024 · operations, commercial, marketing and customer experience", fns:[
+    {f:"Operations", p:[P("Khee Lim","Vice President, Regional Operations","LI",li("ae.linkedin.com/in/khee-lim"))]},
+    {f:"Logistics", p:[P("Vaishali Goel","Director, Logistics Optimization","LI",li("ae.linkedin.com/in/vaishali-goel-18a042ba"))]},
+    {f:"Customer Experience &amp; Ops Excellence"},
+    {f:"Partner Growth"},
+    {f:"Global Food Services (Kitchens)", p:[P("Awais Malik","General Manager, Cloud Kitchens – MENA","LI",li("ca.linkedin.com/in/awaisadilmalik"))]},
+    {f:"Marketing", p:[P("Selin Süzer","Chief Marketing Officer (from Sep 2026) · leads the marketing organisation","PR","#s3"), P("Omar Ezz","Head of Marketing, Food","LI",li("ae.linkedin.com/in/omarezz"))]},
+    {f:"COO Office · talabat pro subscription", p:[P("Hussein Daher","Regional Director, COO Office","LI",li("ae.linkedin.com/in/hussein-daher"))]},
+  ]},
+  {t:"Chief Business Officer", n:"Jérémy Doutté", s:"AR", m:"Since Sep 2020 · ran the eight markets with the MDs (2025); former VP talabat UAE", fns:[
+    {f:"Food Business", p:[P("Sami Kahale","Senior Director, Commercial","LI",li("ae.linkedin.com/in/sami-kahale-64ba564a"))]},
+    {f:"Strategic Accounts &amp; Partnerships"},
+    {f:"Special Projects &amp; Performance"},
+  ]},
+  {t:"Chief International Officer", n:"Bader Al-Ghanim", s:"PR", h:"#s7", m:"New seat, Apr 2026 · oversees MDs of all eight markets and regional key accounts; also leads Kuwait during the transition", fns:[
+    {f:"Country Managing Directors (8)", kids:[{f:"See the markets section below"}]},
+    {f:"Regional key accounts"},
+  ]},
+  {t:"Chief Retail Officer", n:"Wassim Makarem", s:"AR", m:"Since 2022 · grocery &amp; retail, quick commerce across MENA", fns:[
+    {f:"tMarts (talabat mart dark stores)", p:[P("Layan Kutob","General Manager, tMart","LI",li("www.linkedin.com/in/layan-kutob")), P("Mohamed Sekkina","General Manager, talabat mart (Egypt)","PR","https://techreviewafrica.com/news/5221/egypt-opens-menas-largest-q-commerce-distribution-hub-for-talabat"), P("Valia Jbara","Director of Operations, talabat mart","LI",li("ae.linkedin.com/in/valia-jbara-0306a317"))]},
+    {f:"Local Shops"},
+    {f:"Partnerships &amp; Media Solutions (ads)"},
+    {f:"Special Projects &amp; Performance"},
+  ]},
+  {t:"Chief Product Officer", n:null, m:"Open · Yi-Wei Ang stepped down 15 Dec 2025 (AR); successor not announced", fns:[
+    {f:"Technology", p:[P("Sven Herzing","Chief Technology Officer","LI","#s9"), P("Luis Andani","Senior Director of Engineering","LI",li("ae.linkedin.com/in/luisandani/en")), P("Steven Rowney","Senior Director of Engineering","LI",li("ae.linkedin.com/in/steven-rowney")), P("Daniel Viranyi","IT Senior Director","LI",li("ae.linkedin.com/in/danielviranyi"))]},
+    {f:"Product Management", p:[P("Sven Koerbitz","Senior Director of Product, Growth","LI",li("ae.linkedin.com/in/svenkoerbitz")), P("Rose Marsh","Senior Director of Product","LI",li("ae.linkedin.com/in/rosemarsh"))]},
+    {f:"Product Operations"},
+    {f:"Data Science"},
+    {f:"Brand"},
+  ]},
+  {t:"VP People &amp; Strategy", n:null, m:"Open · Stefano Vecchio stepped down 15 Dec 2025 (AR); successor not announced", fns:[
+    {f:"People", kids:[{f:"People Partnering"},{f:"People Operations"},{f:"Talent &amp; Culture"},{f:"Total Rewards"},{f:"Talent Acquisition"}]},
+    {f:"Corporate Comms, Public Affairs &amp; Sustainability", p:[P("Chama Moumile","Director of Communications, MENA","LI",li("ae.linkedin.com/in/chamamoumile"))]},
+    {f:"New Ventures (DineOut, loyalty)"},
+    {f:"Projects &amp; Insights (OKRs, governance)"},
+  ]},
+];
+function fnHTML(x){
+  const ppl = x.p ? `<div class="p">${x.p.map(q=>`<span><b>${q.n}</b> ${tag(q.s,q.h)}<br><em>${q.t}</em></span>`).join("")}</div>` : "";
+  if (x.kids) return `<details class="fn" open><summary><div class="ft">${x.f}</div></summary>${ppl}<div class="kids">${x.kids.map(k=>`<div class="fn sub"><div class="ft" style="font-weight:500">${k.f}</div></div>`).join("")}</div></details>`;
+  return `<div class="fn"><div class="ft">${x.f}</div>${ppl}</div>`;
+}
+document.getElementById("branches").innerHTML = BR.map(b=>`<div class="br">
+  <div class="node"><div class="t">${b.t}</div>${b.n?`<div class="n">${b.n} ${tag(b.s,b.h||'#s1')}</div>`:`<div class="n none">Not publicly named ${tag("GAP","#s1")}</div>`}<div class="m">${b.m}</div></div>
+  <div class="fns">${b.fns.map(fnHTML).join("")}</div></div>`).join("");
+
+/* markets */
+const MK = [
+  ["UAE","Simonida Subotic","VP &amp; Managing Director","LI",li("ae.linkedin.com/in/simonida-subotic-24545687")],
+  ["Kuwait","Noor Al-Bahar","Managing Director, from Oct 2026 (Bader Al-Ghanim led Kuwait 2023–26)","PR","#s6"],
+  ["Qatar","Moaiad Aqel","Managing Director, appointed Oct 2026","PR","#s4"],
+  ["Bahrain","Zain Bashir","Managing Director, appointed Oct 2026","PR","#s5"],
+  ["Egypt","Hadeer Shalaby","Vice President &amp; Managing Director","PR","#s8"],
+  ["Oman","Stephane Berton","Managing Director, since Jan 2024","LI",li("om.linkedin.com/in/stephaneberton")],
+  ["Jordan","Saleem Hammad","Managing Director","LI",li("jo.linkedin.com/in/saleem-hammad-b425827")],
+  ["Iraq",null,"Managing Director not publicly named · Abdulsamad T. Abdulsamad is Director of Logistics, Iraq (LI)","GAP","#s10"],
+];
+document.getElementById("markets").innerHTML = MK.map(m=>`<div class="mk"><div class="c">${m[0]}</div>${m[1]?`<div class="n">${m[1]} ${tag(m[3],m[4])}</div>`:`<div class="n" style="color:var(--gap);font-size:13px">Not publicly named ${tag("GAP","#s10")}</div>`}<div class="m">${m[2]}</div></div>`).join("");
+
+document.getElementById("srcs").innerHTML = SRC.map(s=>`<li id="${s[0]}">${s[1]}<br><a href="${s[2]}" target="_blank" rel="noopener">${s[2]}</a></li>`).join("");
+document.getElementById("openAll").onclick=()=>document.querySelectorAll("details.fn").forEach(d=>d.open=true);
+document.getElementById("closeAll").onclick=()=>document.querySelectorAll("details.fn").forEach(d=>d.open=false);
+</script>
+</body>
+</html>
