@@ -74,6 +74,11 @@ h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)
 .fn .p span{display:block}
 .fn .p em{font-style:normal;color:var(--mut)}
 .fn.sub{background:transparent;border:1px dashed var(--line)}
+.fn.hl{outline:2px solid var(--exec);outline-offset:1px}
+.fn .note{font-size:11.5px;color:var(--ink2);margin-top:4px;line-height:1.45}
+.tag.JD{background:#0f766e}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag.JD{background:#2dd4bf} }
+:root[data-theme="dark"] .tag.JD{background:#2dd4bf}
 details.fn summary{cursor:pointer;list-style:none}
 details.fn summary::-webkit-details-marker{display:none}
 details.fn summary .ft::after{content:" +";color:var(--mut);font-weight:400}
@@ -116,6 +121,7 @@ details.fn .kids{margin-top:6px;display:flex;flex-direction:column;gap:5px;borde
     <span><a class="tag AR">AR</a> Annual Report 2025 (official)</span>
     <span><a class="tag PR">PR</a> 2026 press announcement</span>
     <span><a class="tag LI">LI</a> LinkedIn self-reported title (not verified by talabat)</span>
+    <span><a class="tag JD">JD</a> talabat job posting</span>
     <span><a class="tag GAP">?</a> Role exists, holder not publicly named</span>
   </div>
   <div class="ctl"><button id="openAll" type="button">Expand all functions</button><button id="closeAll" type="button">Collapse all</button><a href="roles.html" style="font-size:12.5px;border:1px solid var(--exec);color:var(--exec);border-radius:8px;padding:6px 10px;text-decoration:none">Role profiles: COO &amp; CBO branches →</a><a href="ai-impact.html" style="font-size:12.5px;border:1px solid var(--exec);color:var(--exec);border-radius:8px;padding:6px 10px;text-decoration:none">What AI can do in each role →</a></div>
@@ -163,7 +169,8 @@ const SRC = [
   ["s7","Arageek, talabat appoints Bader Al-Ghanim as first Chief International Officer (13 Apr 2026)","https://www.arageek.com/en/talabat-appoints-first-chief-international-officer-to-boost-regional-integration"],
   ["s8","talabat corporate news, talabat Egypt partners event (Hadeer Shalaby, VP & MD Egypt)","https://corporate.talabat.com/news/corporate-website-news-item-31/"],
   ["s9","Crunchbase / public talks, Sven Herzing, CTO talabat","https://www.crunchbase.com/person/sven-herzing-af41"],
-  ["s10","LinkedIn public profile headlines (individual links on each name)","https://www.linkedin.com/company/talabat-com/"]
+  ["s10","LinkedIn public profile headlines (individual links on each name)","https://www.linkedin.com/company/talabat-com/"],
+  ["s11","Delivery Hero careers, Product Manager – New Ventures, talabat Dubai (2026)","https://careers.deliveryhero.com/job/product-manager-new-ventures-in-dubai-uae-jid-9729"]
 ];
 const tag = (s, href) => {
   if (!s) return "";
@@ -236,7 +243,7 @@ const BR = [
     {f:"Special Projects &amp; Performance"},
   ]},
   {t:"Chief Product Officer", n:null, m:"Open · Yi-Wei Ang stepped down 15 Dec 2025 (AR); successor not announced", fns:[
-    {f:"Technology", p:[P("Sven Herzing","Chief Technology Officer","LI","#s9"), P("Luis Andani","Senior Director of Engineering","LI",li("ae.linkedin.com/in/luisandani/en")), P("Steven Rowney","Senior Director of Engineering","LI",li("ae.linkedin.com/in/steven-rowney")), P("Daniel Viranyi","IT Senior Director","LI",li("ae.linkedin.com/in/danielviranyi"))]},
+    {f:"Technology", p:[P("Sven Herzing","Chief Technology Officer","LI","#s9"), P("Luis Andani","Senior Director of Engineering","LI",li("ae.linkedin.com/in/luisandani/en")), P("Steven Rowney","Senior Director of Engineering","LI",li("ae.linkedin.com/in/steven-rowney")), P("Daniel Viranyi","IT Senior Director","LI",li("ae.linkedin.com/in/danielviranyi")), P("Michel Aguib","Senior Director of Engineering · FinTech, quick commerce &amp; New Ventures","LI",li("ae.linkedin.com/in/michelaguib")), P("Ahmed Negm","Director of Engineering · FinTech &amp; New Ventures","LI",li("ae.linkedin.com/in/anegm"))]},
     {f:"Product Management", p:[P("Sven Koerbitz","Senior Director of Product, Growth","LI",li("ae.linkedin.com/in/svenkoerbitz")), P("Rose Marsh","Senior Director of Product","LI",li("ae.linkedin.com/in/rosemarsh"))]},
     {f:"Product Operations"},
     {f:"Data Science"},
@@ -245,13 +252,13 @@ const BR = [
   {t:"VP People &amp; Strategy", n:null, m:"Open · Stefano Vecchio stepped down 15 Dec 2025 (AR); successor not announced", fns:[
     {f:"People", kids:[{f:"People Partnering"},{f:"People Operations"},{f:"Talent &amp; Culture"},{f:"Total Rewards"},{f:"Talent Acquisition"}]},
     {f:"Corporate Comms, Public Affairs &amp; Sustainability", p:[P("Chama Moumile","Director of Communications, MENA","LI",li("ae.linkedin.com/in/chamamoumile"))]},
-    {f:"New Ventures (DineOut, loyalty)"},
+    {f:"New Ventures", hl:1, note:"talabat's zero-to-one unit for new businesses. The 2025 report lists it first under VP People &amp; Strategy, which led DineOut Deals and the loyalty programmes. Who has led it since that seat opened in Dec 2025 isn't public.", p:[P("Tadas Jurelevicius","Senior Director, Product &amp; New Ventures · portfolio of ten new businesses across eight markets","LI","https://tadasj.com/"), P("Product Manager – New Ventures","0→1 consumer products; works with venture leaders and dedicated squads (2026 posting)","JD","https://careers.deliveryhero.com/job/product-manager-new-ventures-in-dubai-uae-jid-9729")], kids:[{f:"talabat DineOut Deals"},{f:"Loyalty programmes"},{f:"Beauty venture (2026 hiring)"},{f:"Engineering shared with FinTech: see Technology"}]},
     {f:"Projects &amp; Insights (OKRs, governance)"},
   ]},
 ];
 function fnHTML(x){
-  const ppl = x.p ? `<div class="p">${x.p.map(q=>`<span><b>${q.n}</b> ${tag(q.s,q.h)}<br><em>${q.t}</em></span>`).join("")}</div>` : "";
-  if (x.kids) return `<details class="fn" open><summary><div class="ft">${x.f}</div></summary>${ppl}<div class="kids">${x.kids.map(k=>`<div class="fn sub"><div class="ft" style="font-weight:500">${k.f}</div></div>`).join("")}</div></details>`;
+  const ppl = (x.note?`<div class="note">${x.note} ${tag("AR","#s1")}</div>`:"") + (x.p ? `<div class="p">${x.p.map(q=>`<span><b>${q.n}</b> ${tag(q.s,q.h)}<br><em>${q.t}</em></span>`).join("")}</div>` : "");
+  if (x.kids) return `<details class="fn${x.hl?' hl':''}" open${x.hl?' id="new-ventures"':''}><summary><div class="ft">${x.f}</div></summary>${ppl}<div class="kids">${x.kids.map(k=>`<div class="fn sub"><div class="ft" style="font-weight:500">${k.f}</div></div>`).join("")}</div></details>`;
   return `<div class="fn"><div class="ft">${x.f}</div>${ppl}</div>`;
 }
 document.getElementById("branches").innerHTML = BR.map(b=>`<div class="br">
