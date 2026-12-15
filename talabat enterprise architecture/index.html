@@ -1185,7 +1185,7 @@ const base    = s => s.lines.filter(l=>["R","A"].includes(l.b) && l.mn).reduce((
 const counted = s => base(s) + (TECHSTEP[s.id]||0);
 const below   = s => s.lines.filter(l=>l.b==="B" && l.mn).reduce((a,l)=>a+l.mn,0);
 const offset  = s => s.lines.filter(l=>l.b==="O" && l.mn).reduce((a,l)=>a+l.mn,0);
-const TOTAL = COST.reduce((a,s)=>a+counted(s),0);   // should equal 120 + 2,632 + 531 = 3,283
+const TOTAL = COST.reduce((a,s)=>a+counted(s),0);   // = 120 + 2,632 + 532 = 3,284 (marketing sub-lines 98+67+29 = 194 vs the reported 193 total)
 
 function thumbs(ids){
   if(!ids.length) return `<div class="noscr">No customer screen: runs behind the scenes</div>`;
@@ -1248,7 +1248,7 @@ function renderCost(){
       <div><small>Cost of all steps</small><b>${money(tot)}</b><em>${(TOTAL/GMV*100).toFixed(1)}% of order value</em></div>
       <div class="hl"><small>Adj. EBITDA</small><b>${money(ebit)}</b><em>6.5% of order value</em></div>
       <div><small>of which technology</small><b style="color:#1d4ed8">${money(po(TECH_POOL))}</b><em>${(TECH_POOL/GMV*100).toFixed(1)}% of order value</em></div>
-      <div><small>Q2 2026 Adj. EBITDA</small><b>5.0%</b><em>of GMV, after the USD 175mn investment plan</em></div>
+      <div><small>Q2 2026 Adj. EBITDA</small><b>5.0%</b><em>of GMV, after the USD 175mn investment plan · Q2 2026 results release, not the annual report</em></div>
     </div>
     <small style="font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em">Where the revenue comes from</small>
     <div class="rev">${revParts.map(p=>`<div style="flex:${p[1]};background:${p[2]}">${money(po(p[1]))}</div>`).join("")}</div>
@@ -1277,7 +1277,7 @@ function renderCost(){
     <ul class="srcs">
       <li><b>talabat Annual Report 2025</b>: GMV USD 9,421mn, 585mn orders, management revenue USD 3,876mn (p.17–19); cost of sales USD 2,632mn = delivery 1,457 + order processing and handling 180 + other direct 995 (p.19); marketing 193 = restaurant acquisition 98 + customer acquisition 67 + other 29, IT 60, G&A excl. D&A 122, other incl. shared group costs 156 (p.20); vouchering USD 89mn (p.20); capex 58, leases 40, tax 85 (p.21); headcount by function (people section).</li>
       <li><b>talabat Q2 2026 results (12 Aug 2026)</b>: Adj. EBITDA 5.0% of GMV; delivery cost ≈15% of GMV; mart fixed costs 5.7% of UAE mart GMV; partner-funded savings USD 404mn in H1 2026; pro members drive 51% of GMV; USD 175mn FY 2026 investment plan; Kuwait fee caps from 1 Sep 2026.</li>
-      <li><b>Reconciliation</b>: the counted steps add up to ${money(tot)} per order (USD ${TOTAL.toLocaleString()}mn = vouchers and discounts 120 + cost of sales 2,632 + operating costs 531). Revenue ${money(rev)} − costs + non-cash add-backs ${money(po(ADJ))} = Adj. EBITDA ${money(ebit)}, matching the reported USD 615mn.</li>
+      <li><b>Reconciliation</b>: the counted steps add up to ${money(tot)} per order (USD ${Math.round(TOTAL).toLocaleString()}mn = vouchers and discounts 120 + cost of sales 2,632 + operating costs 532). Operating costs are built from the report's sub-lines: marketing 98 + 67 + 29 = 194 (the report's marketing total is 193 after rounding), IT 60, G&A excl. D&A 122 and other 156. The bars are rounded one by one, so they can add to 0.01 less than the total. Revenue ${money(rev)} − costs + non-cash add-backs ${money(po(ADJ))} = Adj. EBITDA ${money(ebit)}, matching the reported USD 615mn.</li>
       <li><b>Assumptions to validate</b>: payment fees (USD 135mn, ≈70% of orders paid online at ≈2%); the 100 / 80 split of order processing between C5 and C9; USD 15mn of G&A for finance operations; the 75 / 15 / 10 split of rider pay; all per-message, per-call and per-device estimates. These come from typical industry rates, not from talabat disclosures.</li>
       <li><b>Technology pool</b>: IT expense USD 60mn (reported) + 80% of the USD 156mn Delivery Hero shared group cost (assumption; note 23 describes it as charges for use of global services, which include the group tech stack and the rider staffing algorithm) = USD 185mn, ${money(po(TECH_POOL))} per order. The split of the pool across layers and components is an estimate. Each component's cost is then shared equally across the journey steps that use it. Tech-like vendor costs booked in cost of sales stay where they are: payment processing fees (C4), tablets and POS integrations (C5), contact-centre telephony (C9).</li>
       <li>Per-order figures are blended across food, grocery and mart orders. A food-only order carries almost none of C6, so its true cost is lower.</li>
