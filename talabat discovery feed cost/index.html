@@ -8,19 +8,19 @@
 :root{
   --bg:#f6f4f1; --card:#fff; --ink:#1d1d1f; --ink2:#4a4a4f; --mut:#86868b; --line:#cfc8bf; --rule:#e7e1da;
   --acc:#ff5a00; --soft:#fff3ea;
-  --dp:#2563eb; --dm:#7c3aed; --cm:#db2777; --ml:#0d9488; --st:#ca8a04; --ex:#78716c;
+  --pin:#2563eb; --pout:#7c3aed; --cloud:#0d9488; --svc:#ca8a04;
   --ar:#1f7a4d; --pr:#1d4ed8; --inf:#b45309;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#141416; --card:#1f1f22; --ink:#f2f2f4; --ink2:#c9c9cf; --mut:#8e8e96; --line:#4a4a50; --rule:#2c2c31;
   --acc:#ff7a33; --soft:#2a201a;
-  --dp:#60a5fa; --dm:#a78bfa; --cm:#f472b6; --ml:#2dd4bf; --st:#facc15; --ex:#a8a29e;
+  --pin:#60a5fa; --pout:#a78bfa; --cloud:#2dd4bf; --svc:#facc15;
   --ar:#4ade80; --pr:#7aa2ff; --inf:#f59e0b;
 }}
 :root[data-theme="dark"]{
   --bg:#141416; --card:#1f1f22; --ink:#f2f2f4; --ink2:#c9c9cf; --mut:#8e8e96; --line:#4a4a50; --rule:#2c2c31;
   --acc:#ff7a33; --soft:#2a201a;
-  --dp:#60a5fa; --dm:#a78bfa; --cm:#f472b6; --ml:#2dd4bf; --st:#facc15; --ex:#a8a29e;
+  --pin:#60a5fa; --pout:#a78bfa; --cloud:#2dd4bf; --svc:#facc15;
   --ar:#4ade80; --pr:#7aa2ff; --inf:#f59e0b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,47 +39,49 @@ h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)
 .card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
 .n{font-variant-numeric:tabular-nums}
 
-/* scenario + kpis */
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--card)}
 .seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink2);padding:8px 16px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--acc);color:#fff;font-weight:600}
 .seghelp{font-size:12.5px;color:var(--mut);margin-left:10px}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
-.kpi{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
-.kpi small{display:block;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.kpi b{display:block;font-size:24px;letter-spacing:-.02em;margin-top:2px}
-.kpi em{display:block;font-style:normal;font-size:12px;color:var(--ink2);margin-top:2px}
-.kpi.main{border-top:4px solid var(--acc)}
 
-/* composition bar */
+.phases{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin-top:12px}
+.ph{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.ph.run{border-top:4px solid var(--acc)}
+.ph small{display:block;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.ph b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:2px}
+.ph em{display:block;font-style:normal;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.kpi small{display:block;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.kpi b{display:block;font-size:19px;margin-top:2px}
+.kpi em{display:block;font-style:normal;font-size:12px;color:var(--ink2)}
+
 .stack{display:flex;height:30px;border-radius:8px;overflow:hidden;margin-top:14px;background:var(--rule)}
 .stack span{height:100%;transition:width .25s}
-.keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:12.5px;color:var(--ink2)}
 .keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.keys b{color:var(--ink);font-variant-numeric:tabular-nums}
 
-/* buckets */
 .grid{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
-.bucket{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:12px;margin-bottom:10px}
-.bucket summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
-.bucket summary::-webkit-details-marker{display:none}
-.bucket .bt{font-weight:700;font-size:14.5px}
-.bucket .bt small{font-weight:500;color:var(--mut);font-size:12px;margin-left:6px}
-.bucket .amt{font-weight:700;font-size:16px;text-align:right}
-.bucket .rng{font-size:11.5px;color:var(--mut);text-align:right}
-.bucket .bd{grid-column:1/-1;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
-.bucket .bd span{display:block;height:100%;background:var(--c);transition:width .25s}
-.bucket .why{grid-column:1/-1;font-size:12.5px;color:var(--ink2)}
+.layer{background:var(--card);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px}
+.layer summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:center}
+.layer summary::-webkit-details-marker{display:none}
+.layer .lt{width:24px;height:24px;border-radius:6px;background:var(--soft);color:var(--acc);font-weight:800;font-size:12.5px;display:grid;place-items:center}
+.layer .bt{font-weight:700;font-size:14.5px}
+.layer .why{font-size:12.5px;color:var(--ink2);font-weight:400;margin-top:1px}
+.layer .amt{font-weight:700;font-size:16px;text-align:right;white-space:nowrap}
+.layer .rng{font-size:11.5px;color:var(--mut);text-align:right;white-space:nowrap}
+.layer .bd{grid-column:2/-1;height:6px;border-radius:3px;background:var(--rule);overflow:hidden;display:flex}
+.layer .bd span{display:block;height:100%;transition:width .25s}
 .lines{border-top:1px solid var(--rule);padding:6px 14px 10px}
 .lines table{width:100%;border-collapse:collapse;font-size:12.5px}
 .lines td{padding:6px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
 .lines tr:last-child td{border-bottom:0}
 .lines td.v{text-align:right;white-space:nowrap;padding-left:12px;font-weight:600}
 .lines .d{display:block;color:var(--mut);font-size:11.5px}
-.sub{display:flex;justify-content:space-between;font-weight:700;padding:10px 14px;margin:4px 0 14px;border-radius:10px;background:var(--soft)}
-.chev{font-size:11px;color:var(--mut);margin-left:6px}
-details[open] .chev{transform:rotate(90deg);display:inline-block}
+.lines i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.sub{display:flex;justify-content:space-between;gap:10px;font-weight:700;padding:10px 14px;margin:4px 0 14px;border-radius:10px;background:var(--soft)}
 
-/* controls */
 .ctrls{position:sticky;top:12px}
 .ctrls h3{font-size:14px;margin-bottom:4px}
 .ctrls p{font-size:12px;color:var(--mut);margin-bottom:10px}
@@ -90,13 +92,19 @@ details[open] .chev{transform:rotate(90deg);display:inline-block}
 .reset{font:inherit;font-size:12.5px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;margin-top:4px}
 .reset:hover{border-color:var(--acc)}
 .vol{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px;font-size:12px;color:var(--ink2)}
-.vol div{display:flex;justify-content:space-between;padding:2px 0}
+.vol div{display:flex;justify-content:space-between;padding:2px 0;gap:8px}
 .vol b{font-variant-numeric:tabular-nums;color:var(--ink)}
 
-/* insights + lists */
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t td,table.t th{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+table.t th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+table.t td.v{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+table.t tr.tot td{font-weight:700;border-bottom:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ins{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .ins .card h3{font-size:14px;margin-bottom:4px}
 .ins .card p{font-size:13px;color:var(--ink2)}
+.card h3.s{font-size:14px;margin-bottom:8px}
 ul.plain{list-style:none;display:flex;flex-direction:column;gap:6px}
 ul.plain li{font-size:13px;color:var(--ink2);padding-left:14px;position:relative}
 ul.plain li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--line)}
@@ -109,15 +117,18 @@ ul.plain li::before{content:"";position:absolute;left:0;top:8px;width:6px;height
 footer{font-size:12px;color:var(--mut);margin-top:30px}
 
 @media (max-width:900px){
-  .kpis{grid-template-columns:repeat(2,1fr)} .kpi.main{grid-column:1/-1}
+  .phases{grid-template-columns:1fr 1fr} .ph.run{grid-column:1/-1;order:-1}
   .grid{grid-template-columns:1fr} .ctrls{position:static;order:-1}
-  .ins{grid-template-columns:1fr}
+  .ins,.two{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   header,main{padding-left:16px;padding-right:16px}
   h1{font-size:24px}
   .seghelp{display:block;margin:6px 0 0}
-  .kpi b{font-size:20px}
+  .ph b{font-size:22px}
+  .kpis{grid-template-columns:1fr}
+  .layer summary{grid-template-columns:24px 1fr auto}
+  table.t td,table.t th{padding:7px 6px}
 }
 </style>
 </head>
@@ -125,7 +136,7 @@ footer{font-size:12px;color:var(--mut);margin-top:30px}
 <header>
   <div class="eyebrow">talabat · cost of the discovery-led feed · December 2026</div>
   <h1>What it would cost talabat to run a shoppable social feed</h1>
-  <p class="lede">The cost of the proposal in <i>From Intent-Led to Discovery-Led Commerce</i>: a feed of creator, restaurant and customer posts that link to the exact dish, with the moderation and machine learning behind it. It is priced on top of talabat's current technology and data platform, for one year after full rollout in food across all 8 markets. Every figure is an estimate, built from AWS list prices, UAE pay surveys and creator rate cards. Change the assumptions on the right to see what moves the total.</p>
+  <p class="lede">The cost of the proposal in <i>From Intent-Led to Discovery-Led Commerce</i>: a feed of creator, restaurant and customer posts that link to the exact dish. talabat provides the platform and creators post on it. talabat pays no creators, buys no equipment and keeps its usual discount calendar; posting rewards run only for the first 2 months. The page lists everything talabat would need to run in-house, measured against what TikTok and Instagram run, minus what this idea doesn't need. It is priced on top of talabat's current technology, for one year after full rollout in food across all 8 markets. Every figure is an estimate. Change the assumptions on the right to see what moves the total.</p>
   <nav class="nav">
     <a href="../talabat%20enterprise%20architecture/">← Journey, architecture and cost per step</a>
     <a href="../talabat%20org%20chart/">Org chart</a>
@@ -136,21 +147,26 @@ footer{font-size:12px;color:var(--mut);margin-top:30px}
   <h2>Scenario</h2>
   <div><div class="seg" role="group" aria-label="Scenario">
     <button data-s="0">Low</button><button data-s="1" aria-pressed="true">Base</button><button data-s="2">High</button>
-  </div><span class="seghelp">Low: fewer users, few videos, cheap delivery. High: heavy video use and a big creator budget.</span></div>
+  </div><span class="seghelp">Low: smaller teams, few videos, cheap delivery. High: larger teams and heavy video use.</span></div>
 
+  <div class="phases">
+    <div class="ph"><small>1 · Build, one-off</small><b class="n" id="pBuild"></b><em>about 9 months before launch: teams, creator beta, setup</em></div>
+    <div class="ph"><small>2 · Launch rewards, one-off</small><b class="n" id="pRew"></b><em>first 2 months only, then the usual discount calendar</em></div>
+    <div class="ph run"><small>3 · Running cost, every year</small><b class="n" id="pRun"></b><em id="pRunR"></em></div>
+  </div>
   <div class="kpis">
-    <div class="kpi main"><small>Running cost per year</small><b class="n" id="kRun"></b><em id="kRunR"></em></div>
-    <div class="kpi"><small>One-off build and beta</small><b class="n" id="kBuild"></b><em>about 9 months before full launch</em></div>
     <div class="kpi"><small>Per order</small><b class="n" id="kOrd"></b><em>across 585mn orders a year</em></div>
     <div class="kpi"><small>Versus today's tech budget</small><b class="n" id="kPool"></b><em>of the USD 185mn technology spend</em></div>
     <div class="kpi"><small>Pays for itself at</small><b class="n" id="kBE"></b><em id="kBEe"></em></div>
   </div>
+
+  <h2>Running cost by type</h2>
   <div class="stack" id="stack" aria-hidden="true"></div>
   <div class="keys" id="keys"></div>
 
-  <h2>Where the money goes</h2>
+  <h2>Running cost by layer of the platform</h2>
   <div class="grid">
-    <div id="buckets"></div>
+    <div id="layers"></div>
     <aside class="card ctrls">
       <h3>Assumptions</h3>
       <p>Picking a scenario resets these. Moving one shows how much the total depends on it.</p>
@@ -160,129 +176,177 @@ footer{font-size:12px;color:var(--mut);margin-top:30px}
     </aside>
   </div>
 
-  <h2>What this means</h2>
-  <div class="ins">
-    <div class="card"><h3>Storage and the moderation tools are cheap</h3><p>Automatic checks of every photo, video and comment cost a few hundred thousand dollars a year, and storing the media costs less than that. Most of the content moderation cost is the people who review what the tools flag.</p></div>
-    <div class="card"><h3>Video decides the cloud bill</h3><p>Streaming video to phones is the one cloud cost that can grow fast. Watching more or better-quality video can push it from under USD 1mn to about 4mn a year. Capping video length and quality is the cheapest control.</p></div>
-    <div class="card"><h3>People and creators cost the most</h3><p>The product teams, the paid creator programme and rewards for posts make up well over half the total. The document warns that paying for posts can fill the feed with low-quality content, so this is also where quality is won or lost.</p></div>
-    <div class="card"><h3>Judge it by extra orders, not by views</h3><p>The break-even tile assumes talabat earns about USD 2 on each order it would not otherwise have had. That is an assumption, not a reported figure. It matches the document's main measure: extra orders per active customer, tested against a comparison group that doesn't get the feed.</p></div>
+  <h2>How this changed from the first estimate</h2>
+  <div class="two">
+    <div class="card"><table class="t">
+      <tr><th>Base case</th><th style="text-align:right">USD mn a year</th></tr>
+      <tr><td>First estimate</td><td class="v">12.9</td></tr>
+      <tr><td>Removed: paid creator programme</td><td class="v">−3.0</td></tr>
+      <tr><td>Removed: ongoing rewards for posts (now a one-off launch cost)</td><td class="v">−1.5</td></tr>
+      <tr><td>Added: social layer, search, dish tagging and order attribution, creator and restaurant tools, reliability and security, child-safety matching, legal</td><td class="v">+1.5</td></tr>
+      <tr class="tot"><td>Running cost now</td><td class="v">9.9</td></tr>
+    </table></div>
+    <div class="card"><h3 class="s">What talabat does not pay for</h3><ul class="plain">
+      <li>Cameras, phones or production. Creators and customers use their own phones.</li>
+      <li>A licensed editing kit. People edit in CapCut or Instagram and post the finished file; talabat adds only trim and crop, built with free iOS and Android tools.</li>
+      <li>Creator fees. The beta runs under a content-use agreement, and any paid restaurant partnership is between the restaurant and the creator, labelled as paid.</li>
+      <li>Ongoing posting rewards. Discounts and rewards keep running through talabat's usual system.</li>
+    </ul></div>
   </div>
 
-  <h2>Not included</h2>
-  <div class="card"><ul class="plain">
-    <li>Revenue from selling sponsored posts in the feed through talabat's ads business, which could offset part of the cost.</li>
-    <li>Launch marketing and brand campaigns.</li>
-    <li>Orders lost in the comparison group that keeps the current app during the test.</li>
-    <li>The existing Delivery Hero data platform, recommendation models and checkout, which talabat already pays for. Only the extra load is counted.</li>
-    <li>Licensing work if UAE or Saudi rules require creators doing paid promotion to hold a permit. This would sit with the creator programme and legal.</li>
-    <li>Expanding beyond food (grocery, personal care), which the document leaves until food has proved the idea.</li>
-  </ul></div>
+  <h2>What this means</h2>
+  <div class="ins">
+    <div class="card"><h3>Two-thirds of the cost is people</h3><p>About 47 in-house staff plus 24 outsourced moderators. The cloud bill is under USD 3mn a year in the base case. Most of the money goes to ranking and to trust and safety, because those decide whether the feed sells food and stays clean.</p></div>
+    <div class="card"><h3>Video is the only cloud cost that can grow fast</h3><p>Streaming video to phones is under USD 1mn in the base case but about 4mn with heavy, high-quality viewing. Capping video length and quality is the cheapest control.</p></div>
+    <div class="card"><h3>Phase the build to cut year one</h3><p>Launch with photos and short videos, a gallery picker, a feed built from who you follow and what's nearby, and food only. That needs about 15–20 fewer people in year one. Add advanced ranking and search once the comparison group shows extra orders.</p></div>
+    <div class="card"><h3>Judge it by extra orders, not views</h3><p>The break-even figure assumes talabat earns about USD 2 on each order it would not otherwise have had. That is an assumption, not a reported figure. It matches the document's main measure: extra orders per active customer, tested against users who don't get the feed.</p></div>
+  </div>
+
+  <h2>Left out on purpose</h2>
+  <div class="two">
+    <div class="card"><h3 class="s">TikTok and Instagram have these; this idea doesn't need them</h3><ul class="plain">
+      <li>Live streaming</li><li>Licensed music (a free sound library is enough)</li><li>Direct messages</li><li>AR filters and an effects studio</li><li>Creator pay, tips or a creator fund</li><li>Duets, remixes and long-form video</li>
+    </ul></div>
+    <div class="card"><h3 class="s">Not counted in the cost</h3><ul class="plain">
+      <li>Revenue from sponsored posts through talabat's ads business, which could offset part of the cost.</li>
+      <li>Launch marketing and brand campaigns.</li>
+      <li>Orders lost in the comparison group that keeps the current app during the test.</li>
+      <li>Systems talabat already runs: checkout, order notifications, the recommendation models, the data platform, experiments. Only the extra load on them is counted.</li>
+      <li>Expanding beyond food, which the document leaves until food has proved the idea.</li>
+    </ul></div>
+  </div>
 
   <h2>Sources and method</h2>
   <div class="card src"><ol>
     <li><span class="tag AR">AR</span> talabat Annual Report 2025: 7.7mn monthly active users, 585mn orders, 84k partners. The USD 185mn technology budget is the IT expense plus 80% of the Delivery Hero shared cost, as worked out in the <a href="../talabat%20enterprise%20architecture/">architecture report</a>.</li>
     <li><span class="tag PR">PR</span> AWS list prices: <a href="https://aws.amazon.com/rekognition/pricing/">Rekognition</a> ($0.001 per image, falling with volume; $0.10 per video minute), <a href="https://aws.amazon.com/mediaconvert/pricing/">MediaConvert</a> (from $0.0075 per normalised minute), <a href="https://aws.amazon.com/s3/pricing/">S3</a>, CloudFront Middle East (<a href="https://egresscost.com/aws/cloudfront-pricing/">$0.11 per GB for the first 10 TB, $0.06 above 500 TB</a>), <a href="https://aws.amazon.com/bedrock/pricing/">Bedrock, Claude Haiku 5.5</a> ($0.10 / $0.50 per million input / output tokens), Transcribe at $0.024 per minute.</li>
-    <li><span class="tag PR">PR</span> Pay: senior software engineer median AED 33,000 a month in the UAE (<a href="https://www.nameless-ventures.io/post/software-engineer-salary-uae">Nameless Ventures 2026</a>; <a href="https://www.levels.fyi/t/software-engineer/levels/senior/locations/greater-dubai-area">Levels.fyi</a> AED 364k a year). Outsourced agents USD 8–15 an hour fully loaded (<a href="https://www.rethinkcx.com/resources/bpo-cost-index/philippines">Rethink CX</a>). Loaded cost per hire includes housing, visa, bonus and equity.</li>
-    <li><span class="tag PR">PR</span> Creators: food micro-influencers USD 150–800 a post, reels USD 300–800 (<a href="https://www.launchpointhq.com/guides/rates/how-much-do-food-beverage-micro-influencers-charge">LaunchPoint 2026</a>).</li>
-    <li><span class="tag INF">INF</span> Usage (feed adoption, posts per order, video length and bitrate, share of posts needing human review) is inferred. There is no public data for a feed like this inside a delivery app. The sliders show how far the total moves when these change.</li>
+    <li><span class="tag PR">PR</span> Pay: senior software engineer median AED 33,000 a month in the UAE (<a href="https://www.nameless-ventures.io/post/software-engineer-salary-uae">Nameless Ventures 2026</a>; <a href="https://www.levels.fyi/t/software-engineer/levels/senior/locations/greater-dubai-area">Levels.fyi</a> AED 364k a year). Outsourced agents USD 8–15 an hour fully loaded (<a href="https://www.rethinkcx.com/resources/bpo-cost-index/philippines">Rethink CX</a>). Loaded cost per hire includes housing, visa, bonus and equity; product squads blend Dubai and Cairo pay.</li>
+    <li><span class="tag INF">INF</span> Inferred: feed adoption, posts per order, video length and data per view, share of posts needing human review, team sizes, servers, search and database clusters, child-safety matching, monitoring and legal fees. There is no public data for a feed like this inside a delivery app. The sliders show how far the total moves when these change.</li>
   </ol>
-  <p style="margin-top:10px;color:var(--mut)">Method: content views = feed users × visits a month × posts per visit. Data streamed = video views × MB per view + photo views × 0.15 MB. New posts = orders × posting rate + restaurant and creator posts. Video posts average 20 seconds and are kept at about 35 MB with all versions; photo posts are 3 images, about 7.5 MB. Storage is priced on the second year's average stock. Human review = flagged posts × 1.5 min + reports and appeals, with a 24-person minimum for 24/7 Arabic and English cover. The build cost is 9 months of the teams, a creator beta and cloud setup.</p></div>
+  <p style="margin-top:10px;color:var(--mut)">Method: post views = feed users × visits a month (15) × posts per visit (20). Data streamed = video views × MB per view + photo views × 0.15 MB. New posts = orders × posting rate + restaurant and creator posts. Video posts average 20 seconds and are kept at about 35 MB with all versions; photo posts are 3 images, about 7.5 MB. Storage is priced on the second year's average stock. Human review = flagged posts × 1.5 min + reports and appeals, with a 24-person minimum for 24/7 Arabic and English cover. Each squad is split across the layers it builds. The build cost is 9 months of the in-house teams at 75% strength, plus moderators for the beta, cloud setup, and legal setup (guidelines, privacy reviews, permits).</p></div>
   <footer>Estimates for discussion, not talabat figures. Prepared from public sources, December 2026.</footer>
 </main>
 
 <script>
-const SC=[ // low, base, high
- {fu:25,ses:10,items:15,vv:40,mbv:2.0,post:0.5,vp:20,cdn:0.03,hr:4,mod:9,mlT:6,mlC:150,prT:16,prC:100,tsT:4,tsC:130,cre:1.0,rew:0.5,api:20,data:30,gpu:25,beta:0.10,setup:0.15,contrib:2},
- {fu:40,ses:15,items:20,vv:50,mbv:2.8,post:2.0,vp:30,cdn:0.04,hr:7,mod:12,mlT:9,mlC:170,prT:24,prC:120,tsT:6,tsC:150,cre:3.0,rew:1.5,api:35,data:50,gpu:40,beta:0.25,setup:0.30,contrib:2},
- {fu:55,ses:20,items:30,vv:60,mbv:3.5,post:5.0,vp:40,cdn:0.06,hr:12,mod:16,mlT:12,mlC:200,prT:32,prC:140,tsT:8,tsC:170,cre:6.0,rew:3.0,api:60,data:80,gpu:70,beta:0.50,setup:0.50,contrib:2}
+const SC=[ // low, base, high. Team sizes are people; pay is USD k a year, loaded; fixed infra is USD k a month unless marked mn.
+ {fu:25,ses:10,items:15,vv:40,mbv:2.0,post:0.5,vp:20,cdn:0.03,hr:4,mod:9,team:100,
+  cr:6,so:6,co:5,pl:3,eng:100, mlR:4,mlI:1,mlD:1,mlC:150, an:1,anC:130, ts:4,tsC:130, pa:1,paC:100,
+  api:20,sdb:5,srch:4,data:30,gpu:25, notif:.01,obs:.05,csam:.03,legal:.10, bmod:.05,setup:.10,lset:.10, rew:0.3, contrib:2},
+ {fu:40,ses:15,items:20,vv:50,mbv:2.8,post:2.0,vp:30,cdn:0.04,hr:7,mod:12,team:100,
+  cr:8,so:8,co:7,pl:4,eng:120, mlR:6,mlI:2,mlD:2,mlC:170, an:2,anC:130, ts:6,tsC:150, pa:2,paC:100,
+  api:35,sdb:10,srch:8.33,data:50,gpu:40, notif:.02,obs:.10,csam:.05,legal:.15, bmod:.10,setup:.30,lset:.15, rew:1.0, contrib:2},
+ {fu:55,ses:20,items:30,vv:60,mbv:3.5,post:5.0,vp:40,cdn:0.06,hr:12,mod:16,team:100,
+  cr:10,so:10,co:9,pl:5,eng:140, mlR:8,mlI:3,mlD:3,mlC:200, an:3,anC:150, ts:8,tsC:170, pa:3,paC:100,
+  api:60,sdb:16.7,srch:15,data:80,gpu:70, notif:.04,obs:.20,csam:.10,legal:.30, bmod:.20,setup:.50,lset:.30, rew:2.0, contrib:2}
 ];
 const CTRL=[
  ["fu","Monthly users who open the feed",10,70,1,v=>v+"%"],
- ["post","Orders that lead to a customer post",0.2,8,0.1,v=>v.toFixed(1)+"%"],
+ ["post","Orders that lead to a post",0.2,8,0.1,v=>v.toFixed(1)+"%"],
  ["vv","Views that are video",10,90,5,v=>v+"%"],
  ["mbv","Data per video view",1,6,0.1,v=>v.toFixed(1)+" MB"],
  ["cdn","Delivery price per GB",0.02,0.11,0.005,v=>"$"+v.toFixed(3)],
  ["hr","Posts sent to human review",1,20,1,v=>v+"%"],
- ["cre","Paid creator programme",0,10,0.5,v=>"USD "+v.toFixed(1)+"mn"],
- ["rew","Rewards for customer posts",0,5,0.25,v=>"USD "+v.toFixed(2)+"mn"],
+ ["team","In-house team size vs scenario",50,150,5,v=>v+"%"],
+ ["rew","Launch rewards, 2 months",0,4,0.1,v=>"USD "+v.toFixed(1)+"mn"],
  ["contrib","Earned per extra order",0.5,5,0.25,v=>"USD "+v.toFixed(2)]
 ];
-const B={
- dp:["Data processing unit","Collects every like, save, share and view, turns them into signals the feed can use within seconds, and serves the feed and media."],
- dm:["Data moderation","Keeps the data honest and private: fake accounts, bots, fake reviews, rating manipulation, and keeping order histories and locations private."],
- cm:["Content moderation unit","Checks every photo, video and comment before and after it goes live, and handles reports, blocks and appeals."],
- ml:["Machine-learning models","Ranks the feed for orders, not watch time; recognises the dish in a post and matches it to the menu; scores creator quality."],
- st:["Cloud storage and delivery","Stores photos and videos and streams them to phones across the GCC and Egypt."],
- ex:["Everything else it takes","The teams that build the feed, the creators who seed it, and rewards for useful customer posts."]
-};
+const TYPES={pin:"In-house people",pout:"Outsourced moderators",cloud:"Cloud and software",svc:"External legal"};
+const LAY=[
+ ["A","Making a post","Gallery picker, trim and crop, post screen with the order's dish already tagged, reliable upload"],
+ ["B","Processing media","Taking in uploads, storage, video and image conversion, media records"],
+ ["C","Delivering media","Content delivery network and a feed video player that starts instantly"],
+ ["D","Social layer","Profiles, follows, likes, saves, comments, sharing, social notifications"],
+ ["E","Discovery and ranking","Dish recognition, finding and ranking posts, hiding closed or out-of-range restaurants, a start for new posts, real-time signals, search and trending"],
+ ["F","Linking posts to orders","Dish tagging that survives menu changes, the shop-from-post button, recording which orders came from which post"],
+ ["G","Trust, safety and compliance","Automatic and human moderation, reports and appeals, fake accounts and reviews, paid-post labels, legal requests, child-safety matching, privacy"],
+ ["H","Creator and restaurant tools","Creator onboarding and stats, restaurant tools in the partner portal, partnership managers"],
+ ["I","Measurement","Comparison groups and feed dashboards"],
+ ["J","Running it","Reliability, monitoring and security"]
+];
 const ORDERS=585e6, MAU=7.7e6, POOL=185e6;
 let si=1, P={...SC[1]};
 const f=x=>x>=1e6?(x/1e6).toFixed(x>=1e7?1:2)+"mn":x>=1e3?Math.round(x/1e3)+"k":Math.round(x)+"";
 const usd=x=>"USD "+f(x);
 
 function model(p){
-  const om=ORDERS/12, fu=MAU*p.fu/100, views=fu*p.ses*p.items, vid=views*p.vv/100, img=views-vid;
+  const k=p.team/100, om=ORDERS/12, fu=MAU*p.fu/100, views=fu*p.ses*p.items, vid=views*p.vv/100, img=views-vid;
   const gb=(vid*p.mbv+img*0.15)/1000;
   const posts=om*p.post/100+84e3*0.1*4+2000*12, vposts=posts*p.vp/100, iposts=posts-vposts, vmin=vposts*20/60;
   const newTB=(vposts*35+iposts*7.5)/1e6, stockTB=newTB*18;
   const revMin=posts*p.hr/100*1.5+posts*0.02*2, fte=Math.max(revMin/60/140*1.25,24);
-  const mlTeam=p.mlT*p.mlC*1e3, ts=p.tsT*p.tsC*1e3;
-  const L=[
-   ["dp","Event streaming, real-time signal store, data warehouse","Kafka-style streaming, a store of fresh user signals, queries on the lake",p.data*1e3*12],
-   ["dp","Feed and media servers","Building and serving each person's feed, uploads, tagging",p.api*1e3*12],
-   ["dp","Video conversion","Each video converted into phone-friendly versions, about $0.04 a minute",vmin*0.04*12],
-   ["dm","Integrity models and analysts","A third of the machine-learning team: fake accounts, bots, review fraud",mlTeam/3],
-   ["dm","Policy, privacy and legal (half)","Half the in-house trust and safety team: privacy, consent, data rules",ts/2],
-   ["dm","AI checks on text","Comments, captions and undisclosed paid posts, read by Claude Haiku 5.5",posts*5*0.00008*12],
-   ["cm","Automatic photo checks","AWS Rekognition on 3 images a post",(iposts*3+vposts)*0.0009*12],
-   ["cm","Automatic video checks","AWS Rekognition at $0.10 a minute",vmin*0.10*12],
-   ["cm","Speech-to-text for videos","So spoken Arabic and English can be checked",vmin*0.024*12],
-   ["cm","AI check that the post shows the tagged dish","Flags fake food photos and wrong tags",posts*0.0004*12],
-   ["cm",`Human moderators (${Math.round(fte)} people, outsourced)`,`24/7 Arabic and English cover, about $${p.mod} an hour`,fte*p.mod*170*12],
-   ["cm","Policy, appeals and escalations (half)","Half the in-house trust and safety team",ts/2],
-   ["ml","Ranking and content-understanding team","Two-thirds of the machine-learning team",mlTeam*2/3],
-   ["ml","Training and running the models","GPU training, plus servers that rank every feed visit",p.gpu*1e3*12],
-   ["st","Streaming media to phones",`${(gb*12/1e6).toFixed(1)} PB a year through CloudFront at $${p.cdn.toFixed(3)} a GB`,gb*p.cdn*12],
-   ["st","Storing photos and videos",`${Math.round(newTB)} TB of new media a month, in tiered storage in the UAE`,stockTB*1000*0.02*12+posts*12*20*0.005/1000],
-   ["ex",`Product and engineering (${p.prT} people)`,"Apps, posting and tagging tools, the prompt to post after an order",p.prT*p.prC*1e3],
-   ["ex","Paid creator programme","Food creators seeding the feed, with paid posts disclosed",p.cre*1e6],
-   ["ex","Rewards for useful customer posts","Vouchers for useful posts, not for volume",p.rew*1e6]
+  const ppl=(n,c)=>n*k*c*1e3, hc=n=>Math.round(n*k);
+  const cr=ppl(p.cr,p.eng), so=ppl(p.so,p.eng), co=ppl(p.co,p.eng), pl=ppl(p.pl,p.eng);
+  const mlR=ppl(p.mlR,p.mlC), mlI=ppl(p.mlI,p.mlC), mlD=ppl(p.mlD,p.mlC), an=ppl(p.an,p.anC), ts=ppl(p.ts,p.tsC), pa=ppl(p.pa,p.paC);
+  const M=x=>x*1e3*12;
+  const L=[ // layer, type, name, detail, cost
+   ["A","pin","Create and media squad (half)",`${hc(p.cr)} people in the squad: mobile, backend, design, QA`,cr*0.5],
+   ["B","pin","Create and media squad (quarter)","Upload and conversion services",cr*0.25],
+   ["B","cloud","Media servers","Upload, processing and media records",M(p.api)*0.48],
+   ["B","cloud","Storing photos and videos",`${Math.round(newTB)} TB of new media a month, tiered storage in the UAE`,stockTB*1000*0.02*12+posts*12*20*0.005/1000],
+   ["B","cloud","Video conversion","Phone-friendly versions of each video, about $0.04 a minute",vmin*0.04*12],
+   ["C","pin","Create and media squad (quarter)","Feed video player that loads the next video ahead",cr*0.25],
+   ["C","cloud","Streaming media to phones",`${(gb*12/1e6).toFixed(1)} PB a year through CloudFront at $${p.cdn.toFixed(3)} a GB`,gb*p.cdn*12],
+   ["D","pin","Social squad (three-quarters)",`${hc(p.so)} people in the squad: profiles, follows, interactions, sharing, notifications`,so*0.75],
+   ["D","cloud","Social databases and counters","Follow graph, likes, saves and comment counts that stay right under load",M(p.sdb)],
+   ["D","cloud","Extra notification volume","Likes, follows and comments on top of order notifications",p.notif*1e6],
+   ["E","pin","Social squad (quarter)","Search and trending",so*0.25],
+   ["E","pin","Ranking and content-understanding scientists",`${hc(p.mlR)} people: dish recognition, ranking for orders, a start for new posts`,mlR],
+   ["E","pin","Data engineers",`${hc(p.mlD)} people: real-time signals and the feature pipeline`,mlD],
+   ["E","cloud","Real-time signal pipeline","Streaming every view, like and save into ranking within seconds",M(p.data)],
+   ["E","cloud","Search cluster","Posts, dishes and creators, trending by city",M(p.srch)],
+   ["E","cloud","Training and running the models","GPU training, plus servers that rank every feed visit",M(p.gpu)],
+   ["E","cloud","Feed servers","Building each person's feed and filtering closed or out-of-range restaurants",M(p.api)*0.52],
+   ["F","pin","Commerce squad (most)",`${hc(p.co)} people in the squad: dish tagging, shop-from-post, order attribution`,co*5/7],
+   ["G","pin","Integrity scientists",`${hc(p.mlI)} people: fake accounts, bots, fake reviews, rating attacks`,mlI],
+   ["G","pin","In-house trust and safety",`${hc(p.ts)} people: policy, appeals, privacy, legal requests`,ts],
+   ["G","pout",`Outsourced moderators (${Math.round(fte)} people)`,`Around-the-clock Arabic and English cover, about $${p.mod} an hour`,fte*p.mod*170*12],
+   ["G","cloud","Automatic photo and video checks","AWS Rekognition: $0.001 per image, $0.10 per video minute",(iposts*3+vposts)*0.0009*12+vmin*0.10*12],
+   ["G","cloud","Speech-to-text and AI text checks","Spoken Arabic and English, comments, captions, undisclosed paid posts, dish-match check",vmin*0.024*12+(posts*0.0004+posts*5*0.00008)*12],
+   ["G","cloud","Child-safety image matching","Matching uploads against known abuse-image lists, required for any platform with uploads",p.csam*1e6],
+   ["G","svc","External legal","Counsel, regulator filings, creator permit rules, privacy reviews",p.legal*1e6],
+   ["H","pin","Commerce squad (rest)","Creator stats and restaurant tools in the partner portal",co*2/7],
+   ["H","pin","Creator and restaurant partnerships",`${hc(p.pa)} people: run the beta and onboard creators and restaurants`,pa],
+   ["I","pin","Analysts",`${hc(p.an)} people: comparison groups, extra-order measurement, dashboards`,an],
+   ["J","pin","Platform, reliability and security",`${hc(p.pl)} people: on-call, load testing, abuse rate limits`,pl],
+   ["J","cloud","Monitoring and security tools","Extra logging, alerting and protection for the new services",p.obs*1e6]
   ];
-  const run=L.reduce((a,l)=>a+l[3],0);
-  const build=0.75*(p.prT*p.prC*1e3+mlTeam+ts)+p.beta*1e6+p.setup*1e6;
-  return {L,run,build,vol:{fu,views,posts,vmin,newTB,gb,fte}};
+  const run=L.reduce((a,l)=>a+l[4],0);
+  const inhouse=cr+so+co+pl+mlR+mlI+mlD+an+ts+pa;
+  const heads=hc(p.cr)+hc(p.so)+hc(p.co)+hc(p.pl)+hc(p.mlR)+hc(p.mlI)+hc(p.mlD)+hc(p.an)+hc(p.ts)+hc(p.pa);
+  const build=0.75*inhouse+(p.bmod+p.setup+p.lset)*1e6;
+  return {L,run,build,rew:p.rew*1e6,vol:{fu,views,posts,vmin,newTB,gb,fte,heads}};
 }
-function bucketTotals(m){const t={};for(const l of m.L)t[l[0]]=(t[l[0]]||0)+l[3];return t;}
-const RANGE=[0,1,2].map(i=>bucketTotals(model(SC[i])));
-const RUNR=[0,1,2].map(i=>model(SC[i]).run);
+const tot=(m,key,idx)=>m.L.filter(l=>l[idx]===key).reduce((a,l)=>a+l[4],0);
+const MS=[0,1,2].map(i=>model(SC[i]));
 
 function renderCtrls(){
   document.getElementById("ctrls").innerHTML=CTRL.map(([k,l,mn,mx,st,fm])=>`<div class="ctrl"><label for="c_${k}">${l}<b id="v_${k}">${fm(P[k])}</b></label><input type="range" id="c_${k}" min="${mn}" max="${mx}" step="${st}" value="${P[k]}"></div>`).join("");
-  CTRL.forEach(([k,,,, ,fm])=>{const el=document.getElementById("c_"+k);el.oninput=()=>{P[k]=+el.value;document.getElementById("v_"+k).textContent=fm(P[k]);render();};});
+  CTRL.forEach(([k,,,,,fm])=>{const el=document.getElementById("c_"+k);el.oninput=()=>{P[k]=+el.value;document.getElementById("v_"+k).textContent=fm(P[k]);render();};});
 }
-let open=new Set();
+const open=new Set();
 function render(){
-  const m=model(P), bt=bucketTotals(m), run=m.run;
-  kRun.textContent=usd(run); kRunR.textContent=`range ${usd(RUNR[0])} to ${usd(RUNR[2])} across scenarios`;
-  kBuild.textContent=usd(m.build);
+  const m=model(P), run=m.run;
+  pBuild.textContent=usd(m.build); pRew.textContent=usd(m.rew); pRun.textContent=usd(run);
+  pRunR.textContent=`range ${usd(MS[0].run)} to ${usd(MS[2].run)} across scenarios`;
   kOrd.textContent=(run/ORDERS*100).toFixed(1)+"¢";
-  kPool.textContent=(run/POOL*100).toFixed(0)+"%";
-  const be=run/P.contrib; kBE.textContent=(be/ORDERS*100).toFixed(1)+"% more orders";
+  kPool.textContent=(run/POOL*100).toFixed(1)+"%";
+  const be=run/P.contrib; kBE.textContent=(be/ORDERS*100).toFixed(2)+"% more orders";
   kBEe.textContent=`${f(be)} extra orders a year at USD ${P.contrib.toFixed(2)} each`;
-  const keys=Object.keys(B);
-  stack.innerHTML=keys.map(k=>`<span style="width:${bt[k]/run*100}%;background:var(--${k})" title="${B[k][0]}"></span>`).join("");
-  document.getElementById("keys").innerHTML=keys.map(k=>`<span><i style="background:var(--${k})"></i>${B[k][0]} ${Math.round(bt[k]/run*100)}%</span>`).join("");
-  const five=["dp","dm","cm","ml","st"].reduce((a,k)=>a+bt[k],0);
-  const card=k=>`<details class="bucket" style="--c:var(--${k})" data-k="${k}" ${open.has(k)?"open":""}><summary>
-      <div class="bt">${B[k][0]}<span class="chev">▶</span></div><div><div class="amt n">${usd(bt[k])}</div><div class="rng n">${usd(RANGE[0][k])} – ${usd(RANGE[2][k])}</div></div>
-      <div class="bd"><span style="width:${bt[k]/run*100}%"></span></div><div class="why">${B[k][1]}</div></summary>
-      <div class="lines"><table>${m.L.filter(l=>l[0]===k).map(l=>`<tr><td>${l[1]}<span class="d">${l[2]}</span></td><td class="v n">${usd(l[3])}</td></tr>`).join("")}</table></div></details>`;
-  buckets.innerHTML=["dp","dm","cm","ml","st"].map(card).join("")+
-    `<div class="sub"><span>The five units you asked about</span><span class="n">${usd(five)} a year · ${Math.round(five/run*100)}%</span></div>`+card("ex")+
-    `<div class="sub"><span>Total running cost</span><span class="n">${usd(run)} a year</span></div>`;
-  buckets.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{d.open?open.add(d.dataset.k):open.delete(d.dataset.k);}));
+  const ty=Object.keys(TYPES), tt={}; ty.forEach(t=>tt[t]=tot(m,t,1));
+  stack.innerHTML=ty.map(t=>`<span style="width:${tt[t]/run*100}%;background:var(--${t})" title="${TYPES[t]}"></span>`).join("");
+  keys.innerHTML=ty.map(t=>`<span><i style="background:var(--${t})"></i>${TYPES[t]}${t==="pin"?` (${m.vol.heads})`:t==="pout"?` (${Math.round(m.vol.fte)})`:""} <b>${usd(tt[t])}</b> · ${Math.round(tt[t]/run*100)}%</span>`).join("");
+  layers.innerHTML=LAY.map(([k,n,w])=>{
+    const lt=tot(m,k,0), lines=m.L.filter(l=>l[0]===k);
+    const seg=ty.map(t=>{const v=lines.filter(l=>l[1]===t).reduce((a,l)=>a+l[4],0);return v?`<span style="width:${v/run*100}%;background:var(--${t})"></span>`:""}).join("");
+    return `<details class="layer" data-k="${k}" ${open.has(k)?"open":""}><summary>
+      <span class="lt">${k}</span><div><div class="bt">${n}</div><div class="why">${w}</div></div>
+      <div><div class="amt n">${usd(lt)}</div><div class="rng n">${usd(tot(MS[0],k,0))} – ${usd(tot(MS[2],k,0))}</div></div>
+      <div class="bd">${seg}</div></summary>
+      <div class="lines"><table>${lines.map(l=>`<tr><td><i style="background:var(--${l[1]})"></i>${l[2]}<span class="d">${l[3]}</span></td><td class="v n">${usd(l[4])}</td></tr>`).join("")}</table></div></details>`;
+  }).join("")+`<div class="sub"><span>Running cost per year</span><span class="n">${usd(run)}</span></div>`;
+  layers.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{d.open?open.add(d.dataset.k):open.delete(d.dataset.k);}));
   const v=m.vol;
-  vol.innerHTML=[["Feed users a month",f(v.fu)],["Post views a month",f(v.views)],["New posts a month",f(v.posts)],["Video minutes uploaded a month",f(v.vmin)],["New media a month",Math.round(v.newTB)+" TB"],["Streamed a year",(v.gb*12/1e6).toFixed(1)+" PB"],["Human moderators",Math.round(v.fte)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+  vol.innerHTML=[["Feed users a month",f(v.fu)],["Post views a month",f(v.views)],["New posts a month",f(v.posts)],["Video minutes uploaded a month",f(v.vmin)],["New media a month",Math.round(v.newTB)+" TB"],["Streamed a year",(v.gb*12/1e6).toFixed(1)+" PB"],["In-house people",v.heads],["Outsourced moderators",Math.round(v.fte)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
 }
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{si=+b.dataset.s;P={...SC[si]};document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderCtrls();render();});
 document.getElementById("reset").onclick=()=>{P={...SC[si]};renderCtrls();render();};
